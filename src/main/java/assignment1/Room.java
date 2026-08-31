@@ -13,7 +13,11 @@ public class Room {
     }
 
     public String toString(){
-
+        String returner =  name + ": \n" + description + "\n Guards: \n";
+        for(Guard g : guards){
+            returner = returner + g.toString() + "\n";
+        }
+        return returner;
     }
 
     public void addGuard(Guard g){
