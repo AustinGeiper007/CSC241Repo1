@@ -4,8 +4,8 @@ import java.util.ArrayList;
 
 public class Room {
     private ArrayList<Guard> guards;
-    private String name;
-    private String description;
+    private final String name;
+    private final String description;
 
     public Room(String name, String description){
         this.name=name;
