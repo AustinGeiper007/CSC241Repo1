@@ -8,7 +8,8 @@ public class Room {
     private String description;
 
     public Room(String name, String description){
-        this.name=name; this.description=description;
+        this.name=name;
+        this.description=description;
     }
 
     public String toString(){
