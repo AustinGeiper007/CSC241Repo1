@@ -9,4 +9,12 @@ public class Guard {
         this.name=name;
         this.description=description;
     }
+
+    public String toString(){
+        return name + ": " + description;
+    }
+
+    public String inspectString(){
+        return name + ": " + description;
+    }
 }
