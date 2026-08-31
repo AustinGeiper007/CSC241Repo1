@@ -11,6 +11,10 @@ public class Room {
         this.name=name; this.description=description;
     }
 
+    public String toString(){
+
+    }
+
     public void addGuard(Guard g){
 
     }
