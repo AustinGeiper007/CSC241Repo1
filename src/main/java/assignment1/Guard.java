@@ -17,4 +17,8 @@ public class Guard {
     public String inspectString(){
         return name + ": " + description;
     }
+
+    public void setRoom(Room r){
+        room = r;
+    }
 }

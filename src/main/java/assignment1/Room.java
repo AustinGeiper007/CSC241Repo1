@@ -21,6 +21,7 @@ public class Room {
     }
 
     public void addGuard(Guard g){
-
+        guards.add(g);
+        g.setRoom(this);
     }
 }
