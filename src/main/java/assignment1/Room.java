@@ -3,7 +3,7 @@ package assignment1;
 import java.util.ArrayList;
 
 public class Room {
-    private ArrayList<Guard> guards;
+    private ArrayList<Guard> guards = new ArrayList<Guard>();
     private final String name;
     private final String description;
 
