@@ -12,8 +12,10 @@ public class Main {
         System.out.println(g1.inspectString());
         System.out.println(g2);
 
-        r.addGuard(g1); r.addGuard(g2);
+        r.addGuard(g1);
+        System.out.println(r);
 
+        r.addGuard(g2);
         System.out.println(r);
 
     }
