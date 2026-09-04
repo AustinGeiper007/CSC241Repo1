@@ -11,11 +11,11 @@ public class Guard {
     }
 
     public String toString(){
-        return name + ": " + description;
+        return name + ": " + description + ". Is in " + room;
     }
 
     public String inspectString(){
-        return name + ": " + description;
+        return name + ": " + description + ". Is in " + room;
     }
 
     public void setRoom(Room r){
