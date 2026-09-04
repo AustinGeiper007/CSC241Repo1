@@ -12,11 +12,11 @@ public class Guard {
 
     @Override
     public String toString(){
-        return name + ": " + description + ". Is in " + room;
+        return name + ": " + description;
     }
 
     public String inspectString(){
-        return name + ": " + description + ". Is in " + room;
+        return name + ": " + description;
     }
 
     public void setRoom(Room r){
