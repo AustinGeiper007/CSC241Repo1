@@ -10,6 +10,7 @@ public class Guard {
         this.description=description;
     }
 
+    @Override
     public String toString(){
         return name + ": " + description + ". Is in " + room;
     }
