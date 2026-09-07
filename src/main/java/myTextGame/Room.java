@@ -12,16 +12,17 @@ public class Room {
         this.description=description;
     }
 
+    public void addGuard(Guard g){
+        guards.add(g);
+        g.setRoom(this);
+    }
+
+    @Override
     public String toString(){
         StringBuilder returner = new StringBuilder(name + ": \n" + description + "\n Guards: \n");
         for(Guard g : guards){
             returner.append(g.toString()).append("\n");
         }
         return returner.toString();
-    }
-
-    public void addGuard(Guard g){
-        guards.add(g);
-        g.setRoom(this);
     }
 }
