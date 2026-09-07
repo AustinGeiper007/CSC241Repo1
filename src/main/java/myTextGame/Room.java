@@ -1,4 +1,4 @@
-package assignment1;
+package myTextGame;
 
 import java.util.ArrayList;
 

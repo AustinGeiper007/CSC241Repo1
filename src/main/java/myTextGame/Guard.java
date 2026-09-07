@@ -1,4 +1,4 @@
-package assignment1;
+package myTextGame;
 
 public class Guard {
     private final String name;

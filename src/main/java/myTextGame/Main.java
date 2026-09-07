@@ -1,4 +1,4 @@
-package assignment1;
+package myTextGame;
 
 public class Main {
     public static void main(String[] args){
