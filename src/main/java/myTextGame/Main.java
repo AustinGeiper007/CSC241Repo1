@@ -2,20 +2,20 @@ package myTextGame;
 
 public class Main {
     public static void main(String[] args){
-        Room r = new Room("Kitchen", "Theres a stove ig?");
+        Room r = new Room("Kitchen", "Theres a stove and 2 cooks");
 
         System.out.println(r);
 
-        Guard g1 = new Guard("Jose", "He's short");
-        Guard g2 = new Guard("Andrea", "He's tall");
+        Guard cook1 = new Guard("Jose", "He's short");
+        Guard cook2 = new Guard("Andrea", "He's tall");
 
-        System.out.println(g1.inspectString());
-        System.out.println(g2);
+        System.out.println(cook1.inspectString());
+        System.out.println(cook2);
 
-        r.addGuard(g1);
+        r.addGuard(cook1);
         System.out.println(r);
 
-        r.addGuard(g2);
+        r.addGuard(cook2);
         System.out.println(r);
 
     }
