@@ -2,7 +2,7 @@ package myTextGame;
 
 public class Main {
     public static void main(String[] args){
-        Room r = new Room("Kitchen", "Theres a stove and 2 cooks");
+        Room r = new Room("KITCHEN", "Theres a stove and 2 cooks");
 
         System.out.println(r);
 
