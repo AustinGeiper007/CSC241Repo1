@@ -6,6 +6,10 @@ public class Room {
     private ArrayList<Guard> guards = new ArrayList<Guard>();
     private final String name;
     private final String description;
+    private Door nDoor;
+    private Door eDoor;
+    private Door sDoor;
+    private Door wDoor;
 
     public Room(String name, String description){
         this.name=name;
