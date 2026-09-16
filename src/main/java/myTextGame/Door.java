@@ -27,6 +27,22 @@ public class Door {
         }
     }
 
+    public void unlock(){
+        locked = false;
+    }
+
+    public void lock(){
+        locked = true;
+    }
+
+    public void toggleLock(){
+        if(locked){
+            unlock();
+        }else{
+            lock();
+        }
+    }
+
     @Override
     public String toString(){
         if(locked){
