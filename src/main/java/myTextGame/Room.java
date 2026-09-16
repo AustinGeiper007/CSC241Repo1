@@ -21,6 +21,19 @@ public class Room {
         g.setRoom(this);
     }
 
+    public void addDoor(Door d, char doorDirection){
+        d.setRoom(this);
+        if(doorDirection=='n'){
+            nDoor = d;
+        } else if(doorDirection=='e'){
+            eDoor = d;
+        } else if(doorDirection=='s'){
+            sDoor = d;
+        } else if(doorDirection=='w'){
+            wDoor = d;
+        }
+    }
+
     @Override
     public String toString(){
         StringBuilder returner = new StringBuilder(name + ": \n" + description + "\n Guards: \n");
