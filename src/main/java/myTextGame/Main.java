@@ -6,8 +6,8 @@ public class Main {
 
         System.out.println(r);
 
-        Guard cook1 = new Guard("Jose", "He's short");
-        Guard cook2 = new Guard("Andrea", "He's tall");
+        Maid cook1 = new Maid("Jose", "He's short");
+        Maid cook2 = new Maid("Andrea", "He's tall");
 
         System.out.println(cook1);
         System.out.println(cook2);
