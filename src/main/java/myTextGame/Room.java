@@ -21,7 +21,7 @@ public class Room {
         g.setRoom(this);
     }
 
-    public void addDoor(Door d, char doorDirection){
+    public void setDoor(Door d, char doorDirection){
         d.setRoom(this);
         if(doorDirection=='n'){
             nDoor = d;

@@ -18,6 +18,19 @@ public class Main {
         r.addGuard(cook2);
         System.out.println(r);
 
+        Door d1 = new Door();
+        Door d2 = new Door(true);
+        Door d3 = new Door(false);
+
+        r.setDoor(d1, 'n');
+        System.out.println(r);
+
+        r.setDoor(d2, 'e');
+        System.out.println(r);
+
+        r.setDoor(d3, 's');
+        System.out.println(r);
+
     }
 
 }
