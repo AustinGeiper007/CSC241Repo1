@@ -1,9 +1,9 @@
 package myTextGame;
 
 public abstract class Character {
-    private String name;
-    private String description;
-    private Room room;
+    protected String name;
+    protected String description;
+    protected Room room;
 
     public Character(String name, String description){
         this.name = name;
