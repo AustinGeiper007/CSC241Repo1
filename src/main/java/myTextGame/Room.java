@@ -3,7 +3,7 @@ package myTextGame;
 import java.util.ArrayList;
 
 public class Room {
-    private final ArrayList<Guard> guards = new ArrayList<>();
+    private final ArrayList<Character> characters = new ArrayList<>();
     private final String name;
     private final String description;
     private Door nDoor;
@@ -16,9 +16,9 @@ public class Room {
         this.description=description;
     }
 
-    public void addGuard(Guard g){
-        guards.add(g);
-        g.setRoom(this);
+    public void addCharacter(Character c){
+        characters.add(c);
+        c.setRoom(this);
     }
 
     public void setDoor(Door d, char doorDirection){
@@ -37,8 +37,8 @@ public class Room {
     @Override
     public String toString(){
         StringBuilder returner = new StringBuilder(name + ": \n   " + description + "\nGuards: \n");
-        for(Guard g : guards){
-            returner.append("   ").append(g.toString()).append("\n");
+        for(Character c : characters){
+            returner.append("   ").append(c.toString()).append("\n");
         }
         if(nDoor!=null){
             returner.append("There is a door to the north. ");

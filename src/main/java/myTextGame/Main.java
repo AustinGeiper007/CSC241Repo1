@@ -12,10 +12,10 @@ public class Main {
         System.out.println(cook1.inspectString());
         System.out.println(cook2);
 
-        r.addGuard(cook1);
+        r.addCharacter(cook1);
         System.out.println(r);
 
-        r.addGuard(cook2);
+        r.addCharacter(cook2);
         System.out.println(r);
 
         Door d1 = new Door();
