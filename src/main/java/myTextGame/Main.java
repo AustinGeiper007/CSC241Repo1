@@ -53,6 +53,9 @@ public class Main {
         Key key1 = new Key("Rusty Key", "A old key conjured of nothing", "The key to that one door that doesn't exist", 0.0, false);
         System.out.println(key1);
 
+        Player p1 = new Player();
+        System.out.println(p1);
+
     }
 
 }
