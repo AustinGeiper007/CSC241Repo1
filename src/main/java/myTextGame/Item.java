@@ -17,6 +17,6 @@ public class Item {
 
     @Override
     public String toString(){
-        return name + ": \n   " + description + "\n   Weight: " + weight;
+        return name + ": \n   " + description + "\n   Weight: " + weight + "\n   Can be carried: " + carryable;
     }
 }
