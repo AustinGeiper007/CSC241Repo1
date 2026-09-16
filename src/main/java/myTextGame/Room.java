@@ -42,19 +42,19 @@ public class Room {
         }
         if(nDoor!=null){
             returner.append("There is a door to the north");
-            returner.append(nDoor.toString()).append("\n");
+            returner.append(nDoor).append("\n");
         }
         if(eDoor!=null){
             returner.append("There is a door to the east");
-            returner.append(eDoor.toString()).append("\n");
+            returner.append(eDoor).append("\n");
         }
         if(sDoor!=null){
             returner.append("There is a door to the south");
-            returner.append(sDoor.toString()).append("\n");
+            returner.append(sDoor).append("\n");
         }
         if(wDoor!=null){
             returner.append("There is a door to the west");
-            returner.append(wDoor.toString()).append("\n");
+            returner.append(wDoor).append("\n");
         }
         return returner.toString();
     }
