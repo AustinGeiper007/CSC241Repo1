@@ -40,6 +40,22 @@ public class Room {
         for(Guard g : guards){
             returner.append(g.toString()).append("\n");
         }
+        if(nDoor!=null){
+            returner.append("There is a door to the north");
+            returner.append(nDoor.toString()).append("\n");
+        }
+        if(eDoor!=null){
+            returner.append("There is a door to the east");
+            returner.append(eDoor.toString()).append("\n");
+        }
+        if(sDoor!=null){
+            returner.append("There is a door to the south");
+            returner.append(sDoor.toString()).append("\n");
+        }
+        if(wDoor!=null){
+            returner.append("There is a door to the west");
+            returner.append(wDoor.toString()).append("\n");
+        }
         return returner.toString();
     }
 }
