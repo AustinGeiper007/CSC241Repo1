@@ -12,7 +12,7 @@ public class Room {
     private Door wDoor;
 
     public Room(String name, String description){
-        this.name=name;
+        this.name=name.toUpperCase();
         this.description=description;
     }
 
