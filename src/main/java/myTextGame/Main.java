@@ -8,14 +8,25 @@ public class Main {
 
         Maid cook1 = new Maid("Jose", "He's short");
         Maid cook2 = new Maid("Andrea", "He's tall");
+        Guard soldier1 = new Guard("Charlotte", "She has a broadsword");
+        Guard soldier2 = new Guard("Bob", "He has a pistol");
 
         System.out.println(cook1);
         System.out.println(cook2);
+
+        System.out.println(soldier1);
+        System.out.println(soldier2);
 
         r.addCharacter(cook1);
         System.out.println(r);
 
         r.addCharacter(cook2);
+        System.out.println(r);
+
+        r.addCharacter(soldier1);
+        System.out.println(r);
+
+        r.addCharacter(soldier2);
         System.out.println(r);
 
         Door d1 = new Door();
