@@ -50,6 +50,9 @@ public class Main {
         Item bobbin = new Item("Bobbin", "Random bobbin. It's of little to no value", 0.1, true, false);
         System.out.println(bobbin);
 
+        Key key1 = new Key("Rusty Key", "A old key conjured of nothing", "The key to that one door that doesn't exist", 0.0, false);
+        System.out.println(key1);
+
     }
 
 }
