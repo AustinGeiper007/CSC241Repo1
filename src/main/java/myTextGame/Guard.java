@@ -1,25 +1,9 @@
 package myTextGame;
 
-public class Guard {
-    private final String name;
-    private final String description;
+public class Guard extends NPC {
     private Room room;
 
     public Guard(String name, String description){
-        this.name=name;
-        this.description=description;
-    }
-
-    @Override
-    public String toString(){
-        return name + ": " + description;
-    }
-
-    public String inspectString(){
-        return name + ": " + description;
-    }
-
-    public void setRoom(Room r){
-        room = r;
+        super(name, description);
     }
 }
