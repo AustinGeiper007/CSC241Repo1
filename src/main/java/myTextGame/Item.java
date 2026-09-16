@@ -14,4 +14,9 @@ public class Item {
         this.carryable = carryable;
         this.hidden = hidden;
     }
+
+    @Override
+    public String toString(){
+        return name + ": \n   " + description + "\n   Weight: " + weight;
+    }
 }
