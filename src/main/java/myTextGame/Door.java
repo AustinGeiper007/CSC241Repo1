@@ -19,6 +19,14 @@ public class Door {
         }
     }
 
+    public void setRoom(Room r, int roomNum){
+        if(roomNum==1){
+            room1 = r;
+        } else if(roomNum==2){
+            room2 = r;
+        }
+    }
+
     @Override
     public String toString(){
         if(locked){
