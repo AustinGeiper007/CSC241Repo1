@@ -3,7 +3,7 @@ package myTextGame;
 import java.util.ArrayList;
 
 public class Room {
-    private ArrayList<Guard> guards = new ArrayList<Guard>();
+    private ArrayList<Guard> guards = new ArrayList<>();
     private final String name;
     private final String description;
     private Door nDoor;
