@@ -36,9 +36,9 @@ public class Room {
 
     @Override
     public String toString(){
-        StringBuilder returner = new StringBuilder(name + ": \n" + description + "\n Guards: \n");
+        StringBuilder returner = new StringBuilder(name + ": \n   " + description + "\nGuards: \n");
         for(Guard g : guards){
-            returner.append(g.toString()).append("\n");
+            returner.append("   ").append(g.toString()).append("\n");
         }
         if(nDoor!=null){
             returner.append("There is a door to the north. ");
