@@ -5,9 +5,11 @@ public class Door {
     private Room room2;
     private boolean locked;
 
-    public Door(Room r1, Room r2, boolean locked){
-        room1 = r1;
-        room2 = r2;
+    public Door(){
+        locked = false;
+    }
+
+    public Door(boolean locked){
         this.locked = locked;
     }
 
