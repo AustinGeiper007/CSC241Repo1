@@ -1,6 +1,6 @@
 package myTextGame;
 
-public class Player extends Character{
+public class Player extends GameCharacter {
 
     public Player(){
         super("PlayerName", "You, the player behind this keyboard");

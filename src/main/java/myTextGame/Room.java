@@ -3,7 +3,7 @@ package myTextGame;
 import java.util.ArrayList;
 
 public class Room {
-    private final ArrayList<Character> characters = new ArrayList<>();
+    private final ArrayList<GameCharacter> gameCharacters = new ArrayList<>();
     private final String name;
     private final String description;
     private Door nDoor;
@@ -16,8 +16,8 @@ public class Room {
         this.description=description;
     }
 
-    public void addCharacter(Character c){
-        characters.add(c);
+    public void addCharacter(GameCharacter c){
+        gameCharacters.add(c);
         c.setRoom(this);
     }
 
@@ -37,7 +37,7 @@ public class Room {
     @Override
     public String toString(){
         StringBuilder returner = new StringBuilder(name + ": \n   " + description + "\nGuards: \n");
-        for(Character c : characters){
+        for(GameCharacter c : gameCharacters){
             returner.append("   ").append(c.toString()).append("\n");
         }
         if(nDoor!=null){

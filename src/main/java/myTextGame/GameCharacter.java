@@ -1,11 +1,11 @@
 package myTextGame;
 
-public abstract class Character {
+public abstract class GameCharacter {
     protected final String name;
     protected final String description;
     protected Room room;
 
-    public Character(String name, String description){
+    public GameCharacter(String name, String description){
         this.name = name;
         this.description = description;
     }
