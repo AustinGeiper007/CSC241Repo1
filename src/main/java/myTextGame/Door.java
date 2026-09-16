@@ -11,6 +11,14 @@ public class Door {
         this.locked = locked;
     }
 
+    public void setRoom(Room r){
+        if(room1==null){
+            room1 = r;
+        } else if(room2==null){
+            room2 = r;
+        }
+    }
+
     @Override
     public String toString(){
         if(locked){
