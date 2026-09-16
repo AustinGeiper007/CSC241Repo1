@@ -1,10 +1,10 @@
 package myTextGame;
 
 public class Item {
-    protected String name;
-    protected String description;
-    protected double weight;
-    protected boolean carryable;
+    protected final String name;
+    protected final String description;
+    protected final double weight;
+    protected final boolean carryable;
     protected boolean hidden;
 
     public Item(String name, String description, double weight, boolean carryable, boolean hidden){
