@@ -47,6 +47,9 @@ public class Main {
         d3.toggleLock();
         System.out.println(r);
 
+        Item bobbin = new Item("Bobbin", "Random bobbin. It's of little to no value", 0.1, true, false);
+        System.out.println(bobbin);
+
     }
 
 }
