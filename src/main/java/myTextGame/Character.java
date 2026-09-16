@@ -1,8 +1,8 @@
 package myTextGame;
 
 public abstract class Character {
-    protected String name;
-    protected String description;
+    protected final String name;
+    protected final String description;
     protected Room room;
 
     public Character(String name, String description){
