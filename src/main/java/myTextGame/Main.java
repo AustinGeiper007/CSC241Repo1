@@ -31,6 +31,11 @@ public class Main {
         r.setDoor(d3, 's');
         System.out.println(r);
 
+        d1.lock();
+        d2.unlock();
+        d3.toggleLock();
+        System.out.println(r);
+
     }
 
 }
