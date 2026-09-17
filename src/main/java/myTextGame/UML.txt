@@ -1,3 +1,5 @@
+UML diagram txt file because I wanted to have it stored somewhere with the program
+
 ┌─────────────────────────────────────┐
 │      «abstract» GameCharacter       │
 ├─────────────────────────────────────┤
