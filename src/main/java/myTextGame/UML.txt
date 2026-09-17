@@ -1,0 +1,137 @@
+┌─────────────────────────────────────┐
+│      «abstract» GameCharacter       │
+├─────────────────────────────────────┤
+│ # name : String {final}             │
+│ # description : String {final}      │
+│ # room : Room                       │
+├─────────────────────────────────────┤
+│ + GameCharacter(name : String,      │
+│   description : String)             │
+│ + setRoom(room : Room) : void       │
+│ + toString() : String {abstract}    │
+└──────────────────┬──────────────────┘
+                   △
+                   │
+          ┌────────┴────────┐
+          │                 │
+          │                 │
+┌─────────┴──────────┐  ┌───┴───────────────┐
+│        NPC         │  │      Player       │
+├────────────────────┤  ├───────────────────┤
+│                    │  │                   │
+├────────────────────┤  ├───────────────────┤
+│ + NPC(name :       │  │ + Player()        │
+│   String,          │  │ + toString() :    │
+│   description :    │  │   String          │
+│   String)          │  │                   │
+│ + toString() :     │  │                   │
+│   String           │  │                   │
+└─────────┬──────────┘  └───────────────────┘
+          △
+       ┌──┴───┐
+       │      │
+┌──────┴───┐ ┌┴────────┐
+│  Guard   │ │  Maid   │
+├──────────┤ ├─────────┤
+│          │ │         │
+├──────────┤ ├─────────┤
+│ + Guard( │ │ + Maid( │
+│   name : │ │   name :│
+│   String,│ │   String,│
+│   ... )  │ │   ... ) │
+└──────────┘ └─────────┘
+
+
+┌─────────────────────────────────────┐
+│               Item                  │
+├─────────────────────────────────────┤
+│ # name : String {final}             │
+│ # description : String {final}      │
+│ # weight : double {final}           │
+│ # carryable : boolean {final}       │
+│ # hidden : boolean                   │
+├─────────────────────────────────────┤
+│ + Item(name : String,               │
+│   description : String,             │
+│   weight : double,                  │
+│   carryable : boolean,              │
+│   hidden : boolean)                 │
+│ + toString() : String               │
+└──────────────────┬──────────────────┘
+                   △
+                   │
+             ┌─────┴─────┐
+             │    Key    │
+             ├───────────┤
+             │ - doorString : String │
+             │   {final}              │
+             ├────────────────────────┤
+             │ + Key(name : String,   │
+             │   description : String,│
+             │   doorString : String, │
+             │   weight : double,     │
+             │   hidden : boolean)    │
+             │ + toString() : String  │
+             └────────────────────────┘
+
+
+┌─────────────────────────────────────┐
+│                Room                 │
+├─────────────────────────────────────┤
+│ - gameCharacters :                  │
+│   ArrayList<GameCharacter> {final}  │
+│ - name : String {final}             │
+│ - description : String {final}      │
+│ - nDoor : Door                      │
+│ - eDoor : Door                      │
+│ - sDoor : Door                      │
+│ - wDoor : Door                      │
+├─────────────────────────────────────┤
+│ + Room(name : String,               │
+│   description : String)             │
+│ + addCharacter(c : GameCharacter)   │
+│   : void                            │
+│ + setDoor(d : Door,                 │
+│   doorDirection : char) : void      │
+│ + toString() : String               │
+└─────────────────────────────────────┘
+        │
+        │
+        │
+        │
+        ▼
+┌─────────────────────────────────────┐
+│           GameCharacter             │
+└─────────────────────────────────────┘
+
+
+┌─────────────────────────────────────┐
+│                Door                 │
+├─────────────────────────────────────┤
+│ - room1 : Room                      │
+│ - room2 : Room                      │
+│ - locked : boolean                  │
+├─────────────────────────────────────┤
+│ + Door()                            │
+│ + Door(locked : boolean)            │
+│ + setRoom(r : Room) : void          │
+│ + setRoom(r : Room, roomNum : int)  │
+│   : void                            │
+│ + unlock() : void                   │
+│ + lock() : void                     │
+│ + toggleLock() : void               │
+│ + toString() : String               │
+└─────────────────────────────────────┘
+        ▲
+        │
+        │
+        │
+        │
+┌───────┴─────────────────────────────┐
+│                Room                 │
+│                                     │
+│ nDoor : Door                        │
+│ eDoor : Door                        │
+│ sDoor : Door                        │
+│ wDoor : Door                        │
+└─────────────────────────────────────┘
