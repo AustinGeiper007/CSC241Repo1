@@ -9,7 +9,7 @@ public class Main {
         Maid cook1 = new Maid("Jose", "He's short");
         Maid cook2 = new Maid("Andrea", "He's tall");
         Guard soldier1 = new Guard("Charlotte", "She has a broadsword");
-        Guard soldier2 = new Guard("Bob", "He has a pistol");
+        Guard soldier2 = new Guard("Natasha", "She has a pistol");
 
         System.out.println(cook1);
         System.out.println(cook2);
