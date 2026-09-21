@@ -6,7 +6,7 @@ public class ParserTester {
     static void main() {
         SAXParserFactory spf = SAXParserFactory.newInstance();
         try {
-            spf.newSAXParser().parse("detectives.xml", new TestParser());
+            spf.newSAXParser().parse("mediaLibrary.xml", new TestParser());
         } catch (Exception e) {
             e.printStackTrace();
         }
