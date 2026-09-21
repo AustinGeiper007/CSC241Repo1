@@ -2,8 +2,19 @@ package mediaLibrary;
 
 import org.xml.sax.Attributes;
 import org.xml.sax.helpers.DefaultHandler;
+import java.util.ArrayList;
 
 public class LibraryParser extends DefaultHandler {
+    // Lists of different medias
+    private ArrayList<Book> books = new ArrayList<>();
+    private ArrayList<Movie> movies = new ArrayList<>();
+    private ArrayList<Game> games = new ArrayList<>();
+
+    // Temp storage for data
+    private String title;
+    private String bookAuthor;
+    private String movieYear;
+    private String movieLength;
 
     public void startDocument() {
         System.out.println("Start of document");
