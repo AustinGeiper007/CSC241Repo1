@@ -16,12 +16,6 @@ public class LibraryParser extends DefaultHandler {
     private String movieYear;
     private String movieLength;
 
-    public void startDocument() {
-        /*
-        System.out.println("Start of document");
-         */
-    }
-
     public void startElement(String uri, String localName, String qName, Attributes attributes) {
         if(qName.equals("book")){
             // when the tag is a book tag, get the title and author
