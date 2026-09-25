@@ -35,10 +35,6 @@ public class LibraryParser extends DefaultHandler {
 
     }
 
-    public void characters(char[] ch, int start, int length) {
-
-    }
-
     public void endElement(String uri, String localName, String qName) {
 
     }
