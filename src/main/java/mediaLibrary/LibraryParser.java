@@ -23,12 +23,16 @@ public class LibraryParser extends DefaultHandler {
     }
 
     public void startElement(String uri, String localName, String qName, Attributes attributes) {
-        /*
-        System.out.println("Start of element: " + qName);
-        for (int i = 0; i < attributes.getLength(); i++) {
-            System.out.println("Attribute name: " + attributes.getLocalName(i) + ", value: " + attributes.getValue(i));
+        if(qName.equals("book")){
+            // when the tag is a book tag, get the title and author
+            bookAuthor = attributes.getValue("author");
+            title = attributes.getValue("title");
+
+            // Code to check work (comment out later
+            System.out.println("Book Title: " + title);
+            System.out.println("Book author: " + bookAuthor);
         }
-         */
+
     }
 
     public void characters(char[] ch, int start, int length) {
