@@ -36,7 +36,16 @@ public class LibraryParser extends DefaultHandler {
     }
 
     public void endElement(String uri, String localName, String qName) {
-
+        if(qName.equals("book")){
+            //build the book and add to arraylist
+            Book newBook = new Book(title, bookAuthor);
+            books.add(newBook);
+        }
+        // Clear global vars
+        title = "";
+        bookAuthor = "";
+        movieLength = "";
+        movieYear = "";
     }
 
     public void endDocument() {
