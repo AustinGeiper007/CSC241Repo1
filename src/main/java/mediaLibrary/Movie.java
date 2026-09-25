@@ -2,10 +2,10 @@ package mediaLibrary;
 
 public class Movie {
     private String title;
-    private int year;
+    private String year;
     private String length;
 
-    public Movie(String title, int year, String length){
+    public Movie(String title, String year, String length){
         this.title = title;
         this.year = year;
         this.length = length;
