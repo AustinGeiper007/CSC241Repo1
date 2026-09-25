@@ -49,6 +49,10 @@ public class LibraryParser extends DefaultHandler {
     }
 
     public void endDocument() {
-        System.out.println("End of document");
+        // When do parsin, print out library
+        System.out.println("Books in the library");
+        for (Book b : books){
+            System.out.println("   " + b);
+        }
     }
 }
