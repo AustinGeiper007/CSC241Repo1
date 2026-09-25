@@ -36,13 +36,11 @@ public class LibraryParser extends DefaultHandler {
     }
 
     public void characters(char[] ch, int start, int length) {
-        /*
-        System.out.println("Characters: " + new String(ch, start, length));
-         */
+
     }
 
     public void endElement(String uri, String localName, String qName) {
-        //System.out.println("End of element: " + qName);
+
     }
 
     public void endDocument() {
