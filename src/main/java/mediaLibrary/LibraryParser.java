@@ -23,20 +23,20 @@ public class LibraryParser extends DefaultHandler {
             title = attributes.getValue("title");
 
             // Code to check work (comment out later
-            System.out.println("Book Title: " + title);
-            System.out.println("Book author: " + bookAuthor);
+            //System.out.println("Book Title: " + title);
+            //System.out.println("Book author: " + bookAuthor);
         } else if(qName.equals("movie")){
             title = attributes.getValue("title");
             movieYear = attributes.getValue("year");
             movieLength = attributes.getValue("length");
 
-            System.out.println("Movie Title: " + title);
-            System.out.println("Movie Year: " + movieYear);
-            System.out.println("Movie Length: " + movieLength);
+            //System.out.println("Movie Title: " + title);
+            //System.out.println("Movie Year: " + movieYear);
+            //System.out.println("Movie Length: " + movieLength);
         } else if(qName.equals("game")){
             title = attributes.getValue("title");
 
-            System.out.println("Game Title: " + title);
+            //System.out.println("Game Title: " + title);
         }
 
     }
