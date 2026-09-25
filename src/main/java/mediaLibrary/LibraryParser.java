@@ -33,6 +33,10 @@ public class LibraryParser extends DefaultHandler {
             System.out.println("Movie Title: " + title);
             System.out.println("Movie Year: " + movieYear);
             System.out.println("Movie Length: " + movieLength);
+        } else if(qName.equals("game")){
+            title = attributes.getValue("title");
+
+            System.out.println("Game Title: " + title);
         }
 
     }
@@ -45,6 +49,9 @@ public class LibraryParser extends DefaultHandler {
         } else if(qName.equals("movie")){
             Movie newMovie = new Movie(title, movieYear, movieLength);
             movies.add(newMovie);
+        } else if (qName.equals("game")){
+            Game newGame = new Game(title);
+            games.add(newGame);
         }
         // Clear global vars
         title = "";
@@ -62,6 +69,10 @@ public class LibraryParser extends DefaultHandler {
         System.out.println("Movies in the library");
         for (Movie m : movies){
             System.out.println("   " + m);
+        }
+        System.out.println("Games in the library");
+        for (Game g : games){
+            System.out.println("   " + g);
         }
     }
 }
