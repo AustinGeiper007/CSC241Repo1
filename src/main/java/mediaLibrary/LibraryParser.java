@@ -31,6 +31,14 @@ public class LibraryParser extends DefaultHandler {
             // Code to check work (comment out later
             System.out.println("Book Title: " + title);
             System.out.println("Book author: " + bookAuthor);
+        } else if(qName.equals("movie")){
+            title = attributes.getValue("title");
+            movieYear = attributes.getValue("year");
+            movieLength = attributes.getValue("length");
+
+            System.out.println("Movie Title: " + title);
+            System.out.println("Movie Year: " + movieYear);
+            System.out.println("Movie Length: " + movieLength);
         }
 
     }
@@ -40,6 +48,9 @@ public class LibraryParser extends DefaultHandler {
             //build the book and add to arraylist
             Book newBook = new Book(title, bookAuthor);
             books.add(newBook);
+        } else if(qName.equals("movie")){
+            Movie newMovie = new Movie(title, movieYear, movieLength);
+            movies.add(newMovie);
         }
         // Clear global vars
         title = "";
@@ -53,6 +64,10 @@ public class LibraryParser extends DefaultHandler {
         System.out.println("Books in the library");
         for (Book b : books){
             System.out.println("   " + b);
+        }
+        System.out.println("Movies in the library");
+        for (Movie m : movies){
+            System.out.println("   " + m);
         }
     }
 }
