@@ -2,6 +2,8 @@ package myTextGame;
 
 public class Main {
     public static void main(String[] args){
+        // Test code before the age of the parser file
+        /*
         Room r = new Room("Kitchen", "Theres a stove and 2 cooks");
 
         System.out.println(r);
@@ -55,7 +57,7 @@ public class Main {
 
         Player p1 = new Player();
         System.out.println(p1);
-
+        */
     }
 
 }
