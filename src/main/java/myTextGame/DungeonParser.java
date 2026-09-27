@@ -72,6 +72,7 @@ public class DungeonParser extends DefaultHandler {
             rooms.add(activeRoom);
             roomName = "";
             roomDescription = "";
+            activeRoom = null;
         }
     }
 
