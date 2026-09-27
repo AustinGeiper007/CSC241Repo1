@@ -14,7 +14,4 @@ public abstract class GameCharacter {
         this.room = room;
     }
 
-    @Override
-    public abstract String toString();
-
 }
