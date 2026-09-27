@@ -9,8 +9,4 @@ public abstract class NPC extends GameCharacter {
         this.busy = busy;
     }
 
-    @Override
-    public String toString() {
-        return name + ": " + description;
-    }
 }

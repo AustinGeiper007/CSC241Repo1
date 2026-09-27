@@ -18,4 +18,9 @@ public abstract class GameCharacter implements Inspectable {
     public String inspectString() {
         return "";
     }
+
+    @Override
+    public String toString() {
+        return name + ": " + description;
+    }
 }

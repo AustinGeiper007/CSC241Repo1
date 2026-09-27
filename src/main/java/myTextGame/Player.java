@@ -6,8 +6,4 @@ public class Player extends GameCharacter {
         super(name,description);
     }
 
-    @Override
-    public String toString() {
-        return "PlayerName, or better known as You";
-    }
 }
