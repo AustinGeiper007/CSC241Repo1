@@ -1,6 +1,6 @@
 package myTextGame;
 
-public class Item {
+public class Item implements Inspectable {
     protected final String name;
     protected final String description;
     protected final double weight;
@@ -13,6 +13,11 @@ public class Item {
         this.weight = weight;
         this.carryable = carryable;
         this.hidden = hidden;
+    }
+
+    @Override
+    public String inspectString() {
+        return "";
     }
 
     @Override

@@ -1,6 +1,6 @@
 package myTextGame;
 
-public abstract class GameCharacter {
+public abstract class GameCharacter implements Inspectable {
     protected final String name;
     protected final String description;
     protected Room room;
@@ -14,4 +14,8 @@ public abstract class GameCharacter {
         this.room = room;
     }
 
+    @Override
+    public String inspectString() {
+        return "";
+    }
 }

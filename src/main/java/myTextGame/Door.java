@@ -1,6 +1,6 @@
 package myTextGame;
 
-public class Door {
+public class Door implements Inspectable {
     private Room room1;
     private Room room2;
     private boolean locked;
@@ -43,6 +43,11 @@ public class Door {
         }else{
             lock();
         }
+    }
+
+    @Override
+    public String inspectString() {
+        return "";
     }
 
     @Override
