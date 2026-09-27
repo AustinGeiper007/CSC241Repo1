@@ -28,7 +28,8 @@ public class DungeonParser extends DefaultHandler {
     // Doors </editor-fold>
     // <editor-fold desc="GC">
     private String characterName;
-    private String characterDescription;
+    private String characterDesc;
+    private GameCharacter activeGC;
     // <editor-fold desc="NPC">
     private boolean busy;
     // <editor-fold desc="Guard">
@@ -37,13 +38,11 @@ public class DungeonParser extends DefaultHandler {
     // Maid </editor-fold>
     // NPC </editor-fold>
     // <editor-fold desc="Player">
-    private String playerName;
-    private String playerDescription;
     // Player </editor-fold>
     // GC </editor-fold>
     // <editor-fold desc="Item">
     private String itemName;
-    private String itemDescription;
+    private String itemDesc;
     private double weight;
     private boolean carryable;
     private boolean hidden;
@@ -56,7 +55,7 @@ public class DungeonParser extends DefaultHandler {
     // <editor-fold desc="Room">
     private Room activeRoom;
     private String roomName;
-    private String roomDescription;
+    private String roomDesc;
     private Door nDoor;
     private Door eDoor;
     private Door sDoor;
@@ -75,14 +74,14 @@ public class DungeonParser extends DefaultHandler {
 //        }
         if(qName.equals("room")){
             roomName = attributes.getValue("name");
-            roomDescription = attributes.getValue("description");
-            activeRoom = new Room(roomName, roomDescription);
+            roomDesc = attributes.getValue("description");
+            activeRoom = new Room(roomName, roomDesc);
         } else if(qName.equals("player")){
-            playerName = attributes.getValue("name");
-            playerDescription = attributes.getValue("description");
-            Player player = new Player(playerName, playerDescription);
-            activeRoom.addCharacter(player);
-            player.setRoom(activeRoom);
+            characterName = attributes.getValue("name");
+            characterDesc = attributes.getValue("description");
+            activeGC = new Player(characterName, characterDesc);
+            activeRoom.addCharacter(activeGC);
+            activeGC.setRoom(activeRoom);
         }
     }
 
@@ -91,11 +90,12 @@ public class DungeonParser extends DefaultHandler {
         if(qName.equals("room")){
             rooms.add(activeRoom);
             roomName = "";
-            roomDescription = "";
+            roomDesc = "";
             activeRoom = null;
         } else if(qName.equals("player")){
-            playerName = "";
-            playerDescription = "";
+            characterName = "";
+            characterDesc = "";
+            activeGC = null;
         }
     }
 
