@@ -44,7 +44,7 @@ public class Room implements Inspectable {
 
     @Override
     public String toString(){
-        StringBuilder returner = new StringBuilder(name.toUpperCase() + ": " + description + "\nGuards: \n");
+        StringBuilder returner = new StringBuilder(name.toUpperCase() + ": " + description + "\nOccupants: \n");
         for(GameCharacter c : gameCharacters){
             returner.append("   ").append(c.toString()).append("\n");
         }
