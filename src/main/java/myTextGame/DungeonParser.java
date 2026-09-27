@@ -29,6 +29,7 @@ public class DungeonParser extends DefaultHandler {
     private boolean hidden;
     private Room itemRoom;
     private Item superItem;
+    private boolean withinSuperItem;
     // Key
     private String keyDoorString;
     // Room
