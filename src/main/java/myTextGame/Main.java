@@ -1,13 +1,12 @@
 package myTextGame;
 
-import mediaLibrary.LibraryParser;
 import javax.xml.parsers.SAXParserFactory;
 
 public class Main {
-    public static void main(String[] args){
+    static void main(){
         SAXParserFactory spf = SAXParserFactory.newInstance();
         try {
-            spf.newSAXParser().parse("exampleDungeonXML.xml", new LibraryParser());
+            spf.newSAXParser().parse("exampleDungeonXML.xml", new DungeonParser());
         } catch (Exception e) {
             e.printStackTrace();
         }

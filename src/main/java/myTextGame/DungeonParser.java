@@ -3,7 +3,7 @@ package myTextGame;
 import org.xml.sax.Attributes;
 import org.xml.sax.helpers.DefaultHandler;
 
-public class DungeonParser {
+public class DungeonParser extends DefaultHandler {
     public void startDocument() {
         System.out.println("Start of document");
     }
