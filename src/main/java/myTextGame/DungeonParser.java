@@ -51,22 +51,35 @@ public class DungeonParser extends DefaultHandler {
     // Temp Var Store </editor-fold>
 
     public void startDocument() {
-        System.out.println("Start of document");
+//        System.out.println("Start of document");
     }
 
     public void startElement(String uri, String localName, String qName, Attributes attributes) {
-        System.out.println("Start of element: " + qName);
-        for (int i = 0; i < attributes.getLength(); i++) {
-            System.out.println("Attribute name: " + attributes.getLocalName(i) + ", value: " + attributes.getValue(i));
+//        System.out.println("Start of element: " + qName);
+//        for (int i = 0; i < attributes.getLength(); i++) {
+//            System.out.println("Attribute name: " + attributes.getLocalName(i) + ", value: " + attributes.getValue(i));
+//        }
+        if(qName.equals("room")){
+            roomName = attributes.getValue("name");
+            roomDescription = attributes.getValue("descriptoin");
+            activeRoom = new Room(roomName, roomDescription);
         }
     }
 
     public void endElement(String uri, String localName, String qName) {
-        System.out.println("End of element: " + qName);
+//        System.out.println("End of element: " + qName);
+        if(qName.equals("room")){
+            rooms.add(activeRoom);
+            roomName = "";
+            roomDescription = "";
+        }
     }
 
     public void endDocument() {
-        System.out.println("End of document");
+//        System.out.println("End of document");
+        for(Room r : rooms){
+            System.out.println(r);
+        }
     }
 }
 
