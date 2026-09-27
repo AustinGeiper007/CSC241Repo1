@@ -8,6 +8,19 @@ import java.util.ArrayList;
 public class DungeonParser extends DefaultHandler {
     private ArrayList<Room> rooms = new ArrayList<>();
 
+    /*
+     * Things to parse checklist
+     * + Rooms
+     * + Players
+     * - NPCs
+     * - Maid
+     * - Guard
+     * - Doors
+     * - Items
+     * - Subitems
+     * - Keys
+     */
+
     // <editor-fold desc="Temp Var Store">
     // <editor-fold desc="Doors">
     private boolean locked;
