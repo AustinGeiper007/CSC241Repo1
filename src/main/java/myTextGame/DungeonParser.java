@@ -3,7 +3,42 @@ package myTextGame;
 import org.xml.sax.Attributes;
 import org.xml.sax.helpers.DefaultHandler;
 
+import java.util.ArrayList;
+
 public class DungeonParser extends DefaultHandler {
+    private ArrayList<Room> rooms = new ArrayList<>();
+
+    // Temp storage
+    // Doors
+    private boolean locked;
+    private Room r1;
+    private Room r2;
+    // GC
+    private String characterName;
+    private String characterDescription;
+    private Room characterRoom;
+    // NPC
+    private boolean busy;
+    // Guard
+    // Maid
+    // Item
+    private String itemName;
+    private String itemDescription;
+    private double weight;
+    private boolean carryable;
+    private boolean hidden;
+    private Room itemRoom;
+    private Item superItem;
+    // Key
+    private String keyDoorString;
+    // Room
+    private String roomName;
+    private String roomDescription;
+    private Door nDoor;
+    private Door eDoor;
+    private Door sDoor;
+    private Door wDoor;
+
     public void startDocument() {
         System.out.println("Start of document");
     }
