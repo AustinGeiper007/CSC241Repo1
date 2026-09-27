@@ -32,6 +32,7 @@ public class DungeonParser extends DefaultHandler {
     // Key
     private String keyDoorString;
     // Room
+    private Room activeRoom;
     private String roomName;
     private String roomDescription;
     private Door nDoor;
