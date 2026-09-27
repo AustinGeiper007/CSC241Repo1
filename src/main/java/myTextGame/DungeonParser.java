@@ -66,7 +66,11 @@ public class DungeonParser extends DefaultHandler {
             roomDescription = attributes.getValue("description");
             activeRoom = new Room(roomName, roomDescription);
         } else if(qName.equals("player")){
-
+            playerName = attributes.getValue("name");
+            playerDescription = attributes.getValue("description");
+            Player player = new Player(playerName, playerDescription);
+            activeRoom.addCharacter(player);
+            player.setRoom(activeRoom);
         }
     }
 
@@ -77,6 +81,9 @@ public class DungeonParser extends DefaultHandler {
             roomName = "";
             roomDescription = "";
             activeRoom = null;
+        } else if(qName.equals("player")){
+            playerName = "";
+            playerDescription = "";
         }
     }
 
