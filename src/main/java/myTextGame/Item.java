@@ -6,6 +6,7 @@ public class Item implements Inspectable {
     protected final double weight;
     protected final boolean carryable;
     protected boolean hidden;
+    protected Room room;
 
     public Item(String name, String description, double weight, boolean carryable, boolean hidden){
         this.name = name;
@@ -13,6 +14,10 @@ public class Item implements Inspectable {
         this.weight = weight;
         this.carryable = carryable;
         this.hidden = hidden;
+    }
+
+    public void setRoom(Room r){
+        this.room = r;
     }
 
     @Override
