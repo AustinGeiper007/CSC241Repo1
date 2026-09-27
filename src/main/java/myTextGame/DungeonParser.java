@@ -25,6 +25,11 @@ public class DungeonParser extends DefaultHandler {
     // <editor-fold desc="Maid">
     // Maid </editor-fold>
     // NPC </editor-fold>
+    // <editor-fold desc="Player">
+    private String playerName;
+    private String playerDescription;
+    private Room playerRoom;
+    // Player </editor-fold>
     // GC </editor-fold>
     // <editor-fold desc="Item">
     private String itemName;
@@ -63,6 +68,8 @@ public class DungeonParser extends DefaultHandler {
             roomName = attributes.getValue("name");
             roomDescription = attributes.getValue("description");
             activeRoom = new Room(roomName, roomDescription);
+        } else if(qName.equals("player")){
+
         }
     }
 
