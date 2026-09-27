@@ -24,6 +24,11 @@ public class Room implements Inspectable {
         c.setRoom(this);
     }
 
+    public void addItem(Item i){
+        items.add(i);
+        i.setRoom(this);
+    }
+
     public void setDoor(Door d, char doorDirection){
         d.setRoom(this);
         if(doorDirection=='n'){
