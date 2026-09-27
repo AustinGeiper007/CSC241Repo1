@@ -17,7 +17,6 @@ public class DungeonParser extends DefaultHandler {
     // <editor-fold desc="GC">
     private String characterName;
     private String characterDescription;
-    private Room characterRoom;
     // <editor-fold desc="NPC">
     private boolean busy;
     // <editor-fold desc="Guard">
@@ -28,7 +27,6 @@ public class DungeonParser extends DefaultHandler {
     // <editor-fold desc="Player">
     private String playerName;
     private String playerDescription;
-    private Room playerRoom;
     // Player </editor-fold>
     // GC </editor-fold>
     // <editor-fold desc="Item">
@@ -37,7 +35,6 @@ public class DungeonParser extends DefaultHandler {
     private double weight;
     private boolean carryable;
     private boolean hidden;
-    private Room itemRoom;
     private Item superItem;
     private boolean withinSuperItem;
     // <editor-fold desc="Key">
