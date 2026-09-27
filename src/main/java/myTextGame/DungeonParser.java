@@ -8,20 +8,25 @@ import java.util.ArrayList;
 public class DungeonParser extends DefaultHandler {
     private ArrayList<Room> rooms = new ArrayList<>();
 
-    // Temp storage
-    // Doors
+    // <editor-fold desc="Temp Var Store">
+    // <editor-fold desc="Doors">
     private boolean locked;
     private Room r1;
     private Room r2;
-    // GC
+    // Doors </editor-fold>
+    // <editor-fold desc="GC">
     private String characterName;
     private String characterDescription;
     private Room characterRoom;
-    // NPC
+    // <editor-fold desc="NPC">
     private boolean busy;
-    // Guard
-    // Maid
-    // Item
+    // <editor-fold desc="Guard">
+    // Guard </editor-fold>
+    // <editor-fold desc="Maid">
+    // Maid </editor-fold>
+    // NPC </editor-fold>
+    // GC </editor-fold>
+    // <editor-fold desc="Item">
     private String itemName;
     private String itemDescription;
     private double weight;
@@ -30,9 +35,11 @@ public class DungeonParser extends DefaultHandler {
     private Room itemRoom;
     private Item superItem;
     private boolean withinSuperItem;
-    // Key
+    // <editor-fold desc="Key">
     private String keyDoorString;
-    // Room
+    // Key </editor-fold>
+    // Item </editor-fold>
+    // <editor-fold desc="Room">
     private Room activeRoom;
     private String roomName;
     private String roomDescription;
@@ -40,6 +47,8 @@ public class DungeonParser extends DefaultHandler {
     private Door eDoor;
     private Door sDoor;
     private Door wDoor;
+    // Room </editor-fold>
+    // Temp Var Store </editor-fold>
 
     public void startDocument() {
         System.out.println("Start of document");
