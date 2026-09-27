@@ -1,6 +1,6 @@
 package myTextGame;
 
-public class NPC extends GameCharacter {
+public abstract class NPC extends GameCharacter {
 
     public NPC(String name, String description){
         super(name, description);
