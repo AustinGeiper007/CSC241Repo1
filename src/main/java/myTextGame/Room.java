@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class Room implements Inspectable {
     private final ArrayList<GameCharacter> gameCharacters = new ArrayList<>();
+    private final ArrayList<Item> items = new ArrayList<>();
 
     private final String name;
     private final String description;
