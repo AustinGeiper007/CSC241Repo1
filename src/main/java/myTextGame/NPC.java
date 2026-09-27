@@ -2,8 +2,11 @@ package myTextGame;
 
 public abstract class NPC extends GameCharacter {
 
-    public NPC(String name, String description){
+    private boolean busy;
+
+    public NPC(String name, String description, boolean busy){
         super(name, description);
+        this.busy = busy;
     }
 
     @Override
