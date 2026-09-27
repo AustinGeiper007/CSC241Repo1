@@ -15,7 +15,7 @@ public class Room implements Inspectable {
     private Door wDoor;
 
     public Room(String name, String description){
-        this.name=name.toUpperCase();
+        this.name=name;
         this.description=description;
     }
 
@@ -44,7 +44,7 @@ public class Room implements Inspectable {
 
     @Override
     public String toString(){
-        StringBuilder returner = new StringBuilder(name + ": \n   " + description + "\nGuards: \n");
+        StringBuilder returner = new StringBuilder(name.toUpperCase() + ": \n   " + description + "\nGuards: \n");
         for(GameCharacter c : gameCharacters){
             returner.append("   ").append(c.toString()).append("\n");
         }
