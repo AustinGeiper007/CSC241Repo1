@@ -2,8 +2,8 @@ package myTextGame;
 
 public class Player extends GameCharacter {
 
-    public Player(){
-        super("PlayerName", "You, the player behind this keyboard");
+    public Player(String name, String description){
+        super(name,description);
     }
 
     @Override
