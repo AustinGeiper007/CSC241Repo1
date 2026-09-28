@@ -16,7 +16,7 @@ public class DungeonParser extends DefaultHandler {
      * - Doors                              |   |=|   |=|   |
      * + Items                              \      /W\      /
      * + Subitems                            \    ______   /
-     * - Keys                                 \___________/
+     * + Keys                                 \___________/
      */
 
     // <editor-fold desc="Temp Var Store">
