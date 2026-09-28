@@ -11,7 +11,6 @@ public class DungeonParser extends DefaultHandler {
     /* Things to parse checklist
      * + Rooms
      * + Players
-     * - NPCs
      * + Maid
      * + Guard
      * - Doors
