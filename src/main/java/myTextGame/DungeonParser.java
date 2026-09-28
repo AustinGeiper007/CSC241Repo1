@@ -73,108 +73,111 @@ public class DungeonParser extends DefaultHandler {
 //        for (int i = 0; i < attributes.getLength(); i++) {
 //            System.out.println("Attribute name: " + attributes.getLocalName(i) + ", value: " + attributes.getValue(i));
 //        }
-        if(qName.equals("room")){
-            roomName = attributes.getValue("name");
-            roomDesc = attributes.getValue("description");
-            activeRoom = new Room(roomName, roomDesc);
-        } else if(qName.equals("player")){
-            characterName = attributes.getValue("name");
-            characterDesc = attributes.getValue("description");
-            activeGC = new Player(characterName, characterDesc);
-        } else if(qName.equals("maid")){
-            characterName = attributes.getValue("name");
-            characterDesc = attributes.getValue("description");
-            if(attributes.getValue("cleaning").equals("true")){
-                busy = true;
-            } else {
-                busy = false;
+        switch (qName) {
+            case "room" -> {
+                roomName = attributes.getValue("name");
+                roomDesc = attributes.getValue("description");
+                activeRoom = new Room(roomName, roomDesc);
             }
-            activeGC = new Maid(characterName, characterDesc, busy);
-        } else if(qName.equals("guard")){
-            characterName = attributes.getValue("name");
-            characterDesc = attributes.getValue("description");
-            if(attributes.getValue("sleeping").equals("true")){
-                busy = true;
-            } else {
-                busy = false;
+            case "player" -> {
+                characterName = attributes.getValue("name");
+                characterDesc = attributes.getValue("description");
+                activeGC = new Player(characterName, characterDesc);
             }
-            activeGC = new Guard(characterName, characterDesc, busy);
-        } else if(qName.equals("item")){
-            // WARNING: ONLY WORKS FOR DEPTH-1 SUB-ITEMS
-            if(superItem == null){
-                itemName = attributes.getValue("name");
-                itemDesc = attributes.getValue("description");
-                weight = Double.parseDouble(attributes.getValue("weight"));
-                if(attributes.getValue("carryable").equals("true")){
-                    carryable = true;
+            case "maid" -> {
+                characterName = attributes.getValue("name");
+                characterDesc = attributes.getValue("description");
+                if (attributes.getValue("cleaning").equals("true")) {
+                    busy = true;
                 } else {
-                    carryable = false;
+                    busy = false;
                 }
-                if(attributes.getValue("hidden").equals("true")){
-                    hidden = true;
-                } else {
-                    hidden = false;
-                }
-                superItem = new Item(itemName, itemDesc, weight, carryable, hidden);
-            } else {
-                itemName = attributes.getValue("name");
-                itemDesc = attributes.getValue("description");
-                weight = Double.parseDouble(attributes.getValue("weight"));
-                if(attributes.getValue("carryable").equals("true")){
-                    carryable = true;
-                } else {
-                    carryable = false;
-                }
-                if(attributes.getValue("hidden").equals("true")){
-                    hidden = true;
-                } else {
-                    hidden = false;
-                }
-                subItem = new Item(itemName, itemDesc, weight, carryable, hidden);
-                superItem.addSubItem(subItem);
+                activeGC = new Maid(characterName, characterDesc, busy);
             }
-
+            case "guard" -> {
+                characterName = attributes.getValue("name");
+                characterDesc = attributes.getValue("description");
+                if (attributes.getValue("sleeping").equals("true")) {
+                    busy = true;
+                } else {
+                    busy = false;
+                }
+                activeGC = new Guard(characterName, characterDesc, busy);
+            }
+            case "item" -> {
+                // WARNING: ONLY WORKS FOR DEPTH-1 SUB-ITEMS
+                if (superItem == null) {
+                    itemName = attributes.getValue("name");
+                    itemDesc = attributes.getValue("description");
+                    weight = Double.parseDouble(attributes.getValue("weight"));
+                    if (attributes.getValue("carryable").equals("true")) {
+                        carryable = true;
+                    } else {
+                        carryable = false;
+                    }
+                    if (attributes.getValue("hidden").equals("true")) {
+                        hidden = true;
+                    } else {
+                        hidden = false;
+                    }
+                    superItem = new Item(itemName, itemDesc, weight, carryable, hidden);
+                } else {
+                    itemName = attributes.getValue("name");
+                    itemDesc = attributes.getValue("description");
+                    weight = Double.parseDouble(attributes.getValue("weight"));
+                    if (attributes.getValue("carryable").equals("true")) {
+                        carryable = true;
+                    } else {
+                        carryable = false;
+                    }
+                    if (attributes.getValue("hidden").equals("true")) {
+                        hidden = true;
+                    } else {
+                        hidden = false;
+                    }
+                    subItem = new Item(itemName, itemDesc, weight, carryable, hidden);
+                    superItem.addSubItem(subItem);
+                }
+            }
         }
     }
 
     public void endElement(String uri, String localName, String qName) {
 //        System.out.println("End of element: " + qName);
-        if(qName.equals("room")){
-            rooms.add(activeRoom);
-            roomName = "";
-            roomDesc = "";
-            activeRoom = null;
-        } else if(qName.equals("player")){
-            activeRoom.addCharacter(activeGC);
-            activeGC.setRoom(activeRoom);
-            characterName = "";
-            characterDesc = "";
-            activeGC = null;
-        } else if(qName.equals("maid")){
-            activeRoom.addCharacter(activeGC);
-            activeGC.setRoom(activeRoom);
-            characterName = "";
-            characterDesc = "";
-            busy = false;
-            activeGC = null;
-        } else if(qName.equals("guard")){
-            activeRoom.addCharacter(activeGC);
-            activeGC.setRoom(activeRoom);
-            characterName = "";
-            characterDesc = "";
-            busy = false;
-            activeGC = null;
-        } else if(qName.equals("item")){
-            itemName = "";
-            itemDesc = "";
-            weight = 0.0;
-            carryable = false;
-            hidden = false;
-            if(subItem != null){
-                subItem = null;
-            } else {
-                activeRoom.addItem(superItem);
-                superItem = null;
+        switch (qName) {
+            case "room" -> {
+                rooms.add(activeRoom);
+                roomName = "";
+                roomDesc = "";
+                activeRoom = null;
+            }
+            case "player" -> {
+                activeRoom.addCharacter(activeGC);
+                activeGC.setRoom(activeRoom);
+                characterName = "";
+                characterDesc = "";
+                activeGC = null;
+            }
+            case "maid", "guard" -> {
+                activeRoom.addCharacter(activeGC);
+                activeGC.setRoom(activeRoom);
+                characterName = "";
+                characterDesc = "";
+                busy = false;
+                activeGC = null;
+            }
+            case "item" -> {
+                itemName = "";
+                itemDesc = "";
+                weight = 0.0;
+                carryable = false;
+                hidden = false;
+                if (subItem != null) {
+                    subItem = null;
+                } else {
+                    activeRoom.addItem(superItem);
+                    superItem = null;
+                }
             }
         }
     }
