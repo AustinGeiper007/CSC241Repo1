@@ -14,10 +14,10 @@ public class DungeonParser extends DefaultHandler {
      * + Rooms                            |\__/,|   (`\
      * + Players                        _.|o o  |_   ) )
      * + Maid                         -(((---(((--------
-     * + Guard
-     * + Doors
-     * + Items
-     * + Subitems
+     * + Guard                          ________________
+     * + Doors                         |                |
+     * + Items                         |     Harold     |
+     * + Subitems                      |________________|
      * + Keys
      */
 
