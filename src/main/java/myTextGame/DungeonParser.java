@@ -100,6 +100,7 @@ public class DungeonParser extends DefaultHandler {
             }
             activeGC = new Guard(characterName, characterDesc, busy);
         } else if(qName.equals("item")){
+            // WARNING: ONLY WORKS FOR DEPTH-1 SUB-ITEMS
             if(superItem == null){
                 itemName = attributes.getValue("name");
                 itemDesc = attributes.getValue("description");
