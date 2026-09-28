@@ -10,6 +10,6 @@ public class Key extends Item{
 
     @Override
     public String toString(){
-        return super.toString() + "\n   " + doorString;
+        return super.toString() + "\n      Unlocks: " + doorString;
     }
 }

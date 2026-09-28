@@ -47,7 +47,7 @@ public class Item implements Inspectable {
             returner.append("\n      Sub-Items: ");
         }
         for(Item i: subItems){
-            returner.append("\n         ").append(i.toString());
+            returner.append("\n      ").append(i.toString());
         }
         return returner.toString();
     }
