@@ -42,6 +42,6 @@ public class Item implements Inspectable {
 
     @Override
     public String toString(){
-        return name + ": \n   " + description + "\n   Weight: " + weight + "\n   Can be carried: " + carryable;
+        return name + ": " + description + "\n      Weight: " + weight + "\n      Can be carried: " + carryable;
     }
 }

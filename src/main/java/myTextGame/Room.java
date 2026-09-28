@@ -48,6 +48,10 @@ public class Room implements Inspectable {
         for(GameCharacter c : gameCharacters){
             returner.append("   ").append(c.toString()).append("\n");
         }
+        returner.append("Items: \n");
+        for(Item i : items){
+            returner.append("   ").append(i.toString()).append("\n\n");
+        }
         if(nDoor!=null){
             returner.append("There is a door to the north. ");
             returner.append(nDoor).append("\n");
