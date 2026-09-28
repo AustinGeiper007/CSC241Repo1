@@ -81,8 +81,6 @@ public class DungeonParser extends DefaultHandler {
             characterName = attributes.getValue("name");
             characterDesc = attributes.getValue("description");
             activeGC = new Player(characterName, characterDesc);
-            activeRoom.addCharacter(activeGC);
-            activeGC.setRoom(activeRoom);
         } else if(qName.equals("maid")){
             characterName = attributes.getValue("name");
             characterDesc = attributes.getValue("description");
@@ -92,8 +90,6 @@ public class DungeonParser extends DefaultHandler {
                 busy = false;
             }
             activeGC = new Maid(characterName, characterDesc, busy);
-            activeRoom.addCharacter(activeGC);
-            activeGC.setRoom(activeRoom);
         } else if(qName.equals("guard")){
             characterName = attributes.getValue("name");
             characterDesc = attributes.getValue("description");
@@ -103,8 +99,6 @@ public class DungeonParser extends DefaultHandler {
                 busy = false;
             }
             activeGC = new Guard(characterName, characterDesc, busy);
-            activeRoom.addCharacter(activeGC);
-            activeGC.setRoom(activeRoom);
         }
     }
 
@@ -116,15 +110,21 @@ public class DungeonParser extends DefaultHandler {
             roomDesc = "";
             activeRoom = null;
         } else if(qName.equals("player")){
+            activeRoom.addCharacter(activeGC);
+            activeGC.setRoom(activeRoom);
             characterName = "";
             characterDesc = "";
             activeGC = null;
         } else if(qName.equals("maid")){
+            activeRoom.addCharacter(activeGC);
+            activeGC.setRoom(activeRoom);
             characterName = "";
             characterDesc = "";
             busy = false;
             activeGC = null;
         } else if(qName.equals("guard")){
+            activeRoom.addCharacter(activeGC);
+            activeGC.setRoom(activeRoom);
             characterName = "";
             characterDesc = "";
             busy = false;
