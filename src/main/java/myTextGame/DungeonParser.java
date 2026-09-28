@@ -4,6 +4,7 @@ import org.xml.sax.Attributes;
 import org.xml.sax.helpers.DefaultHandler;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class DungeonParser extends DefaultHandler {
     private final ArrayList<Room> rooms = new ArrayList<>();
@@ -28,6 +29,7 @@ public class DungeonParser extends DefaultHandler {
     private char doorDirectionChar;
     private Door activeDoor;
     private boolean doorExists;
+    private int existingDoorIndex;
     private Room r1;
     private Room r2;
     // Doors </editor-fold>
@@ -125,6 +127,24 @@ public class DungeonParser extends DefaultHandler {
                     subItem = new Key(itemName, itemDesc, keyDoorString, weight, hidden);
                     superItem.addSubItem(subItem);
                 }
+            } case "door" ->{
+                doorName = attributes.getValue("name");
+                doorDirectionChar = attributes.getValue("direction").charAt(0);
+                for(Door d: doors){
+                    if(Objects.equals(d.getName(), doorName)){
+                        doorExists = true;
+                        existingDoorIndex = doors.indexOf(d);
+                        activeDoor = d;
+                        activeRoom.setDoor(activeDoor, doorDirectionChar);
+                        break;
+                    }
+                }
+                if(!doorExists){
+                    doorDesc = attributes.getValue("description");
+                    locked = attributes.getValue("locked").equals("true");
+                    activeDoor = new Door(doorName, doorDesc, locked);
+                    activeRoom.setDoor(activeDoor, doorDirectionChar);
+                }
             }
         }
     }
@@ -178,6 +198,13 @@ public class DungeonParser extends DefaultHandler {
                     activeRoom.addItem(superItem);
                     superItem = null;
                 }
+            }
+            case "door" -> {
+                doorName = "";
+                doorDesc = "";
+                doorDirectionChar = 'x';
+                doorExists = false;
+                activeDoor = null;
             }
         }
     }
