@@ -87,21 +87,13 @@ public class DungeonParser extends DefaultHandler {
             case "maid" -> {
                 characterName = attributes.getValue("name");
                 characterDesc = attributes.getValue("description");
-                if (attributes.getValue("cleaning").equals("true")) {
-                    busy = true;
-                } else {
-                    busy = false;
-                }
+                busy = attributes.getValue("cleaning").equals("true");
                 activeGC = new Maid(characterName, characterDesc, busy);
             }
             case "guard" -> {
                 characterName = attributes.getValue("name");
                 characterDesc = attributes.getValue("description");
-                if (attributes.getValue("sleeping").equals("true")) {
-                    busy = true;
-                } else {
-                    busy = false;
-                }
+                busy = attributes.getValue("sleeping").equals("true");
                 activeGC = new Guard(characterName, characterDesc, busy);
             }
             case "item" -> {
