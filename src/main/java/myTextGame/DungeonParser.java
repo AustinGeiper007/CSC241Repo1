@@ -14,8 +14,8 @@ public class DungeonParser extends DefaultHandler {
      * + Maid
      * + Guard
      * - Doors
-     * - Items
-     * - Subitems
+     * + Items
+     * + Subitems
      * - Keys
      */
 
@@ -99,6 +99,40 @@ public class DungeonParser extends DefaultHandler {
                 busy = false;
             }
             activeGC = new Guard(characterName, characterDesc, busy);
+        } else if(qName.equals("item")){
+            if(superItem == null){
+                itemName = attributes.getValue("name");
+                itemDesc = attributes.getValue("description");
+                weight = Double.parseDouble(attributes.getValue("weight"));
+                if(attributes.getValue("carryable").equals("true")){
+                    carryable = true;
+                } else {
+                    carryable = false;
+                }
+                if(attributes.getValue("hidden").equals("true")){
+                    hidden = true;
+                } else {
+                    hidden = false;
+                }
+                superItem = new Item(itemName, itemDesc, weight, carryable, hidden);
+            } else {
+                itemName = attributes.getValue("name");
+                itemDesc = attributes.getValue("description");
+                weight = Double.parseDouble(attributes.getValue("weight"));
+                if(attributes.getValue("carryable").equals("true")){
+                    carryable = true;
+                } else {
+                    carryable = false;
+                }
+                if(attributes.getValue("hidden").equals("true")){
+                    hidden = true;
+                } else {
+                    hidden = false;
+                }
+                subItem = new Item(itemName, itemDesc, weight, carryable, hidden);
+                superItem.addSubItem(subItem);
+            }
+
         }
     }
 
@@ -129,6 +163,18 @@ public class DungeonParser extends DefaultHandler {
             characterDesc = "";
             busy = false;
             activeGC = null;
+        } else if(qName.equals("item")){
+            itemName = "";
+            itemDesc = "";
+            weight = 0.0;
+            carryable = false;
+            hidden = false;
+            if(subItem != null){
+                subItem = null;
+            } else {
+                activeRoom.addItem(superItem);
+                superItem = null;
+            }
         }
     }
 
