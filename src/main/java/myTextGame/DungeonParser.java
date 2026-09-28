@@ -11,14 +11,14 @@ public class DungeonParser extends DefaultHandler {
     private final ArrayList<Door> doors = new ArrayList<>();
 
     /* Things to parse checklist
-     * + Rooms                              |\             /|
-     * + Players                            | \           / |
-     * + Maid                               |  \_________/  |
-     * + Guard                              |   ___   ___   |
-     * - Doors                              |   |=|   |=|   |
-     * + Items                              \      /W\      /
-     * + Subitems                            \    ______   /
-     * + Keys                                 \___________/
+     * + Rooms                          |\__/,|   (`\
+     * + Players                      _.|o o  |_   ) )
+     * + Maid                       -(((---(((--------
+     * + Guard
+     * + Doors
+     * + Items
+     * + Subitems
+     * + Keys
      */
 
     // <editor-fold desc="Temp Var Store">
@@ -216,4 +216,3 @@ public class DungeonParser extends DefaultHandler {
         }
     }
 }
-
