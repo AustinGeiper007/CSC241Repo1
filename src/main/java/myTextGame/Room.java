@@ -33,12 +33,16 @@ public class Room implements Inspectable {
         d.setRoom(this);
         if(doorDirection=='n'){
             nDoor = d;
+            d.setRoom(this);
         } else if(doorDirection=='e'){
             eDoor = d;
+            d.setRoom(this);
         } else if(doorDirection=='s'){
             sDoor = d;
+            d.setRoom(this);
         } else if(doorDirection=='w'){
             wDoor = d;
+            d.setRoom(this);
         }
     }
 
