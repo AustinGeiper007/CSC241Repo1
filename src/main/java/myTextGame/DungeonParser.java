@@ -82,6 +82,17 @@ public class DungeonParser extends DefaultHandler {
             activeGC = new Player(characterName, characterDesc);
             activeRoom.addCharacter(activeGC);
             activeGC.setRoom(activeRoom);
+        } else if(qName.equals("maid")){
+            characterName = attributes.getValue("name");
+            characterDesc = attributes.getValue("description");
+            if(attributes.getValue("cleaning").equals("true")){
+                busy = true;
+            } else {
+                busy = false;
+            }
+            activeGC = new Maid(characterName, characterDesc, busy);
+            activeRoom.addCharacter(activeGC);
+            activeGC.setRoom(activeRoom);
         }
     }
 
@@ -95,6 +106,11 @@ public class DungeonParser extends DefaultHandler {
         } else if(qName.equals("player")){
             characterName = "";
             characterDesc = "";
+            activeGC = null;
+        } else if(qName.equals("maid")){
+            characterName = "";
+            characterDesc = "";
+            busy = false;
             activeGC = null;
         }
     }
