@@ -58,10 +58,12 @@ public class DungeonParser extends DefaultHandler {
     // Room </editor-fold>
     // Temp Var Store </editor-fold>
 
+    @Override
     public void startDocument() {
 //        System.out.println("Start of document");
     }
 
+    @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) {
 //        System.out.println("Start of element: " + qName);
 //        for (int i = 0; i < attributes.getLength(); i++) {
@@ -138,6 +140,7 @@ public class DungeonParser extends DefaultHandler {
         }
     }
 
+    @Override
     public void endElement(String uri, String localName, String qName) {
 //        System.out.println("End of element: " + qName);
         switch (qName) {
@@ -198,6 +201,7 @@ public class DungeonParser extends DefaultHandler {
         }
     }
 
+    @Override
     public void endDocument() {
 //        System.out.println("End of document");
         for(Room r : rooms){

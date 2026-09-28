@@ -16,6 +16,7 @@ public class LibraryParser extends DefaultHandler {
     private String movieYear;
     private String movieLength;
 
+    @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) {
         if(qName.equals("book")){
             // when the tag is a book tag, get the title and author
@@ -41,6 +42,7 @@ public class LibraryParser extends DefaultHandler {
 
     }
 
+    @Override
     public void endElement(String uri, String localName, String qName) {
         if(qName.equals("book")){
             //build the book and add to arraylist
@@ -60,6 +62,7 @@ public class LibraryParser extends DefaultHandler {
         movieYear = "";
     }
 
+    @Override
     public void endDocument() {
         // When do parsing, print out library
         System.out.println("Books in the library");
