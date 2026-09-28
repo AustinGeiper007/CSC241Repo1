@@ -42,7 +42,10 @@ public class Item implements Inspectable {
 
     @Override
     public String toString(){
-        StringBuilder returner = new StringBuilder(name + ": " + description + "\n      Weight: " + weight + "\n      Can be carried: " + carryable + "\n      Sub-Items: ");
+        StringBuilder returner = new StringBuilder(name + ": " + description + "\n      Weight: " + weight + "\n      Can be carried: " + carryable);
+        if(!subItems.isEmpty()){
+            returner.append("\n      Sub-Items: ");
+        }
         for(Item i: subItems){
             returner.append("\n         ").append(i.toString());
         }
