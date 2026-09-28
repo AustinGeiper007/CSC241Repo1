@@ -62,7 +62,7 @@ public class Room implements Inspectable {
         returner.append("   North: ").append(nDoor).append("\n");
         returner.append("   East: ").append(eDoor).append("\n");
         returner.append("   South: ").append(sDoor).append("\n");
-        returner.append("   West: ").append(wDoor).append("\n");
+        returner.append("   West: ").append(wDoor).append("\n\n");
         return returner.toString();
     }
 
