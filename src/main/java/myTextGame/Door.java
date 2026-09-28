@@ -62,10 +62,6 @@ public class Door implements Inspectable {
 
     @Override
     public String toString(){
-        if(locked){
-            return "The door is locked";
-        } else {
-            return "The door is unlocked";
-        }
+        return name + "[Locked: " + locked + "]: " + description;
     }
 }
