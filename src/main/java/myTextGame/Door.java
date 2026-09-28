@@ -1,15 +1,21 @@
 package myTextGame;
 
 public class Door implements Inspectable {
+    private String name;
+    private String description;
     private Room room1;
     private Room room2;
     private boolean locked;
 
-    public Door(){
+    public Door(String name, String description){
+        this.name = name;
+        this.description = description;
         locked = false;
     }
 
-    public Door(boolean locked){
+    public Door(String name, String description, boolean locked){
+        this.name = name;
+        this.description = description;
         this.locked = locked;
     }
 
@@ -43,6 +49,10 @@ public class Door implements Inspectable {
         }else{
             lock();
         }
+    }
+
+    public String getName(){
+        return name;
     }
 
     @Override
