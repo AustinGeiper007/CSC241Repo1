@@ -13,7 +13,7 @@ public class DungeonParser extends DefaultHandler {
      * + Players
      * - NPCs
      * + Maid
-     * - Guard
+     * + Guard
      * - Doors
      * - Items
      * - Subitems
@@ -93,6 +93,17 @@ public class DungeonParser extends DefaultHandler {
             activeGC = new Maid(characterName, characterDesc, busy);
             activeRoom.addCharacter(activeGC);
             activeGC.setRoom(activeRoom);
+        } else if(qName.equals("guard")){
+            characterName = attributes.getValue("name");
+            characterDesc = attributes.getValue("description");
+            if(attributes.getValue("sleeping").equals("true")){
+                busy = true;
+            } else {
+                busy = false;
+            }
+            activeGC = new Guard(characterName, characterDesc, busy);
+            activeRoom.addCharacter(activeGC);
+            activeGC.setRoom(activeRoom);
         }
     }
 
@@ -108,6 +119,11 @@ public class DungeonParser extends DefaultHandler {
             characterDesc = "";
             activeGC = null;
         } else if(qName.equals("maid")){
+            characterName = "";
+            characterDesc = "";
+            busy = false;
+            activeGC = null;
+        } else if(qName.equals("guard")){
             characterName = "";
             characterDesc = "";
             busy = false;
