@@ -21,6 +21,8 @@ public class DungeonParser extends DefaultHandler {
 
     // <editor-fold desc="Temp Var Store">
     // <editor-fold desc="Doors">
+    private String doorName;
+    private String doorDesc;
     private boolean locked;
     private Room r1;
     private Room r2;
