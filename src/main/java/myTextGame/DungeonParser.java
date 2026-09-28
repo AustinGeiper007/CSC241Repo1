@@ -29,9 +29,6 @@ public class DungeonParser extends DefaultHandler {
     private char doorDirectionChar;
     private Door activeDoor;
     private boolean doorExists;
-    private int existingDoorIndex;
-    private Room r1;
-    private Room r2;
     // Doors </editor-fold>
     // <editor-fold desc="GC">
     private String characterName;
@@ -39,13 +36,6 @@ public class DungeonParser extends DefaultHandler {
     private GameCharacter activeGC;
     // <editor-fold desc="NPC">
     private boolean busy;
-    // <editor-fold desc="Guard">
-    // Guard </editor-fold>
-    // <editor-fold desc="Maid">
-    // Maid </editor-fold>
-    // NPC </editor-fold>
-    // <editor-fold desc="Player">
-    // Player </editor-fold>
     // GC </editor-fold>
     // <editor-fold desc="Item">
     private String itemName;
@@ -133,7 +123,6 @@ public class DungeonParser extends DefaultHandler {
                 for(Door d: doors){
                     if(Objects.equals(d.getName(), doorName)){
                         doorExists = true;
-                        existingDoorIndex = doors.indexOf(d);
                         activeDoor = d;
                         activeRoom.setDoor(activeDoor, doorDirectionChar);
                         break;
