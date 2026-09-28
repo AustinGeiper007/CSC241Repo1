@@ -45,8 +45,10 @@ public class DungeonParser extends DefaultHandler {
     private double weight;
     private boolean carryable;
     private boolean hidden;
+    // Items will be assumed to be superItems, unless superItem != null, then they will be stored in subItem
+    // ONLY WORKS FOR SUB ITEMS OF DEPTH 1!!!
     private Item superItem;
-    private boolean withinSuperItem;
+    private Item subItem;
     // <editor-fold desc="Key">
     private String keyDoorString;
     // Key </editor-fold>
