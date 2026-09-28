@@ -7,6 +7,7 @@ import java.util.ArrayList;
 
 public class DungeonParser extends DefaultHandler {
     private final ArrayList<Room> rooms = new ArrayList<>();
+    private final ArrayList<Door> doors = new ArrayList<>();
 
     /* Things to parse checklist
      * + Rooms                              |\             /|
@@ -24,6 +25,9 @@ public class DungeonParser extends DefaultHandler {
     private String doorName;
     private String doorDesc;
     private boolean locked;
+    private char doorDirectionChar;
+    private Door activeDoor;
+    private boolean doorExists;
     private Room r1;
     private Room r2;
     // Doors </editor-fold>
@@ -59,10 +63,6 @@ public class DungeonParser extends DefaultHandler {
     private Room activeRoom;
     private String roomName;
     private String roomDesc;
-    private Door nDoor;
-    private Door eDoor;
-    private Door sDoor;
-    private Door wDoor;
     // Room </editor-fold>
     // Temp Var Store </editor-fold>
 
