@@ -11,9 +11,9 @@ public class DungeonParser extends DefaultHandler {
     private final ArrayList<Door> doors = new ArrayList<>();
 
     /* Things to parse checklist
-     * + Rooms                          |\__/,|   (`\
-     * + Players                      _.|o o  |_   ) )
-     * + Maid                       -(((---(((--------
+     * + Rooms                            |\__/,|   (`\
+     * + Players                        _.|o o  |_   ) )
+     * + Maid                         -(((---(((--------
      * + Guard
      * + Doors
      * + Items
