@@ -110,6 +110,20 @@ public class DungeonParser extends DefaultHandler {
                     superItem.addSubItem(subItem);
                 }
             }
+            case "key" -> {
+                itemName = attributes.getValue("name");
+                itemDesc = attributes.getValue("description");
+                weight = Double.parseDouble(attributes.getValue("weight"));
+                carryable = attributes.getValue("carryable").equals("true");
+                hidden = attributes.getValue("hidden").equals("true");
+                keyDoorString = attributes.getValue("door");
+                if(superItem == null){
+                    superItem = new Key(itemName, itemDesc, keyDoorString, weight, hidden);
+                } else {
+                    subItem = new Key(itemName, itemDesc, keyDoorString, weight, hidden);
+                    superItem.addSubItem(subItem);
+                }
+            }
         }
     }
 
@@ -144,6 +158,19 @@ public class DungeonParser extends DefaultHandler {
                 carryable = false;
                 hidden = false;
                 if (subItem != null) {
+                    subItem = null;
+                } else {
+                    activeRoom.addItem(superItem);
+                    superItem = null;
+                }
+            }
+            case "key" -> {
+                itemName = "";
+                itemDesc = "";
+                carryable = false;
+                hidden = false;
+                keyDoorString = "";
+                if (subItem != null){
                     subItem = null;
                 } else {
                     activeRoom.addItem(superItem);
