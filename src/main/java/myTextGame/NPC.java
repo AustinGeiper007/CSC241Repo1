@@ -9,4 +9,13 @@ public abstract class NPC extends GameCharacter {
         this.busy = busy;
     }
 
+    @Override
+    public String toString(){
+        if(busy){
+            return super.toString() + "[BUSY]";
+        } else {
+            return super.toString() + "[NOT BUSY]";
+        }
+    }
+
 }
