@@ -102,31 +102,15 @@ public class DungeonParser extends DefaultHandler {
                     itemName = attributes.getValue("name");
                     itemDesc = attributes.getValue("description");
                     weight = Double.parseDouble(attributes.getValue("weight"));
-                    if (attributes.getValue("carryable").equals("true")) {
-                        carryable = true;
-                    } else {
-                        carryable = false;
-                    }
-                    if (attributes.getValue("hidden").equals("true")) {
-                        hidden = true;
-                    } else {
-                        hidden = false;
-                    }
+                    carryable = attributes.getValue("carryable").equals("true");
+                    hidden = attributes.getValue("hidden").equals("true");
                     superItem = new Item(itemName, itemDesc, weight, carryable, hidden);
                 } else {
                     itemName = attributes.getValue("name");
                     itemDesc = attributes.getValue("description");
                     weight = Double.parseDouble(attributes.getValue("weight"));
-                    if (attributes.getValue("carryable").equals("true")) {
-                        carryable = true;
-                    } else {
-                        carryable = false;
-                    }
-                    if (attributes.getValue("hidden").equals("true")) {
-                        hidden = true;
-                    } else {
-                        hidden = false;
-                    }
+                    carryable = attributes.getValue("carryable").equals("true");
+                    hidden = attributes.getValue("hidden").equals("true");
                     subItem = new Item(itemName, itemDesc, weight, carryable, hidden);
                     superItem.addSubItem(subItem);
                 }
