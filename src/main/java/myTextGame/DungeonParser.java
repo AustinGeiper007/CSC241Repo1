@@ -6,7 +6,7 @@ import org.xml.sax.helpers.DefaultHandler;
 import java.util.ArrayList;
 
 public class DungeonParser extends DefaultHandler {
-    private ArrayList<Room> rooms = new ArrayList<>();
+    private final ArrayList<Room> rooms = new ArrayList<>();
 
     /* Things to parse checklist
      * + Rooms
