@@ -7,12 +7,6 @@ public class Door implements Inspectable {
     private Room room2;
     private boolean locked;
 
-    public Door(String name, String description){
-        this.name = name;
-        this.description = description;
-        locked = false;
-    }
-
     public Door(String name, String description, boolean locked){
         this.name = name;
         this.description = description;
