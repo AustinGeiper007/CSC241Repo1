@@ -208,4 +208,8 @@ public class DungeonParser extends DefaultHandler {
 //            System.out.println(r);
 //        }
     }
+
+    public ArrayList<Room> returnRoomArray(){
+        return new ArrayList<>(rooms);
+    }
 }
