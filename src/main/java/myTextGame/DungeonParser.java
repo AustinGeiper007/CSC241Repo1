@@ -204,8 +204,8 @@ public class DungeonParser extends DefaultHandler {
     @Override
     public void endDocument() {
 //        System.out.println("End of document");
-        for(Room r : rooms){
-            System.out.println(r);
-        }
+//        for(Room r : rooms){
+//            System.out.println(r);
+//        }
     }
 }
