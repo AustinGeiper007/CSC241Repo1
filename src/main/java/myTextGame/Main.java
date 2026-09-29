@@ -21,21 +21,26 @@ public class Main {
         }
 
         ArrayList<Room> roomArray = parser.returnRoomArray();
-
-        System.out.println("Enter a room name: ");
-        String roomName = sc.nextLine();
-        Room targetRoom = null;
-        for(Room r : roomArray){
-            if(r.getName().equals(roomName)){
-                targetRoom = r;
+        while(true){
+            System.out.println("Enter a room name (or EXIT): ");
+            String roomName = sc.nextLine();
+            if(roomName.equals("EXIT")){
                 break;
             }
-        }
 
-        if(targetRoom != null){
-            System.out.println(targetRoom);
-        } else {
-            System.out.println("No such room exists");
+            Room targetRoom = null;
+            for(Room r : roomArray){
+                if(r.getName().equals(roomName)){
+                    targetRoom = r;
+                    break;
+                }
+            }
+
+            if(targetRoom != null){
+                System.out.println(targetRoom);
+            } else {
+                System.out.println("No such room exists");
+            }
         }
 
 
