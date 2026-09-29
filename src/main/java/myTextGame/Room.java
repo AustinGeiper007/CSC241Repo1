@@ -46,6 +46,10 @@ public class Room implements Inspectable {
         }
     }
 
+    public String getName(){
+        return name;
+    }
+
     @Override
     public String toString(){
         StringBuilder returner = new StringBuilder(name.toUpperCase() + ": " + description + "\nOccupants: \n");
