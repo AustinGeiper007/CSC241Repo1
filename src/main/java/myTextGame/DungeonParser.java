@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 public class DungeonParser extends DefaultHandler {
-    private final ArrayList<Room> rooms = new ArrayList<>();
+    public final ArrayList<Room> rooms = new ArrayList<>();
     private final ArrayList<Door> doors = new ArrayList<>();
 
     /* Things to parse checklist
