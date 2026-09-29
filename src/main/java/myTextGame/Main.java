@@ -1,12 +1,18 @@
 package myTextGame;
 
 import javax.xml.parsers.SAXParserFactory;
+import java.util.Scanner;
 
 public class Main {
     static void main(){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter a file name: ");
+        String fileName = sc.nextLine();
+        System.out.println("File name: " + fileName);
+
         SAXParserFactory spf = SAXParserFactory.newInstance();
         try {
-            spf.newSAXParser().parse("exampleDungeonXML.xml", new DungeonParser());
+            spf.newSAXParser().parse(fileName, new DungeonParser());
         } catch (Exception e) {
             e.printStackTrace();
         }
