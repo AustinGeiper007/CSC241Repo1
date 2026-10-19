@@ -35,6 +35,10 @@ public class Item implements Inspectable {
         superItem = i;
     }
 
+    public double getWeight(){
+        return weight;
+    }
+
     @Override
     public String inspectString() {
         return "";
