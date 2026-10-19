@@ -15,7 +15,14 @@ public class Inventory {
         this.maxWeight = maxWeight;
     }
 
-    public void addItem(Item i){
-        itemsArray.add(i);
+    public boolean addItem(Item i){
+        // Returns boolean based on whether item was added to inventory and adds it if it can
+        if(currentWeight + i.getWeight() > maxWeight){
+            return false;
+        } else {
+            itemsArray.add(i);
+            currentWeight += i.getWeight();
+            return true;
+        }
     }
 }
