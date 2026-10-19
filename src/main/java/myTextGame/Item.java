@@ -35,10 +35,6 @@ public class Item implements Inspectable {
         superItem = i;
     }
 
-    public boolean hasSubItems(){
-        return subItems.getFirst() != null;
-    }
-
     @Override
     public String inspectString() {
         return "";
