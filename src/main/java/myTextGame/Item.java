@@ -13,6 +13,7 @@ public class Item implements Inspectable {
     protected Room room;
     protected Item superItem;
     protected ArrayList<Item> subItems = new ArrayList<>();
+    protected GameCharacter holder = null;
 
     public Item(String name, String description, double weight, boolean carryable, boolean hidden){
         this.name = name;
