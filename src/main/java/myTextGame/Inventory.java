@@ -29,5 +29,6 @@ public class Inventory {
         Item item = itemsArray.get(i);
         itemsArray.remove(i);
         item.dropInCurrentRoom();
+        currentWeight -= item.getWeight();
     }
 }
