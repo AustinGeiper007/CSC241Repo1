@@ -41,6 +41,9 @@ public class Player extends GameCharacter {
                 case "exit" -> {
                     playing = false;
                 }
+                default -> {
+
+                }
             }
         }
     }
