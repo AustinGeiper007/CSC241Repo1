@@ -25,10 +25,15 @@ public class Inventory {
         }
     }
 
-    public void dropItem(int i){
-        Item item = itemsArray.get(i);
-        itemsArray.remove(i);
-        item.dropInCurrentRoom();
-        currentWeight -= item.getWeight();
+    public boolean dropItem(int i){
+        if (i >= 0 && i < itemsArray.size()) {
+            Item item = itemsArray.get(i);
+            itemsArray.remove(i);
+            item.dropInCurrentRoom();
+            currentWeight -= item.getWeight();
+            return true;
+        } else {
+            return false;
+        }
     }
 }
