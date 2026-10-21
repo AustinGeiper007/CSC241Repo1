@@ -24,4 +24,10 @@ public class Inventory {
             return true;
         }
     }
+
+    public void dropItem(int i){
+        Item item = itemsArray.get(i);
+        itemsArray.remove(i);
+        item.dropInCurrentRoom();
+    }
 }

@@ -59,6 +59,10 @@ public class Item implements Inspectable {
         return weight;
     }
 
+    public GameCharacter getHolder(){
+        return holder;
+    }
+
     public void pickedUp(GameCharacter holder){
         // Use method when picked up
         /* Checklist
@@ -76,6 +80,16 @@ public class Item implements Inspectable {
         exitRoom();
         this.holder = holder;
 
+    }
+
+    public void dropInCurrentRoom(){
+        Room room  = holder.getRoom();
+        room.addItem(this);
+        holder = null;
+        for(Item i : subItems){
+            i.setRoom(room);
+            i.holder = null;
+        }
     }
 
     @Override

@@ -15,8 +15,16 @@ public abstract class GameCharacter implements Inspectable {
         this.room = room;
     }
 
+    public Room getRoom(){
+        return room;
+    }
+
     public boolean pickUpItem(Item i){
         return inventory.addItem(i);
+    }
+
+    public void putDownItem(int idx){
+        inventory.dropItem(idx);
     }
 
     @Override
