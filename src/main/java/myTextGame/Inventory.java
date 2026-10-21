@@ -6,13 +6,16 @@ public class Inventory {
     private final ArrayList<Item> itemsArray = new ArrayList<>();
     private double currentWeight = 0.0;
     private double maxWeight;
+    private GameCharacter owner;
 
-    public Inventory(){
+    public Inventory(GameCharacter owner){
         this.maxWeight = 25.0;
+        this.owner = owner;
     }
 
-    public Inventory(double maxWeight){
+    public Inventory(GameCharacter owner, double maxWeight){
         this.maxWeight = maxWeight;
+        this.owner = owner;
     }
 
     public boolean addItem(Item i){
