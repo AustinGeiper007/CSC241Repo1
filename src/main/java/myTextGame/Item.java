@@ -25,6 +25,16 @@ public class Item implements Inspectable {
 
     public void setRoom(Room r){
         this.room = r;
+        for(Item i : subItems){
+            i.setRoom(r);
+        }
+    }
+
+    public void exitRoom(){
+        room.removeItem(this);
+        for(Item i : subItems){
+            i.exitRoom();
+        }
     }
 
     public void addSubItem(Item i){
@@ -32,12 +42,40 @@ public class Item implements Inspectable {
         i.assignSuperItem(this);
     }
 
+    public void removeSubItem(Item i){
+        subItems.remove(i);
+        i.exitSuperItem();
+    }
+
     public void assignSuperItem(Item i){
         superItem = i;
     }
 
+    public void exitSuperItem(){
+        superItem = null;
+    }
+
     public double getWeight(){
         return weight;
+    }
+
+    public void pickedUp(GameCharacter holder){
+        // Use method when picked up
+        /* Checklist
+         * + Removed from its superItem
+         * + Remove reference to superItem
+         * + Removed from its room
+         * + Remove reference to the room
+         * + Assigned its holder
+         * ~ Holder picks it up/adds to inventory
+         * (^ Done in the inventory class not here)
+         */
+        if(superItem != null){
+            superItem.removeSubItem(this);
+        }
+        exitRoom();
+        this.holder = holder;
+
     }
 
     @Override

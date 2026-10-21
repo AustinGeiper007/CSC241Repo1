@@ -4,6 +4,7 @@ public abstract class GameCharacter implements Inspectable {
     protected final String name;
     protected final String description;
     protected Room room;
+    protected Inventory inventory = new Inventory(this);
 
     public GameCharacter(String name, String description){
         this.name = name;
@@ -12,6 +13,10 @@ public abstract class GameCharacter implements Inspectable {
 
     public void setRoom(Room room){
         this.room = room;
+    }
+
+    public boolean pickUpItem(Item i){
+        return inventory.addItem(i);
     }
 
     @Override
