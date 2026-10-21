@@ -33,6 +33,7 @@ public class Player extends GameCharacter {
              * - Drop
              * - Inventory
              * + Exit
+             * + Catch-all
              */
             switch (cmd){
                 case "help", "1" -> {
@@ -42,7 +43,7 @@ public class Player extends GameCharacter {
                     playing = false;
                 }
                 default -> {
-
+                    System.out.println("Command not recognized: please try again. (Use \"help\" or \"1\" to view command list");
                 }
             }
         }
