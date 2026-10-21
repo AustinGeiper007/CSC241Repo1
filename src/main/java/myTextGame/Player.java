@@ -11,25 +11,32 @@ public class Player extends GameCharacter {
     }
 
     public void play(Scanner s){
-        String helpString = "";
+        //<editor-fold desc="Help String">
+        String helpString = "1. help - outputs menu containing full command list that you can use\n2. look - get a description of the room you are in and its contents\n3-6. North/East/South/West - Go through the door in that direction to the next room\n7. inspect:[itemname/doorname/charactername] - input one of the following to see the details about that item, door or character\n8. lock:[doorname]/unlock:[doorname] - locks and unlocks given doors respectively\n9. pickup:[itemname] - pick up the item\n10. drop:[itemname] - drop the item in the room you are in\n11. inventory - prints out your inventory information\n12. exit - quit the game";
+        //</editor-fold>
+
         while(playing){
             // Grab next line
             String cmd = s.nextLine();
 
             // MAIN SWITCH OF DOOM
             /* Needs:
-             * - help
+             * + help
              * - look
-             * - Movement (NESW)
+             * - North
+             * - East
+             * - South
+             * - West
              * - Inspect (god help us all)
              * - Door locking/unlocking
              * - Pickup
              * - Drop
+             * - Inventory
              * + Exit
              */
             switch (cmd){
                 case "help", "1" -> {
-
+                    System.out.println(helpString);
                 }
                 case "exit" -> {
                     playing = false;
