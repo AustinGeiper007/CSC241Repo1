@@ -23,8 +23,8 @@ public abstract class GameCharacter implements Inspectable {
         return inventory.addItem(i);
     }
 
-    public void putDownItem(int idx){
-        inventory.dropItem(idx);
+    public boolean putDownItem(int idx){
+        return inventory.dropItem(idx);
     }
 
     @Override
