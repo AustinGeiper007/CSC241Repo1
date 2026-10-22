@@ -14,7 +14,7 @@ public class Player extends GameCharacter {
         //<editor-fold desc="Long strings">
         String helpString = "1. help - outputs menu containing full command list that you can use\n" +
                             "2. look - get a description of the room you are in and its contents\n" +
-                            "3-6. North/East/South/West - Go through the door in that direction to the next room\n" +
+                            "3-6. north/east/south/west - Go through the door in that direction to the next room\n" +
                             "7. inspect:[itemname/doorname/charactername] - input one of the following to see the details about that item, door or character\n" +
                             "8/9. lock:[doorname]/unlock:[doorname] - locks and unlocks given doors respectively\n" +
                             "10. pickup:[itemname] - pick up the item\n" +
