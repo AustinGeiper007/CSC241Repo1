@@ -71,6 +71,7 @@ public class Player extends GameCharacter {
                     System.out.println(room);
                 }
                 case "exit", "13" -> {
+                    System.out.println("Don't turn out the lights...\n[CONNECTION TERMINATED]");
                     playing = false;
                 }
                 default -> {
