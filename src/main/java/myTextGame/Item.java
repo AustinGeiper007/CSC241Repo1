@@ -59,6 +59,14 @@ public class Item implements Inspectable {
         return weight;
     }
 
+    public boolean isCarryable(){
+        return carryable;
+    }
+
+    public boolean isHidden() {
+        return hidden;
+    }
+
     public GameCharacter getHolder(){
         return holder;
     }
