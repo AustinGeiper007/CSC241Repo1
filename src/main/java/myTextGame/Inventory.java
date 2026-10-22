@@ -15,7 +15,7 @@ public class Inventory {
 
     public boolean addItem(Item i){
         // Returns boolean based on whether item was added to inventory and adds it if it can
-        if(currentWeight + i.getWeight() > maxWeight){
+        if((currentWeight + i.getWeight() > maxWeight) || !i.isCarryable()){
             return false;
         } else {
             itemsArray.add(i);
