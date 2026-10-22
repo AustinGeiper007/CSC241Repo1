@@ -14,7 +14,7 @@ public abstract class NPC extends GameCharacter {
         if(busy){
             return super.toString() + "[BUSY]";
         } else {
-            return super.toString() + "[NOT BUSY]";
+            return super.toString() + " [NOT BUSY]";
         }
     }
 
