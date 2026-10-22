@@ -32,17 +32,17 @@ public class Player extends GameCharacter {
             /* Needs:
              * + help
              * - look
-             * - North
-             * - East
-             * - South
-             * - West
-             * - Inspect (god help us all)
-             * - Door locking/unlocking
-             * - Pickup
-             * - Drop
-             * - Inventory
-             * + Exit
-             * + Catch-all
+             * - north
+             * - east
+             * - south
+             * - west
+             * - inspect (god help us all)
+             * - door locking/unlocking
+             * - pickup
+             * - drop
+             * - inventory
+             * + exit
+             * + catch-all
              */
             switch (cmd){
                 case "help", "1" -> {
