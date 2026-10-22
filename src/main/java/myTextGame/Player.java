@@ -31,7 +31,7 @@ public class Player extends GameCharacter {
             // MAIN SWITCH OF DOOM
             /* Needs:
              * + help
-             * - look
+             * + look
              * - north
              * - east
              * - south
@@ -47,6 +47,9 @@ public class Player extends GameCharacter {
             switch (cmd){
                 case "help", "1" -> {
                     System.out.println(helpString);
+                }
+                case "look", "2" -> {
+                    System.out.println(room);
                 }
                 case "exit", "13" -> {
                     playing = false;
