@@ -152,14 +152,12 @@ public class DungeonParser extends DefaultHandler {
             }
             case "player" -> {
                 activeRoom.addCharacter(activeGC);
-                activeGC.setRoom(activeRoom);
                 characterName = "";
                 characterDesc = "";
                 activeGC = null;
             }
             case "maid", "guard" -> {
                 activeRoom.addCharacter(activeGC);
-                activeGC.setRoom(activeRoom);
                 characterName = "";
                 characterDesc = "";
                 busy = false;
