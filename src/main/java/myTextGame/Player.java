@@ -24,9 +24,28 @@ public class Player extends GameCharacter {
         String faultyCmdString = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list";
         //</editor-fold>
 
+        //Initiate vars
+        String cmdInput;
+        String cmd;
+        String argument;
+
         while(playing){
             // Grab next line
-            String cmd = s.nextLine().toLowerCase();
+            cmdInput = s.nextLine();
+
+            if (cmdInput.contains(" ")) {
+                int colonIdx = cmdInput.indexOf(' ');
+                argument = cmdInput.substring(colonIdx);
+                cmd = cmdInput.substring(0,colonIdx).toLowerCase();
+            } else if(cmdInput.contains(":")){
+                int colonIdx = cmdInput.indexOf(':');
+                argument = cmdInput.substring(colonIdx);
+                cmd = cmdInput.substring(0,colonIdx).toLowerCase();
+            } else {
+                cmd = cmdInput.toLowerCase();
+            }
+
+
 
             // MAIN SWITCH OF DOOM
             /* Needs:
