@@ -27,6 +27,10 @@ public abstract class GameCharacter implements Inspectable {
         return inventory.dropItem(idx);
     }
 
+    public String inventoryString(){
+        return inventory.toString();
+    }
+
     @Override
     public String inspectString() {
         return "";
