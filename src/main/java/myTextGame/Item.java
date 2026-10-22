@@ -62,6 +62,10 @@ public class Item implements Inspectable {
         return weight;
     }
 
+    public Room getRoom(){
+        return room;
+    }
+
     public boolean isCarryable(){
         return carryable;
     }
