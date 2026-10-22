@@ -31,7 +31,9 @@ public class Item implements Inspectable {
     }
 
     public void exitRoom(){
-        room.removeItem(this);
+        if (room != null) {
+            room.removeItem(this);
+        }
         for(Item i : subItems){
             i.exitRoom();
         }
