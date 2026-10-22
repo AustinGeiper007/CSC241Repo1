@@ -20,7 +20,7 @@ public class Inventory {
     /**
      * Getter for the index of an Item in the Invetory's ArrayList. This is for accessing that data outside of the class to the GameCharacter may use it
      * @param i Item object to be searched for
-     * @return
+     * @return int Index of the Item in the ArrayList
      */
     public int getIdxOf(Item i){
         return itemsArray.indexOf(i);
@@ -46,7 +46,7 @@ public class Inventory {
     /**
      * Drops the item and places it into the current room
      * @param idx Index of the item being dropped in the inventory
-     * @return
+     * @return Boolean value indicating whether or not the item was successfully dropped
      */
     public boolean dropItem(int idx){
         if (idx >= 0 && idx < itemsArray.size()) {
