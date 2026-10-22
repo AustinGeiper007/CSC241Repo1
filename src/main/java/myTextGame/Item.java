@@ -42,6 +42,7 @@ public class Item implements Inspectable {
     public void addSubItem(Item i){
         subItems.add(i);
         i.assignSuperItem(this);
+        i.setRoom(this.room);
     }
 
     public void removeSubItem(Item i){
