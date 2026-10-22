@@ -12,7 +12,15 @@ public class Player extends GameCharacter {
 
     public void play(Scanner s){
         //<editor-fold desc="Long strings">
-        String helpString = "1. help - outputs menu containing full command list that you can use\n2. look - get a description of the room you are in and its contents\n3-6. North/East/South/West - Go through the door in that direction to the next room\n7. inspect:[itemname/doorname/charactername] - input one of the following to see the details about that item, door or character\n8. lock:[doorname]/unlock:[doorname] - locks and unlocks given doors respectively\n9. pickup:[itemname] - pick up the item\n10. drop:[itemname] - drop the item in the room you are in\n11. inventory - prints out your inventory information\n12. exit - quit the game";
+        String helpString = "1. help - outputs menu containing full command list that you can use\n" +
+                            "2. look - get a description of the room you are in and its contents\n" +
+                            "3-6. North/East/South/West - Go through the door in that direction to the next room\n" +
+                            "7. inspect:[itemname/doorname/charactername] - input one of the following to see the details about that item, door or character\n" +
+                            "8/9. lock:[doorname]/unlock:[doorname] - locks and unlocks given doors respectively\n" +
+                            "10. pickup:[itemname] - pick up the item\n" +
+                            "11. drop:[itemname] - drop the item in the room you are in\n" +
+                            "12. inventory - prints out your inventory information\n" +
+                            "13. exit - quit the game";
         String faultyCmdString = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list";
         //</editor-fold>
 
@@ -40,7 +48,7 @@ public class Player extends GameCharacter {
                 case "help", "1" -> {
                     System.out.println(helpString);
                 }
-                case "exit", "12" -> {
+                case "exit", "13" -> {
                     playing = false;
                 }
                 default -> {
