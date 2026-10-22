@@ -18,7 +18,7 @@ public class Player extends GameCharacter {
 
         while(playing){
             // Grab next line
-            String cmd = s.nextLine();
+            String cmd = s.nextLine().toLowerCase();
 
             // MAIN SWITCH OF DOOM
             /* Needs:
