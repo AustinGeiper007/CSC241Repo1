@@ -7,12 +7,22 @@ public class Door implements Inspectable {
     private Room room2;
     private boolean locked;
 
+    /**
+     * Door object. Used to connect and move between rooms. Can be locked or unlocked
+     * @param name The name of the Door as seen by the player. Used primarily in parsing
+     * @param description The description of the door as seen by the player
+     * @param locked Boolean value for whether the door is locked and needs a key to open
+     */
     public Door(String name, String description, boolean locked){
         this.name = name;
         this.description = description;
         this.locked = locked;
     }
 
+    /**
+     * Assigns the given room to 1 of the 2 room instance variables. Assigns to the first open one
+     * @param r Room to be assigned
+     */
     public void setRoom(Room r){
         if(room1==null){
             room1 = r;
@@ -21,22 +31,38 @@ public class Door implements Inspectable {
         }
     }
 
+    /**
+     * Assigns the given room to a specific slot. Best suited for overriding an already assigned room. Throws IndexOutOfBounds if slot is not 1 or 2
+     * @param r Room to be assigned
+     * @param roomNum Which slot the room will be assigned to
+     */
     public void setRoom(Room r, int roomNum){
         if(roomNum==1){
             room1 = r;
         } else if(roomNum==2){
             room2 = r;
+        } else {
+            throw new IndexOutOfBoundsException();
         }
     }
 
+    /**
+     * Unlocks the door.
+     */
     public void unlock(){
         locked = false;
     }
 
+    /**
+     * Locks the door.
+     */
     public void lock(){
         locked = true;
     }
 
+    /**
+     * Toggles the locked status of the door
+     */
     public void toggleLock(){
         if(locked){
             unlock();
@@ -45,6 +71,10 @@ public class Door implements Inspectable {
         }
     }
 
+    /**
+     * Getter for the doors name. Used for checking if doors match
+     * @return A String value for the doors name
+     */
     public String getName(){
         return name;
     }

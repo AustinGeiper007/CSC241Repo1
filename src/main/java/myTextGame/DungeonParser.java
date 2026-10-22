@@ -63,6 +63,20 @@ public class DungeonParser extends DefaultHandler {
 //        System.out.println("Start of document");
     }
 
+    /**
+     * First half of custom parser. Primarily grabs nessesary information for the construction of objects in the Game.
+     * @param uri The Namespace URI, or the empty string if the
+     *        element has no Namespace URI or if Namespace
+     *        processing is not being performed.
+     * @param localName The local name (without prefix), or the
+     *        empty string if Namespace processing is not being
+     *        performed.
+     * @param qName The qualified name (with prefix), or the
+     *        empty string if qualified names are not available.
+     * @param attributes The attributes attached to the element.  If
+     *        there are no attributes, it shall be an empty
+     *        Attributes object.
+     */
     @Override
     public void startElement(String uri, String localName, String qName, Attributes attributes) {
 //        System.out.println("Start of element: " + qName);
@@ -140,6 +154,17 @@ public class DungeonParser extends DefaultHandler {
         }
     }
 
+    /**
+     * Second part of the custome parser. Adds new objects to their rooms and when rooms are closed, adds them to the rooms array.
+     * @param uri The Namespace URI, or the empty string if the
+     *        element has no Namespace URI or if Namespace
+     *        processing is not being performed.
+     * @param localName The local name (without prefix), or the
+     *        empty string if Namespace processing is not being
+     *        performed.
+     * @param qName The qualified name (with prefix), or the
+     *        empty string if qualified names are not available.
+     */
     @Override
     public void endElement(String uri, String localName, String qName) {
 //        System.out.println("End of element: " + qName);

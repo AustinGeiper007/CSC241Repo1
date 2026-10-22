@@ -15,6 +15,14 @@ public class Item implements Inspectable {
     protected ArrayList<Item> subItems = new ArrayList<>();
     protected GameCharacter holder = null;
 
+    /**
+     * Item constructor. Used to represent various objects found through the map
+     * @param name Name of the Item as seen by the player
+     * @param description Description of the Item as seen by the player
+     * @param weight Weight value of the Item as used by the Inventory class
+     * @param carryable Boolean value for whether the Item can be picked up, regardless of weight
+     * @param hidden Boolean value for whether the Item can be seen without using an inspect command
+     */
     public Item(String name, String description, double weight, boolean carryable, boolean hidden){
         this.name = name;
         this.description = description;
@@ -23,6 +31,10 @@ public class Item implements Inspectable {
         this.hidden = hidden;
     }
 
+    /**
+     * Assigns a given room to the Item and its subItems
+     * @param r Room to be assigned
+     */
     public void setRoom(Room r){
         this.room = r;
         for(Item i : subItems){
@@ -30,6 +42,9 @@ public class Item implements Inspectable {
         }
     }
 
+    /**
+     * Removes the Item and its subItems room values. Primarily used when being picked up
+     */
     public void exitRoom(){
         if (room != null) {
             room.removeItem(this);
@@ -39,45 +54,84 @@ public class Item implements Inspectable {
         }
     }
 
+    /**
+     * Adds a given subItem to the Item, assignes the subItems superItem, and updates the subItems room
+     * @param i Item to be added to the subItems ArrayList
+     */
     public void addSubItem(Item i){
         subItems.add(i);
         i.assignSuperItem(this);
         i.setRoom(this.room);
     }
 
+    /**
+     * Removes a given subItem from the subItems ArrayList and prompts the subItem to update accordingly
+     * @param i Item to be remove
+     */
     public void removeSubItem(Item i){
         subItems.remove(i);
         i.exitSuperItem();
     }
 
+    /**
+     * Assigns a given superItem to the Item running the command
+     * @param i Item to be assigned to the superItem position
+     */
     public void assignSuperItem(Item i){
         superItem = i;
     }
 
+    /**
+     * Removes the superItem reference value
+     */
     public void exitSuperItem(){
         superItem = null;
     }
 
+    /**
+     * Getter for the Item's weight
+     * @return Double for the Items weight value
+     */
     public double getWeight(){
         return weight;
     }
 
+    /**
+     * Getter for the Item's room
+     * @return Room from the items Room reference
+     */
     public Room getRoom(){
         return room;
     }
 
+    /**
+     * Getter for carryable value
+     * @return Boolean representing if the item can be carried
+     */
     public boolean isCarryable(){
         return carryable;
     }
 
+    /**
+     * Getter for the hidden value
+     * @return Boolean representing if the item is hidden and needs to be inpected to find
+     */
     public boolean isHidden() {
         return hidden;
     }
 
+    /**
+     * Getter for the GameCharacter holding the item
+     * @return GameCharacter representing who is holding the Item
+     */
     public GameCharacter getHolder(){
         return holder;
     }
 
+    /**
+     * Method used to inform an Item it's been picked up and update accordingly
+     * @param holder GameCharacter picking up the item
+     */
     public void pickedUp(GameCharacter holder){
         // Use method when picked up
         /* Checklist
@@ -97,6 +151,9 @@ public class Item implements Inspectable {
 
     }
 
+    /**
+     * Adds the Item to the Room the holder is in, and removes it from the holders inventory. Updates subItems accordingly aswell
+     */
     public void dropInCurrentRoom(){
         Room room  = holder.getRoom();
         room.addItem(this);

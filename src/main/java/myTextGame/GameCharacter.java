@@ -6,32 +6,64 @@ public abstract class GameCharacter implements Inspectable {
     protected Room room;
     protected Inventory inventory = new Inventory(this);
 
+    /**
+     * Constructor for the abstract GameCharacter class
+     * @param name Name of the GameCharacter as seen by the player
+     * @param description Description of the GameCharacter as seen by the player
+     */
     public GameCharacter(String name, String description){
         this.name = name;
         this.description = description;
     }
 
+    /**
+     * Assigns a given room to the GameCharacter
+     * @param room Room to be assigned to
+     */
     public void setRoom(Room room){
         this.room = room;
     }
 
+    /**
+     * Getter for the current room of the GameCharacter
+     * @return Room object the GameCharacter is in
+     */
     public Room getRoom(){
         return room;
     }
 
+    /**
+     * Function for a GameCharacter to pick up a specific item and have it added to their inventory. More details in Inventory class
+     * @param i Item object to be picked up
+     * @return Boolean from the Inventory addItem() (based on whether the pick-up was successful)
+     */
     public boolean pickUpItem(Item i){
         return inventory.addItem(i);
     }
 
+    /**
+     * Function for a GameCharacter to drop an item from a specified index in their inventory
+     * @param idx Index of stored item
+     * @return Boolean from the Inventory dropItem() (based on whether the pick-up was successful)
+     */
     public boolean drop(int idx){
         return inventory.dropItem(idx);
     }
 
+    /**
+     * Function for a GameCharacter to drop a specified Item from their inventory
+     * @param i Item object to be dropped
+     * @return Boolean from the Inventory dropItem() (based on whether the pick-up was successful)
+     */
     public boolean drop(Item i){
         int idx = inventory.getIdxOf(i);
         return inventory.dropItem(idx);
     }
 
+    /**
+     * Gets the inventory toString so the GameCharacter can view it
+     * @return String value listing the inventory's contents
+     */
     public String inventoryString(){
         return inventory.toString();
     }

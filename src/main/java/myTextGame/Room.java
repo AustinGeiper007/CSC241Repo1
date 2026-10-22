@@ -14,26 +14,48 @@ public class Room implements Inspectable {
     private Door sDoor;
     private Door wDoor;
 
+    /**
+     * Room object representing different areas of the map. Linked by doors
+     * @param name String representing the name of the Room as seen by the player
+     * @param description String representing the description of the Room as seen by the player
+     */
     public Room(String name, String description){
         this.name=name;
         this.description=description;
     }
 
+    /**
+     * Adds a given GameCharacter to the gameCharacters ArrayList for the room, and updates said GameCharacter
+     * @param c Character to be added to the Room
+     */
     public void addCharacter(GameCharacter c){
         gameCharacters.add(c);
         c.setRoom(this);
     }
 
+    /**
+     * Adds a given Item to the items ArrayList for the Room, and updates the item accordinly
+     * @param i Item to be added to the Room
+     */
     public void addItem(Item i){
         items.add(i);
         i.setRoom(this);
     }
 
+    /**
+     * Removes a given Item from the Room and updates the item accordingly
+     * @param i Item to be removed from the room
+     */
     public void removeItem(Item i){
         items.remove(i);
         i.setRoom(null);
     }
 
+    /**
+     * Sets a given Door object to one of the 4 available slots in the room
+     * @param d Door to be assigned to the room
+     * @param doorDirection Directional slot the Door is to be placed in
+     */
     public void setDoor(Door d, char doorDirection){
         d.setRoom(this);
         if(doorDirection=='n'){
@@ -51,6 +73,10 @@ public class Room implements Inspectable {
         }
     }
 
+    /**
+     * Getter for the name of the door
+     * @return String of the name value for the door
+     */
     public String getName(){
         return name;
     }
