@@ -13,6 +13,10 @@ public class Inventory {
         this.owner = owner;
     }
 
+    public int getIdxOf(Item i){
+        return itemsArray.indexOf(i);
+    }
+
     public boolean addItem(Item i){
         // Returns boolean based on whether item was added to inventory and adds it if it can
         if((currentWeight + i.getWeight() > maxWeight) || !i.isCarryable()){
@@ -39,9 +43,9 @@ public class Inventory {
 
     @Override
     public String toString(){
-        StringBuilder output = new StringBuilder("Inventory: ");
+        StringBuilder output = new StringBuilder("\nInventory(" + currentWeight + "/" + maxWeight + "): ");
         for(Item i : itemsArray){
-            output.append("- ").append(i.toString());
+            output.append("\n").append(i.toString());
         }
         return output.toString();
     }
