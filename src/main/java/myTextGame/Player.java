@@ -40,7 +40,7 @@ public class Player extends GameCharacter {
                 case "help", "1" -> {
                     System.out.println(helpString);
                 }
-                case "exit" -> {
+                case "exit", "12" -> {
                     playing = false;
                 }
                 default -> {
