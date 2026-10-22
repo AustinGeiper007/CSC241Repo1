@@ -36,4 +36,13 @@ public class Inventory {
             return false;
         }
     }
+
+    @Override
+    public String toString(){
+        StringBuilder output = new StringBuilder("Inventory: ");
+        for(Item i : itemsArray){
+            output.append("- ").append(i.toString());
+        }
+        return output.toString();
+    }
 }
