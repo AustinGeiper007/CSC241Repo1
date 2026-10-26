@@ -79,19 +79,13 @@ public class Room implements Inspectable {
      * @return Door object for door in a specified direction (including null if empty)
      */
     public Door getDoor(char d){
-        Door door;
-        if(d == 'n' || d == 'N'){
-            door = nDoor;
-        } else if(d == 'e' || d == 'E'){
-            door = eDoor;
-        } else if(d == 's' || d == 'S'){
-            door = sDoor;
-        } else if(d == 'w' || d == 'W'){
-            door = wDoor;
-        } else {
-            throw new IllegalArgumentException();
-        }
-        return door;
+        return switch (d) {
+            case 'n', 'N' -> nDoor;
+            case 'e', 'E' -> eDoor;
+            case 's', 'S' -> sDoor;
+            case 'w', 'W' -> wDoor;
+            default -> throw new IllegalArgumentException();
+        };
     }
 
     /**
