@@ -33,6 +33,23 @@ public abstract class GameCharacter implements Inspectable {
     }
 
     /**
+     * Primary function to move between rooms
+     * @param direction Character indicating the direction the GameCharacter will be moving
+     * @return Boolean Value indicating success of function
+     */
+    public boolean moveRoom(char direction){
+        Room oldRoom  = room;
+        Room newRoom = room.getDoor(direction).getOtherSide(room);
+        if(newRoom == null){
+            return false;
+        } else {
+            oldRoom.removeCharacter(this);
+            newRoom.addCharacter(this);
+            return true;
+        }
+    }
+
+    /**
      * Function for a GameCharacter to pick up a specific item and have it added to their inventory. More details in Inventory class
      * @param i Item object to be picked up
      * @return Boolean from the Inventory addItem() (based on whether the pick-up was successful)
