@@ -34,6 +34,14 @@ public class Room implements Inspectable {
     }
 
     /**
+     * Removes a provided GameCharacter from the rooms gameCharacter ArrayList
+     * @param c GameCharacter to be removed
+     */
+    public void removeCharacter(GameCharacter c){
+        gameCharacters.remove(c);
+    }
+
+    /**
      * Adds a given Item to the items ArrayList for the Room, and updates the item accordinly
      * @param i Item to be added to the Room
      */
