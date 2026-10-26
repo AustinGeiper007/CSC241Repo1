@@ -74,6 +74,27 @@ public class Room implements Inspectable {
     }
 
     /**
+     * Gets the door at a specified position
+     * @param d direction of the door, represented by a character with a cardinal direction
+     * @return Door object for door in a specified direction (including null if empty)
+     */
+    public Door getDoor(char d){
+        Door door;
+        if(d == 'n' || d == 'N'){
+            door = nDoor;
+        } else if(d == 'e' || d == 'E'){
+            door = eDoor;
+        } else if(d == 's' || d == 'S'){
+            door = sDoor;
+        } else if(d == 'w' || d == 'W'){
+            door = wDoor;
+        } else {
+            throw new IllegalArgumentException();
+        }
+        return door;
+    }
+
+    /**
      * Getter for the name of the door
      * @return String of the name value for the door
      */
