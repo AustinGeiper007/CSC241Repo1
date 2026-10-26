@@ -51,10 +51,10 @@ public class Player extends GameCharacter {
             /* Needs:
              * + help
              * + look
-             * - north
-             * - east
-             * - south
-             * - west
+             * + north
+             * + east
+             * + south
+             * + west
              * - inspect (god help us all)
              * - door locking/unlocking
              * - pickup
@@ -69,6 +69,22 @@ public class Player extends GameCharacter {
                 }
                 case "look", "2" -> {
                     System.out.println(room);
+                }
+                case "north", "n", "3" -> {
+                    moveRoom('n');
+                    System.out.println("You went North to " + room.getName());
+                }
+                case "east", "e", "4" -> {
+                    moveRoom('e');
+                    System.out.println("You went East to " + room.getName());
+                }
+                case "south", "s", "5" -> {
+                    moveRoom('s');
+                    System.out.println("You went South to " + room.getName());
+                }
+                case "west", "w", "6" -> {
+                    moveRoom('w');
+                    System.out.println("You went West to " + room.getName());
                 }
                 case "exit", "13" -> {
                     System.out.println("Don't turn out the lights...\n[CONNECTION TERMINATED]");
