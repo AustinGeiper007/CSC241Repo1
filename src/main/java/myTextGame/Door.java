@@ -32,6 +32,21 @@ public class Door implements Inspectable {
     }
 
     /**
+     * Takes a Room object, and returns whichever it isn't, to funcitonally get the other side of the door
+     * @param current Used for Room on the current side of the door
+     * @return Room object on the opposite side of the input room object
+     */
+    public Room getOtherSide(Room current){
+        if(current == room1){
+            return room2;
+        } else if(current == room2){
+            return room1;
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    /**
      * Assigns the given room to a specific slot. Best suited for overriding an already assigned room. Throws IndexOutOfBounds if slot is not 1 or 2
      * @param r Room to be assigned
      * @param roomNum Which slot the room will be assigned to
