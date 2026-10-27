@@ -89,6 +89,14 @@ public class Item implements Inspectable {
     }
 
     /**
+     * Getter for Item's name
+     * @return String value for name of the Item as seen by the player
+     */
+    public String getName(){
+        return name;
+    }
+
+    /**
      * Getter for the Item's weight
      * @return Double for the Items weight value
      */
