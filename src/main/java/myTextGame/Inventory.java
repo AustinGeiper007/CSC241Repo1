@@ -40,8 +40,6 @@ public class Inventory {
         return items.indexOf(i);
     }
 
-
-
     /**
      * Returns and Item object with the same name as input String. Use in tandem with hasItem()
      * @param n name String to check
