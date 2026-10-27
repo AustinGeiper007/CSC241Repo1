@@ -1,8 +1,8 @@
 package myTextGame;
 
 public class Door implements Inspectable {
-    private String name;
-    private String description;
+    private final String name;
+    private final String description;
     private Room room1;
     private Room room2;
     private boolean locked;
@@ -43,21 +43,6 @@ public class Door implements Inspectable {
             return room1;
         } else {
             throw new IllegalArgumentException();
-        }
-    }
-
-    /**
-     * Assigns the given room to a specific slot. Best suited for overriding an already assigned room. Throws IndexOutOfBounds if slot is not 1 or 2
-     * @param r Room to be assigned
-     * @param roomNum Which slot the room will be assigned to
-     */
-    public void setRoom(Room r, int roomNum){
-        if(roomNum==1){
-            room1 = r;
-        } else if(roomNum==2){
-            room2 = r;
-        } else {
-            throw new IndexOutOfBoundsException();
         }
     }
 

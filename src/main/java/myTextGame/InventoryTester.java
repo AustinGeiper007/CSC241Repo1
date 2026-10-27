@@ -33,22 +33,22 @@ public class InventoryTester {
 
         if(!mrTesterson.pickUpItem(b)){
             System.out.println("Item could not be picked up");
-        };
+        }
         System.out.println(mrTesterson.inventoryString());
 
         if(!mrTesterson.pickUpItem(c)){
             System.out.println("Item could not be picked up");
-        };
+        }
         System.out.println(mrTesterson.inventoryString());
 
         if(!mrTesterson.pickUpItem(d)){
             System.out.println("Item could not be picked up");
-        };
+        }
         System.out.println(mrTesterson.inventoryString());
 
         if(!mrTesterson.pickUpItem(e)){
             System.out.println("Item could not be picked up");
-        };
+        }
         System.out.println(mrTesterson.inventoryString());
 
         System.out.println(chamber1);

@@ -32,7 +32,7 @@ public class Inventory {
     }
 
     /**
-     * Getter for the index of an Item in the Invetory's ArrayList. This is for accessing that data outside of the class to the GameCharacter may use it
+     * Getter for the index of an Item in the Invetory's ArrayList. This is for accessing that data outside the class to the GameCharacter may use it
      * @param i Item object to be searched for
      * @return int Index of the Item in the ArrayList
      */
