@@ -45,8 +45,6 @@ public class Player extends GameCharacter {
                 cmd = cmdInput.toLowerCase();
             }
 
-
-
             // MAIN SWITCH OF DOOM
             /* Needs:
              * + help
