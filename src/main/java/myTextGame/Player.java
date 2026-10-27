@@ -57,7 +57,7 @@ public class Player extends GameCharacter {
              * + west
              * - inspect (god help us all)
              * - door locking/unlocking
-             * - pickup
+             * + pickup
              * - drop
              * - inventory
              * + exit
@@ -99,7 +99,17 @@ public class Player extends GameCharacter {
                     }
                 }
                 case "pickup", "10" -> {
-
+                    if(room.hasItem(argument)){
+                        Item i = room.getItemFromName(argument);
+                        if(pickUpItem(i)){
+                            System.out.println("You picked up: " + i.toString());
+                            System.out.println(inventory);
+                        } else {
+                            System.out.println("This Item could not be picked up...");
+                        }
+                    } else {
+                        System.out.println("Item does not exist in this Room...");
+                    }
                 }
                 case "exit", "13" -> {
                     System.out.println("Don't turn out the lights...\n[CONNECTION TERMINATED]");
