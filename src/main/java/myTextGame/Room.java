@@ -53,16 +53,30 @@ public class Room implements Inspectable {
 
     /**
      * Checks if the Room has an Item from the String name
-     * @param name String value for the name of the Item
+     * @param n String value for the name of the Item
      * @return Boolean of whether the Item exists in the items ArrayList by name
      */
-    public boolean hasItem(String name){
+    public boolean hasItem(String n){
         for(Item i : items){
-            if(i.getName().equals(name)){
+            if(i.getName().equals(n)){
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * Returns and Item object with the same name as input String. Use in tandem with hasItem()
+     * @param n name String to check
+     * @return Item found in items ArrayList
+     */
+    public Item getItemFromName(String n){
+        for(Item i : items){
+            if(i.getName().equals(n)){
+                return i;
+            }
+        }
+        throw new IllegalArgumentException();
     }
 
     /**
