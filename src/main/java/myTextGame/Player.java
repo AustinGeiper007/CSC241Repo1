@@ -59,7 +59,7 @@ public class Player extends GameCharacter {
              * - door locking/unlocking
              * + pickup
              * - drop
-             * - inventory
+             * + inventory
              * + exit
              * + catch-all
              */
