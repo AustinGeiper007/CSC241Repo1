@@ -58,7 +58,7 @@ public class Player extends GameCharacter {
              * - inspect (god help us all)
              * - door locking/unlocking
              * + pickup
-             * - drop
+             * + drop
              * + inventory
              * + exit
              * + catch-all
@@ -109,6 +109,18 @@ public class Player extends GameCharacter {
                         }
                     } else {
                         System.out.println("Item does not exist in this Room...");
+                    }
+                }
+                case "drop", "11" -> {
+                    if(inventory.hasItem(argument)){
+                        Item i = inventory.getItemFromName(argument);
+                        if(drop(i)){
+                            System.out.println("You dropped: " + i.toString());
+                        } else {
+                            System.out.println("Item could not be dropped");
+                        }
+                    } else {
+                        System.out.println("You cannot drop this, as you do not have it...");
                     }
                 }
                 case "inventory", "i", "12" -> {
