@@ -27,7 +27,7 @@ public class Player extends GameCharacter {
         //Initiate vars
         String cmdInput;
         String cmd;
-        String argument;
+        String argument = "";
 
         while(playing){
             // Grab next line
