@@ -3,7 +3,7 @@ package myTextGame;
 import java.util.ArrayList;
 
 public class Inventory {
-    private final ArrayList<Item> itemsArray = new ArrayList<>();
+    private final ArrayList<Item> items = new ArrayList<>();
     private double currentWeight = 0.0;
     private double maxWeight;
     private final GameCharacter owner;
@@ -18,12 +18,42 @@ public class Inventory {
     }
 
     /**
+     * Checks if the Room has an Item from the String name
+     * @param n String value for the name of the Item
+     * @return Boolean of whether the Item exists in the items ArrayList by name
+     */
+    public boolean hasItem(String n){
+        for(Item i : items){
+            if(i.getName().equals(n)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Getter for the index of an Item in the Invetory's ArrayList. This is for accessing that data outside of the class to the GameCharacter may use it
      * @param i Item object to be searched for
      * @return int Index of the Item in the ArrayList
      */
     public int getIdxOf(Item i){
-        return itemsArray.indexOf(i);
+        return items.indexOf(i);
+    }
+
+
+
+    /**
+     * Returns and Item object with the same name as input String. Use in tandem with hasItem()
+     * @param n name String to check
+     * @return Item found in items ArrayList
+     */
+    public Item getItemFromName(String n){
+        for(Item i : items){
+            if(i.getName().equals(n)){
+                return i;
+            }
+        }
+        throw new IllegalArgumentException();
     }
 
     /**
@@ -36,7 +66,7 @@ public class Inventory {
         if((currentWeight + i.getWeight() > maxWeight) || !i.isCarryable() || (owner.getRoom() != i.getRoom())){
             return false;
         } else {
-            itemsArray.add(i);
+            items.add(i);
             currentWeight += i.getWeight();
             i.pickedUp(owner);
             return true;
@@ -49,9 +79,9 @@ public class Inventory {
      * @return Boolean value indicating whether or not the item was successfully dropped
      */
     public boolean dropItem(int idx){
-        if (idx >= 0 && idx < itemsArray.size()) {
-            Item item = itemsArray.get(idx);
-            itemsArray.remove(idx);
+        if (idx >= 0 && idx < items.size()) {
+            Item item = items.get(idx);
+            items.remove(idx);
             item.dropInCurrentRoom();
             currentWeight -= item.getWeight();
             return true;
@@ -63,7 +93,7 @@ public class Inventory {
     @Override
     public String toString(){
         StringBuilder output = new StringBuilder("\nInventory(" + currentWeight + "/" + maxWeight + "): ");
-        for(Item i : itemsArray){
+        for(Item i : items){
             output.append("\n").append(i.toString());
         }
         return output.toString();
