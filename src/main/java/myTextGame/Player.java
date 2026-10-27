@@ -111,6 +111,9 @@ public class Player extends GameCharacter {
                         System.out.println("Item does not exist in this Room...");
                     }
                 }
+                case "inventory", "i", "12" -> {
+                    System.out.println(inventory);
+                }
                 case "exit", "13" -> {
                     System.out.println("Don't turn out the lights...\n[CONNECTION TERMINATED]");
                     playing = false;
