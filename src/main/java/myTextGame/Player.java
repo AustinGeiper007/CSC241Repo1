@@ -71,20 +71,35 @@ public class Player extends GameCharacter {
                     System.out.println(room);
                 }
                 case "north", "n", "3" -> {
-                    moveRoom('n');
-                    System.out.println("You went North to " + room.getName());
+                    if(moveRoom('n')){
+                        System.out.println("You went North to " + room.getName());
+                    } else {
+                        System.out.println("There is no room that way...");
+                    }
                 }
                 case "east", "e", "4" -> {
-                    moveRoom('e');
-                    System.out.println("You went East to " + room.getName());
+                    if(moveRoom('e')){
+                        System.out.println("You went East to " + room.getName());
+                    } else {
+                        System.out.println("There is no room that way...");
+                    }
                 }
                 case "south", "s", "5" -> {
-                    moveRoom('s');
-                    System.out.println("You went South to " + room.getName());
+                    if(moveRoom('s')){
+                        System.out.println("You went South to " + room.getName());
+                    } else {
+                        System.out.println("There is no room that way...");
+                    }
                 }
                 case "west", "w", "6" -> {
-                    moveRoom('w');
-                    System.out.println("You went West to " + room.getName());
+                    if(moveRoom('w')){
+                        System.out.println("You went West to " + room.getName());
+                    } else {
+                        System.out.println("There is no room that way...");
+                    }
+                }
+                case "pickup", "10" -> {
+
                 }
                 case "exit", "13" -> {
                     System.out.println("Don't turn out the lights...\n[CONNECTION TERMINATED]");
