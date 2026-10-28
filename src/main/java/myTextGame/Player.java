@@ -54,7 +54,7 @@ public class Player extends GameCharacter {
              * + south
              * + west
              * - inspect (god help us all)
-             * - door locking/unlocking
+             * + door locking/unlocking
              * + pickup
              * + drop
              * + inventory
@@ -94,6 +94,47 @@ public class Player extends GameCharacter {
                         System.out.println("You went West to " + room.getName());
                     } else {
                         System.out.println("There is no room that way...");
+                    }
+                }
+                case "lock", "8" -> {
+                    Door d;
+                    // Assign d value
+                    switch (argument) {
+                        case "north", "n"   ->     d = room.getDoor('n');
+                        case "east", "e"    ->     d = room.getDoor('e');
+                        case "south", "s"   ->     d = room.getDoor('s');
+                        case "west", "w"    ->     d = room.getDoor('w');
+                        default             ->     d = room.getDoorFromName(argument);
+                    }
+                    // Check we have a Door there, then if we have a key
+                    if(d == null){
+                        System.out.println("No such door exists...");
+                    } else if(inventory.hasKeyForDoor(d)) {
+                        d.lock();
+                        System.out.println("The door is now locked...");
+                    } else {
+                        System.out.println("You do not have the key for this door...");
+                    }
+
+                }
+                case "unlock", "9" -> {
+                    Door d;
+                    // Assign d value
+                    switch (argument) {
+                        case "north", "n"   ->     d = room.getDoor('n');
+                        case "east", "e"    ->     d = room.getDoor('e');
+                        case "south", "s"   ->     d = room.getDoor('s');
+                        case "west", "w"    ->     d = room.getDoor('w');
+                        default             ->     d = room.getDoorFromName(argument);
+                    }
+                    // Check we have a Door there, then if we have a key
+                    if(d == null){
+                        System.out.println("No such door exists...");
+                    } else if(inventory.hasKeyForDoor(d)) {
+                        d.unlock();
+                        System.out.println("The door is now locked...");
+                    } else {
+                        System.out.println("You do not have the key for this door...");
                     }
                 }
                 case "pickup", "10" -> {
