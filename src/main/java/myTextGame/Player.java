@@ -29,6 +29,8 @@ public class Player extends GameCharacter {
         String cmd;
         String argument = "";
 
+        System.out.println("[ENTER CMD]");
+
         while(playing){
             // Grab next line
             cmdInput = s.nextLine();
