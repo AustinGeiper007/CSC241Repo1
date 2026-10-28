@@ -16,6 +16,14 @@ public class Key extends Item{
         this.doorString = doorString;
     }
 
+    /**
+     * Getter for the doorString for the key; Matches the name of the Door it unlocks
+     * @return String value of doorString
+     */
+    public String getDoorString(){
+        return doorString;
+    }
+
     @Override
     public String toString(){
         return super.toString() + "\n      Unlocks: " + doorString;
