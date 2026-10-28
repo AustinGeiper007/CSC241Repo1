@@ -79,6 +79,20 @@ public class Room implements Inspectable {
         throw new IllegalArgumentException();
     }
 
+    public Door getDoorFromName(String n){
+        if(n.equals(nDoor.getName())){
+            return nDoor;
+        } else if(n.equals(eDoor.getName())){
+            return eDoor;
+        } else if(n.equals(sDoor.getName())){
+            return sDoor;
+        }else if(n.equals(wDoor.getName())){
+            return wDoor;
+        } else {
+            return null;
+        }
+    }
+
     /**
      * Removes a given Item from the Room and updates the item accordingly
      * @param i Item to be removed from the room
