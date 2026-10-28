@@ -150,6 +150,7 @@ public class DungeonParser extends DefaultHandler {
                     doorDesc = attributes.getValue("description");
                     locked = attributes.getValue("locked").equals("true");
                     activeDoor = new Door(doorName, doorDesc, locked);
+                    doors.add(activeDoor);
                     activeRoom.setDoor(activeDoor, doorDirectionChar);
                 }
             }

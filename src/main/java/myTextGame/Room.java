@@ -113,7 +113,6 @@ public class Room implements Inspectable {
      * @param doorDirection Directional slot the Door is to be placed in
      */
     public void setDoor(Door d, char doorDirection){
-        d.setRoom(this);
         if(doorDirection=='n'){
             nDoor = d;
             d.setRoom(this);
