@@ -79,6 +79,11 @@ public class Room implements Inspectable {
         throw new IllegalArgumentException();
     }
 
+    /**
+     * Getter for a Door for an inputted String value of its name
+     * @param n String value representing the Door's name
+     * @return Door with a matching name, or null if none exists in this room
+     */
     public Door getDoorFromName(String n){
         if(n.equals(nDoor.getName())){
             return nDoor;
