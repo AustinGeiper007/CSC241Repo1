@@ -96,6 +96,9 @@ public class Player extends GameCharacter {
                         System.out.println("There is no room that way...");
                     }
                 }
+                case "inspect", "7" -> {
+                    System.out.println("Not implemented yet");
+                }
                 case "lock", "8" -> {
                     Door d;
                     // Assign d value
