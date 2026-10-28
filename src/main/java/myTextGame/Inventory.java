@@ -32,6 +32,22 @@ public class Inventory {
     }
 
     /**
+     * Checks if the inventory contains a Key with a doorString matching a Door's name; Returns a boolean accordingly
+     * @param d Door you are checking for
+     * @return Boolean indicating if the Key is in the inventory
+     */
+    public boolean hasKeyForDoor(Door d){
+        for(Item i : items){
+            if(i.getClass() == Key.class){
+                if(((Key) i).getDoorString().equals(d.getName())){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /**
      * Getter for the index of an Item in the Invetory's ArrayList. This is for accessing that data outside the class to the GameCharacter may use it
      * @param i Item object to be searched for
      * @return int Index of the Item in the ArrayList
