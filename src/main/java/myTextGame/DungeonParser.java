@@ -9,6 +9,7 @@ import java.util.Objects;
 public class DungeonParser extends DefaultHandler {
     private final ArrayList<Room> rooms = new ArrayList<>();
     private final ArrayList<Door> doors = new ArrayList<>();
+    private Player player;
 
     /* Things to parse checklist
      * + Rooms                            |\__/,|   (`\
@@ -93,6 +94,7 @@ public class DungeonParser extends DefaultHandler {
                 characterName = attributes.getValue("name");
                 characterDesc = attributes.getValue("description");
                 activeGC = new Player(characterName, characterDesc);
+                player = (Player) activeGC;
             }
             case "maid" -> {
                 characterName = attributes.getValue("name");
@@ -234,5 +236,9 @@ public class DungeonParser extends DefaultHandler {
 
     public ArrayList<Room> returnRoomArray(){
         return new ArrayList<>(rooms);
+    }
+
+    public Player getPlayer(){
+        return player;
     }
 }
