@@ -1,5 +1,7 @@
 package myTextGame;
 
+import java.util.Objects;
+
 public class Door implements Inspectable {
     private final String name;
     private final String description;
@@ -37,9 +39,9 @@ public class Door implements Inspectable {
      * @return Room object on the opposite side of the input room object
      */
     public Room getOtherSide(Room current){
-        if(current == room1){
+        if(Objects.equals(current, room1)){
             return room2;
-        } else if(current == room2){
+        } else if(Objects.equals(current, room2)){
             return room1;
         } else {
             throw new IllegalArgumentException();

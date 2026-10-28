@@ -1,6 +1,7 @@
 package myTextGame;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Inventory {
     private final ArrayList<Item> items = new ArrayList<>();
@@ -77,7 +78,7 @@ public class Inventory {
      */
     public boolean addItem(Item i){
         // Returns boolean based on whether item was added to inventory and adds it if it can
-        if((currentWeight + i.getWeight() > maxWeight) || !i.isCarryable() || (owner.getRoom() != i.getRoom())){
+        if((currentWeight + i.getWeight() > maxWeight) || !i.isCarryable() || (!Objects.equals(owner.getRoom(), i.getRoom()))){
             return false;
         } else {
             items.add(i);
