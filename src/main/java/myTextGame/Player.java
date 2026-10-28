@@ -21,7 +21,7 @@ public class Player extends GameCharacter {
                             "11. drop:[itemname] - drop the item in the room you are in\n" +
                             "12. inventory - prints out your inventory information\n" +
                             "13. exit - quit the game";
-        String faultyCmdString = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list";
+        String faultyCmdString = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)";
         //</editor-fold>
 
         //Initiate vars
