@@ -38,7 +38,7 @@ public class Reference1IMGOpener {
 
             // 5. Automatically close the window after 5 seconds (5000 milliseconds)
             // Remove or adjust this timer if you prefer to close it manually
-            Timer timer = new Timer(5000, e -> {
+            Timer timer = new Timer(800, e -> {
                 frame.dispose(); // Close and free window resources
                 System.out.println("Window closed automatically.");
             });
