@@ -11,6 +11,11 @@ public class Player extends GameCharacter {
         super(name,description);
     }
 
+    private void win(){
+        playing = false;
+        System.out.println("You win! You escaped the dungeon");
+    }
+
     public void play(Scanner s){
         //<editor-fold desc="Long strings">
         String helpString = "1. help - outputs menu containing full command list that you can use\n" +
@@ -189,6 +194,10 @@ public class Player extends GameCharacter {
                 default -> {
                     System.out.println(faultyCmdString);
                 }
+            }
+
+            if(room.getName().equalsIgnoreCase("exit")){
+                win();
             }
         }
     }
