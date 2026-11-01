@@ -37,15 +37,19 @@ public class Player extends GameCharacter {
 
             if (cmdInput.contains(" ")) {
                 int colonIdx = cmdInput.indexOf(' ');
-                argument = cmdInput.substring(colonIdx);
+                argument = cmdInput.substring(colonIdx+1);
                 cmd = cmdInput.substring(0,colonIdx).toLowerCase();
             } else if(cmdInput.contains(":")){
                 int colonIdx = cmdInput.indexOf(':');
-                argument = cmdInput.substring(colonIdx);
+                argument = cmdInput.substring(colonIdx+1);
                 cmd = cmdInput.substring(0,colonIdx).toLowerCase();
             } else {
                 cmd = cmdInput.toLowerCase();
             }
+
+            // For testing purposes, comment out later
+            System.out.println("Command: (" + cmd + ")");
+            System.out.println("Argument: (" + argument + ")");
 
             // MAIN SWITCH OF DOOM
             /* Needs:

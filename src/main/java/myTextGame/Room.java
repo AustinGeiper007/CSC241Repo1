@@ -43,7 +43,7 @@ public class Room implements Inspectable {
     }
 
     /**
-     * Adds a given Item to the items ArrayList for the Room, and updates the item accordinly
+     * Adds a given Item to the items ArrayList for the Room, and updates the item accordingly
      * @param i Item to be added to the Room
      */
     public void addItem(Item i){
@@ -58,6 +58,11 @@ public class Room implements Inspectable {
      */
     public boolean hasItem(String n){
         for(Item i : items){
+            for(Item si: i.subItems){
+                if(si.getName().equalsIgnoreCase(n)){
+                    return true;
+                }
+            }
             if(i.getName().equals(n)){
                 return true;
             }
@@ -72,7 +77,12 @@ public class Room implements Inspectable {
      */
     public Item getItemFromName(String n){
         for(Item i : items){
-            if(i.getName().equals(n)){
+            for(Item si: i.subItems){
+                if(si.getName().equalsIgnoreCase(n)){
+                    return si;
+                }
+            }
+            if(i.getName().equalsIgnoreCase(n)){
                 return i;
             }
         }
