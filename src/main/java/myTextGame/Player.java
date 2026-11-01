@@ -74,6 +74,7 @@ public class Player extends GameCharacter {
             switch (cmd){
                 case "debug", "0" -> {
                     debugging = true;
+                    System.out.println("Debug enabled...");
                 }
                 case "help", "1" -> {
                     System.out.println(helpString);
