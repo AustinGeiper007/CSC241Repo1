@@ -5,6 +5,7 @@ import java.util.Scanner;
 public class Player extends GameCharacter {
 
     private boolean playing = true;
+    private boolean debugging = false;
 
     public Player(String name, String description){
         super(name,description);
@@ -47,10 +48,12 @@ public class Player extends GameCharacter {
                 cmd = cmdInput.toLowerCase();
             }
 
-            // For testing purposes, comment out later
-            System.out.println("Diagnostic Data: ");
-            System.out.println("    + Command: (" + cmd + ")");
-            System.out.println("    + Argument: (" + argument + ")");
+            // For testing purposes
+            if (debugging) {
+                System.out.println("Diagnostic Data: ");
+                System.out.println("    + Command: (" + cmd + ")");
+                System.out.println("    + Argument: (" + argument + ")");
+            }
 
             // MAIN SWITCH OF DOOM
             /* Needs:
@@ -69,6 +72,9 @@ public class Player extends GameCharacter {
              * + catch-all
              */
             switch (cmd){
+                case "debug", "0" -> {
+                    debugging = true;
+                }
                 case "help", "1" -> {
                     System.out.println(helpString);
                 }
