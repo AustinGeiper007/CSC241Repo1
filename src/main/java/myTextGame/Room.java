@@ -174,10 +174,19 @@ public class Room implements Inspectable {
             }
         }
         returner.append("Doors: \n");
-        returner.append("   North: ").append(nDoor).append("\n");
-        returner.append("   East: ").append(eDoor).append("\n");
-        returner.append("   South: ").append(sDoor).append("\n");
-        returner.append("   West: ").append(wDoor).append("\n\n");
+        if(nDoor != null){
+            returner.append("   North: ").append(nDoor).append("\n");
+        }
+        if(eDoor != null){
+            returner.append("   East: ").append(eDoor).append("\n");
+        }
+        if (sDoor != null) {
+            returner.append("   South: ").append(sDoor).append("\n");
+        }
+        if (wDoor != null) {
+            returner.append("   West: ").append(wDoor).append("\n");
+        }
+        returner.append("\n");
         return returner.toString();
     }
 
