@@ -186,7 +186,6 @@ public class Room implements Inspectable {
         if (wDoor != null) {
             returner.append("   West: ").append(wDoor).append("\n");
         }
-        returner.append("\n");
         return returner.toString();
     }
 
