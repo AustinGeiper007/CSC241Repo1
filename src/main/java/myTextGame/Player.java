@@ -38,6 +38,9 @@ public class Player extends GameCharacter {
         System.out.println("ENTER COMMAND (use 'help' for command menu): ");
 
         while(playing){
+            if(room.getName().equalsIgnoreCase("exit")){
+                win();
+            }
             // Grab next line
             cmdInput = s.nextLine();
             // Resetting things

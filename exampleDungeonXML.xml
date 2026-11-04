@@ -74,7 +74,7 @@
         <item name="Chandelier" description="a large chandelier hangs from the ceiling." weight="100" carryable="false" hidden="false"/>
     </room>
     <room name="Exit" description="">
-        <door direction="north" other_room="Main Entry" name="Exit Door" description="" locked="false"/>
+        <door direction="north" other_room="Main Entry" name="Exit Door" description="You have escaped. But if you're reading this something has gone horribly wrong and you've no-clipped into the void" locked="false"/>
     </room>
     <room name="Grand Staircase" description="a large wooden staircase to the second level of the castle.">
         <door direction="west" other_room="Great Hall" name="Great Hall Door" description="" locked="false"/>
