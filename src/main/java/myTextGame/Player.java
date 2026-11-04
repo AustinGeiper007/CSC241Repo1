@@ -33,13 +33,16 @@ public class Player extends GameCharacter {
         //Initiate vars
         String cmdInput;
         String cmd;
-        String argument = "";
+        String argument;
 
         System.out.println("ENTER COMMAND (use 'help' for command menu): ");
 
         while(playing){
             // Grab next line
             cmdInput = s.nextLine();
+            // Resetting things
+            cmd = "";
+            argument = "";
 
             if (cmdInput.contains(": ")) {
                 int colonIdx = cmdInput.indexOf(':');
