@@ -81,6 +81,14 @@ public class Door implements Inspectable {
         return name;
     }
 
+    /**
+     * Getter for whether or not the door is locked
+     * @return A boolean value indicating whether or not the door is locked
+     */
+    public boolean isLocked(){
+        return locked;
+    }
+
     @Override
     public String inspectString() {
         return "";
