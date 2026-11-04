@@ -128,72 +128,91 @@ public class Player extends GameCharacter {
                     }
                 }
                 case "inspect", "7" -> {
-                    System.out.println("Not implemented yet");
+                    if(argument.equals(" ") || argument.equals("")){
+                        System.out.println(missingArgStr);
+                    } else {
+                        System.out.println("Not implemented yet");
+                    }
                 }
                 case "lock", "8" -> {
-                    Door d;
-                    // Assign d value
-                    switch (argument) {
-                        case "north", "n"   ->     d = room.getDoor('n');
-                        case "east", "e"    ->     d = room.getDoor('e');
-                        case "south", "s"   ->     d = room.getDoor('s');
-                        case "west", "w"    ->     d = room.getDoor('w');
-                        default             ->     d = room.getDoorFromName(argument);
-                    }
-                    // Check we have a Door there, then if we have a key
-                    if(d == null){
-                        System.out.println("No such door exists...");
-                    } else if(inventory.hasKeyForDoor(d)) {
-                        d.lock();
-                        System.out.println("The door is now locked...");
+                    if(argument.equals(" ") || argument.equals("")){
+                        System.out.println(missingArgStr);
                     } else {
-                        System.out.println("You do not have the key for this door...");
+                        Door d;
+                        // Assign d value
+                        switch (argument) {
+                            case "north", "n"   ->     d = room.getDoor('n');
+                            case "east", "e"    ->     d = room.getDoor('e');
+                            case "south", "s"   ->     d = room.getDoor('s');
+                            case "west", "w"    ->     d = room.getDoor('w');
+                            default             ->     d = room.getDoorFromName(argument);
+                        }
+                        // Check we have a Door there, then if we have a key
+                        if(d == null){
+                            System.out.println("No such door exists...");
+                        } else if(inventory.hasKeyForDoor(d)) {
+                            d.lock();
+                            System.out.println("The door is now locked...");
+                        } else {
+                            System.out.println("You do not have the key for this door...");
+                        }
                     }
-
                 }
                 case "unlock", "9" -> {
-                    Door d;
-                    // Assign d value
-                    switch (argument) {
-                        case "north", "n"   ->     d = room.getDoor('n');
-                        case "east", "e"    ->     d = room.getDoor('e');
-                        case "south", "s"   ->     d = room.getDoor('s');
-                        case "west", "w"    ->     d = room.getDoor('w');
-                        default             ->     d = room.getDoorFromName(argument);
-                    }
-                    // Check we have a Door there, then if we have a key
-                    if(d == null){
-                        System.out.println("No such door exists...");
-                    } else if(inventory.hasKeyForDoor(d)) {
-                        d.unlock();
-                        System.out.println("The door is now locked...");
+                    if(argument.equals(" ") || argument.equals("")){
+                        System.out.println(missingArgStr);
                     } else {
-                        System.out.println("You do not have the key for this door...");
+                        Door d;
+                        // Assign d value
+                        switch (argument) {
+                            case "north", "n"   ->     d = room.getDoor('n');
+                            case "east", "e"    ->     d = room.getDoor('e');
+                            case "south", "s"   ->     d = room.getDoor('s');
+                            case "west", "w"    ->     d = room.getDoor('w');
+                            default             ->     d = room.getDoorFromName(argument);
+                        }
+                        // Check we have a Door there, then if we have a key
+                        if(d == null){
+                            System.out.println("No such door exists...");
+                        } else if(inventory.hasKeyForDoor(d)) {
+                            d.unlock();
+                            System.out.println("The door is now locked...");
+                        } else {
+                            System.out.println("You do not have the key for this door...");
+                        }
                     }
                 }
                 case "pickup", "10" -> {
-                    if(room.hasItem(argument)){
-                        Item i = room.getItemFromName(argument);
-                        if(pickUpItem(i)){
-                            System.out.println("You picked up: " + i.toString());
-                            System.out.println(inventory);
-                        } else {
-                            System.out.println("This Item could not be picked up...");
-                        }
+                    if(argument.equals(" ") || argument.equals("")){
+                        System.out.println(missingArgStr);
                     } else {
-                        System.out.println("Item does not exist in this Room...");
+                        if(room.hasItem(argument)){
+                            Item i = room.getItemFromName(argument);
+                            if(pickUpItem(i)){
+                                System.out.println("You picked up: " + i.toString());
+                                System.out.println(inventory);
+                            } else {
+                                System.out.println("This Item could not be picked up...");
+                            }
+                        } else {
+                            System.out.println("Item does not exist in this Room...");
+                        }
                     }
                 }
                 case "drop", "11" -> {
-                    if(inventory.hasItem(argument)){
-                        Item i = inventory.getItemFromName(argument);
-                        if(drop(i)){
-                            System.out.println("You dropped: " + i.toString());
-                        } else {
-                            System.out.println("Item could not be dropped");
-                        }
+                    if(argument.equals(" ") || argument.equals("")){
+                        System.out.println(missingArgStr);
                     } else {
-                        System.out.println("You cannot drop this, as you do not have it...");
+                        if(inventory.hasItem(argument)){
+                            Item i = inventory.getItemFromName(argument);
+                            if(drop(i)){
+                                System.out.println("You dropped: " + i.toString());
+                            } else {
+                                System.out.println("Item could not be dropped");
+                            }
+                        } else {
+                            System.out.println("You cannot drop this, as you do not have it...");
+                        }
                     }
                 }
                 case "inventory", "i", "12" -> {
