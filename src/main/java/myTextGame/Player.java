@@ -62,9 +62,10 @@ public class Player extends GameCharacter {
 
             // For testing purposes
             if (debugging) {
-                System.out.println("Diagnostic Data: ");
+                System.out.println("Diagnostic Data: -------------------");
                 System.out.println("    + Command: (" + cmd + ")");
                 System.out.println("    + Argument: (" + argument + ")");
+                System.out.println("------------------------------------ \n");
             }
 
             // MAIN SWITCH OF DOOM
