@@ -18,7 +18,7 @@ public class Player extends GameCharacter {
 
     public void play(Scanner s){
         //<editor-fold desc="Long strings">
-        String helpString = "1. help - outputs menu containing full command list that you can use\n" +
+        String helpStr = "1. help - outputs menu containing full command list that you can use\n" +
                             "2. look - get a description of the room you are in and its contents\n" +
                             "3-6. north/east/south/west - Go through the door in that direction to the next room\n" +
                             "7. inspect:[itemname/doorname/charactername] - input one of the following to see the details about that item, door or character\n" +
@@ -27,7 +27,7 @@ public class Player extends GameCharacter {
                             "11. drop:[itemname] - drop the item in the room you are in\n" +
                             "12. inventory - prints out your inventory information\n" +
                             "13. exit - quit the game";
-        String faultyCmdString = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)";
+        String faultyCmdStr = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)";
         //</editor-fold>
 
         //Initiate vars
@@ -93,7 +93,7 @@ public class Player extends GameCharacter {
                     System.out.println("Debug enabled...");
                 }
                 case "help", "1" -> {
-                    System.out.println(helpString);
+                    System.out.println(helpStr);
                 }
                 case "look", "2" -> {
                     System.out.println(room);
@@ -203,7 +203,7 @@ public class Player extends GameCharacter {
                     playing = false;
                 }
                 default -> {
-                    System.out.println(faultyCmdString);
+                    System.out.println(faultyCmdStr);
                 }
             }
 
