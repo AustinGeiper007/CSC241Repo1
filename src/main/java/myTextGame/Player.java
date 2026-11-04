@@ -41,12 +41,16 @@ public class Player extends GameCharacter {
             // Grab next line
             cmdInput = s.nextLine();
 
-            if (cmdInput.contains(" ")) {
-                int colonIdx = cmdInput.indexOf(' ');
+            if (cmdInput.contains(": ")) {
+                int colonIdx = cmdInput.indexOf(':');
+                argument = cmdInput.substring(colonIdx+2);
+                cmd = cmdInput.substring(0,colonIdx).toLowerCase();
+            }  else if(cmdInput.contains(":")){
+                int colonIdx = cmdInput.indexOf(':');
                 argument = cmdInput.substring(colonIdx+1);
                 cmd = cmdInput.substring(0,colonIdx).toLowerCase();
-            } else if(cmdInput.contains(":")){
-                int colonIdx = cmdInput.indexOf(':');
+            } else if (cmdInput.contains(" ")) {
+                int colonIdx = cmdInput.indexOf(' ');
                 argument = cmdInput.substring(colonIdx+1);
                 cmd = cmdInput.substring(0,colonIdx).toLowerCase();
             } else {
