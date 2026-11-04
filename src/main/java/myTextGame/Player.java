@@ -200,7 +200,7 @@ public class Player extends GameCharacter {
                     }
                 }
                 case "drop", "11" -> {
-                    if(argument.equals(" ") || argument.equals("")){
+                    if(argument.equals(" ") || argument.isEmpty()){
                         System.out.println(missingArgStr);
                     } else {
                         if(inventory.hasItem(argument)){
