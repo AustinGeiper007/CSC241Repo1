@@ -32,6 +32,10 @@ public abstract class GameCharacter implements Inspectable {
         return room;
     }
 
+    /**
+     * Getter for the name of the GameCharacter
+     * @return String value representing the name of the character
+     */
     public String getName(){
         return name;
     }
