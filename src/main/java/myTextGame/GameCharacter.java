@@ -32,6 +32,10 @@ public abstract class GameCharacter implements Inspectable {
         return room;
     }
 
+    public String getName(){
+        return name;
+    }
+
     /**
      * Primary function to move between rooms
      * @param direction Character indicating the direction the GameCharacter will be moving
