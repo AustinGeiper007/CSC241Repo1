@@ -39,7 +39,7 @@ public abstract class GameCharacter implements Inspectable {
      */
     public boolean moveRoom(char direction){
         Room oldRoom  = room;
-        if(room.getDoor(direction) == null){
+        if(room.getDoor(direction) == null || room.getDoor(direction).isLocked()){
             return false;
         }
         Room newRoom = room.getDoor(direction).getOtherSide(room);
