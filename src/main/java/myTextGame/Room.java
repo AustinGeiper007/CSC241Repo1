@@ -43,6 +43,20 @@ public class Room implements Inspectable {
     }
 
     /**
+     * Checks if a GameCharacter is in the room based on a String representing the name
+     * @param n String value representing a match to the name of the GameCharacter you are searching for
+     * @return A boolean value representing whether the GameCharacter is in the room
+     */
+    public boolean hasCharacter(String n){
+        for(GameCharacter gc : gameCharacters){
+            if(gc.getName().equals(n)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Adds a given Item to the items ArrayList for the Room, and updates the item accordingly
      * @param i Item to be added to the Room
      */
