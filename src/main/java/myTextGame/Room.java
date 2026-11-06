@@ -104,6 +104,20 @@ public class Room {
     }
 
     /**
+     * Returns a GameCharacter object with a name matching that of the input. Use in tandem with hasCharacter()
+     * @param n name String to check
+     * @return GameCharacter found in gameCharacters ArrayList
+     */
+    public GameCharacter getCharacterFromName(String n){
+        for(GameCharacter gc : gameCharacters){
+            if(gc.getName().equalsIgnoreCase(n)){
+                return gc;
+            }
+        }
+        throw new IllegalArgumentException();
+    }
+
+    /**
      * Checks if the room has a door by a given name
      * @param n Name of the door being searched for as a String
      * @return A boolean indicating whether there is a door with a matching name in the room
