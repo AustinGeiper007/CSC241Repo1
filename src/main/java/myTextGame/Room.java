@@ -104,6 +104,15 @@ public class Room {
     }
 
     /**
+     * Checks if the room has a door by a given name
+     * @param n Name of the door being searched for as a String
+     * @return A boolean indicating whether there is a door with a matching name in the room
+     */
+    public boolean hasDoor(String n){
+        return n.equals(nDoor.getName()) || n.equals(eDoor.getName()) || n.equals(sDoor.getName()) || n.equals(wDoor.getName());
+    }
+
+    /**
      * Getter for a Door for an inputted String value of its name
      * @param n String value representing the Door's name
      * @return Door with a matching name, or null if none exists in this room
