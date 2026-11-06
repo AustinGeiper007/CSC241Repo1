@@ -182,6 +182,9 @@ public class Item implements Inspectable {
     public boolean inspect(){
         inspected = true;
         hidden = false;
+        for(Item i : subItems){
+            i.hidden = false;
+        }
         return false;
     }
 
@@ -193,11 +196,13 @@ public class Item implements Inspectable {
     @Override
     public String toString(){
         StringBuilder returner = new StringBuilder("+ " + name + ": " + description + "\n      Weight: " + weight + "\n      Can be carried: " + carryable);
-        if(!subItems.isEmpty()){
+        if(!subItems.isEmpty() && inspected){
             returner.append("\n      Sub-Items: ");
-        }
-        for(Item i: subItems){
-            returner.append("\n      ").append(i.toString());
+            for(Item i: subItems){
+                if(!i.isHidden()){
+                    returner.append("\n      ").append(i);
+                }
+            }
         }
         return returner.toString();
     }
