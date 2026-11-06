@@ -175,7 +175,19 @@ public class Item implements Inspectable {
 
     @Override
     public String inspectString() {
-        return "";
+        StringBuilder str = new StringBuilder();
+        if(!subItems.isEmpty()){
+            str = new StringBuilder("You found something!");
+            str.append("\n      Sub-Items: ");
+            for(Item i: subItems){
+                if(!i.isHidden()){
+                    str.append("\n      ").append(i);
+                }
+            }
+        } else {
+            str = new StringBuilder("Theres nothing special about this object");
+        }
+        return str.toString();
     }
 
     @Override
@@ -185,6 +197,7 @@ public class Item implements Inspectable {
         for(Item i : subItems){
             i.hidden = false;
         }
+        System.out.println(inspectString());
         return false;
     }
 
