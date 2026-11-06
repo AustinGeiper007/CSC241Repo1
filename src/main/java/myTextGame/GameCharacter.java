@@ -89,6 +89,15 @@ public abstract class GameCharacter implements Inspectable {
     }
 
     /**
+     * Function for characters outside of the GameCharacter and subclasses to be able to call on the inventory hasItem(). Primarily for testing purposes
+     * @param n String representing the name of the item looking for to be passed to the inventory's hasItem()
+     * @return boolean indicating whether the item exists in the inventory of the character
+     */
+    public boolean hasItem(String n){
+        return inventory.hasItem(n);
+    }
+
+    /**
      * Gets the inventory toString so the GameCharacter can view it
      * @return String value listing the inventory's contents
      */
