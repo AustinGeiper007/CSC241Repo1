@@ -8,6 +8,7 @@ public class Door implements Inspectable {
     private Room room1;
     private Room room2;
     private boolean locked;
+    private boolean inspected;
 
     /**
      * Door object. Used to connect and move between rooms. Can be locked or unlocked
@@ -89,13 +90,27 @@ public class Door implements Inspectable {
         return locked;
     }
 
+    public boolean wasInspected(){
+        return inspected;
+    }
+
+    public void inspect(){
+        inspected = true;
+        System.out.println(inspectString());
+    }
+
     @Override
     public String inspectString() {
-        return "";
+        return "This door links " + room1.getName() + " and " + room2.getName();
     }
 
     @Override
     public String toString(){
-        return name + "[Locked: " + locked + "]: " + description;
+        String toString = name + "[Locked: " + locked;
+        if(inspected){
+            toString += "; Links: " + room1.getName() + " and " + room2.getName();
+        }
+        toString += "]: " + description;
+        return toString;
     }
 }
