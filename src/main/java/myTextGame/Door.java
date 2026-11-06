@@ -90,10 +90,12 @@ public class Door implements Inspectable {
         return locked;
     }
 
+    @Override
     public boolean wasInspected(){
         return inspected;
     }
 
+    @Override
     public void inspect(){
         inspected = true;
         System.out.println(inspectString());
