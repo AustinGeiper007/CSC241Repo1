@@ -85,7 +85,7 @@ public class Room {
     }
 
     /**
-     * Returns and Item object with the same name as input String. Use in tandem with hasItem()
+     * Returns an Item object with the same name as input String. Use in tandem with hasItem()
      * @param n name String to check
      * @return Item found in items ArrayList
      */
