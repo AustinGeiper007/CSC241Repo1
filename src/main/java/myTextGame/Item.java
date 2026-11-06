@@ -9,6 +9,7 @@ public class Item implements Inspectable {
     protected final double weight;
     protected final boolean carryable;
     protected boolean hidden;
+    protected boolean inspected; // Can probably be merged with the above varible in some way but I am too lazy to do all of that work
 
     protected Room room;
     protected Item superItem;
@@ -175,6 +176,18 @@ public class Item implements Inspectable {
     @Override
     public String inspectString() {
         return "";
+    }
+
+    @Override
+    public boolean inspect(){
+        inspected = true;
+        hidden = false;
+        return false;
+    }
+
+    @Override
+    public boolean wasInspected(){
+        return inspected;
     }
 
     @Override
