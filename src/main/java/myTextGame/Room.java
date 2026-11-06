@@ -2,7 +2,7 @@ package myTextGame;
 
 import java.util.ArrayList;
 
-public class Room implements Inspectable {
+public class Room {
     private final ArrayList<GameCharacter> gameCharacters = new ArrayList<>();
     private final ArrayList<Item> items = new ArrayList<>();
 
@@ -201,10 +201,5 @@ public class Room implements Inspectable {
             returner.append("   West: ").append(wDoor).append("\n");
         }
         return returner.toString();
-    }
-
-    @Override
-    public String inspectString() {
-        return "";
     }
 }
