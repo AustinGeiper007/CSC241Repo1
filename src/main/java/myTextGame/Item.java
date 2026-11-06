@@ -198,7 +198,7 @@ public class Item implements Inspectable {
             i.hidden = false;
         }
         System.out.println(inspectString());
-        return false;
+        return false; // Pretty much useless, only here for a return type so other classes can have it
     }
 
     @Override
