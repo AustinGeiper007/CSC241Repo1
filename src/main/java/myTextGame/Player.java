@@ -131,7 +131,21 @@ public class Player extends GameCharacter {
                     if(argument.equals(" ") || argument.equals("")){
                         System.out.println(missingArgStr);
                     } else {
-                        System.out.println("Not implemented yet");
+                        Inspectable i;
+                        if(room.hasItem(argument)){
+                            i = room.getItemFromName(argument); //
+                        } else if (room.hasCharacter(argument)){
+                            i = room.getCharacterFromName(argument);
+                        } else if(room.hasDoor(argument)) {
+                            i = room.getDoorFromName(argument); //
+                        } else {
+                            i = null;
+                        }
+                        if(i != null){
+                            i.inspect();
+                        } else {
+                            System.out.println("Are you hallucinating? No such item exists");
+                        }
                     }
                 }
                 case "lock", "8" -> {
