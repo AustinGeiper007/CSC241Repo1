@@ -121,8 +121,8 @@ public abstract class GameCharacter implements Inspectable {
     public boolean inspect(){
         inspected = true;
         susTracker++;
-        // Placeholder. Changes for Guard and Maid subclasses
-        return false;
+        double chance = susTracker * 0.2;
+        return Math.random() <= chance;
     }
 
     @Override
