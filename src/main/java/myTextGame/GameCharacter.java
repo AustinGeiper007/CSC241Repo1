@@ -6,6 +6,7 @@ public abstract class GameCharacter implements Inspectable {
     protected Room room;
     protected Inventory inventory = new Inventory(this);
     protected boolean inspected = false;
+    protected double susTracker = 0;
 
     /**
      * Constructor for the abstract GameCharacter class
@@ -119,6 +120,7 @@ public abstract class GameCharacter implements Inspectable {
     @Override
     public boolean inspect(){
         inspected = true;
+        susTracker++;
         // Placeholder. Changes for Guard and Maid subclasses
         return false;
     }
