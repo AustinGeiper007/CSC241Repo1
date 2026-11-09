@@ -6,6 +6,7 @@ public class Player extends GameCharacter {
 
     private boolean playing = true;
     private boolean debugging = false;
+    private Room start;
 
     public Player(String name, String description){
         super(name,description);
@@ -17,6 +18,8 @@ public class Player extends GameCharacter {
     }
 
     public void play(Scanner s){
+        start = room;
+
         //<editor-fold desc="Long strings">
         String helpStr = "1. help - outputs menu containing full command list that you can use\n" +
                             "2. look - get a description of the room you are in and its contents\n" +
