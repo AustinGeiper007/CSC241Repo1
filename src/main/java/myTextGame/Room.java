@@ -160,16 +160,16 @@ public class Room {
      * @param doorDirection Directional slot the Door is to be placed in
      */
     public void setDoor(Door d, char doorDirection){
-        if(doorDirection=='n'){
+        if(doorDirection == 'n'){
             nDoor = d;
             d.setRoom(this);
-        } else if(doorDirection=='e'){
+        } else if(doorDirection == 'e'){
             eDoor = d;
             d.setRoom(this);
-        } else if(doorDirection=='s'){
+        } else if(doorDirection == 's'){
             sDoor = d;
             d.setRoom(this);
-        } else if(doorDirection=='w'){
+        } else if(doorDirection == 'w'){
             wDoor = d;
             d.setRoom(this);
         }
