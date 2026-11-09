@@ -7,6 +7,8 @@ public class Player extends GameCharacter {
     private boolean playing = true;
     private boolean debugging = false;
     private Room start;
+    private int healthMax = 5;
+    private int health = healthMax;
 
     public Player(String name, String description){
         super(name,description);
@@ -15,6 +17,20 @@ public class Player extends GameCharacter {
     private void win(){
         playing = false;
         System.out.println("You win! You escaped the dungeon");
+    }
+
+    private void lose(){
+        playing = false;
+        System.out.println("You have lost");
+    }
+
+    private void caught(){
+        room.removeCharacter(this);
+        start.addCharacter(this);
+        health--;
+        if(health <= 0){
+            lose();
+        }
     }
 
     public void play(Scanner s){
@@ -145,7 +161,9 @@ public class Player extends GameCharacter {
                             i = null;
                         }
                         if(i != null){
-                            i.inspect();
+                            if(i.inspect()){
+                                caught();
+                            }
                         } else {
                             System.out.println("Are you hallucinating? No such item exists");
                         }
@@ -248,6 +266,26 @@ public class Player extends GameCharacter {
                 win();
             }
         }
+    }
+
+    public String healthString(){
+        int i = 0;
+        StringBuilder hStr = new StringBuilder("[");
+        while(i<healthMax){
+            while(i<health){
+                hStr.append("*");
+                i++;
+            }
+            hStr.append("-");
+            i++;
+        }
+        hStr.append("]");
+        return hStr.toString();
+    }
+
+    @Override
+    public String toString(){
+        return name + healthString() + ": " + description;
     }
 
 }
