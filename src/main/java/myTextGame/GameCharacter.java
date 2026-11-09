@@ -72,15 +72,6 @@ public abstract class GameCharacter implements Inspectable {
     }
 
     /**
-     * Function for a GameCharacter to drop an item from a specified index in their inventory
-     * @param idx Index of stored item
-     * @return Boolean from the Inventory dropItem() (based on whether the pick-up was successful)
-     */
-    public boolean drop(int idx){
-        return inventory.dropItem(idx);
-    }
-
-    /**
      * Function for a GameCharacter to drop a specified Item from their inventory
      * @param i Item object to be dropped
      * @return Boolean from the Inventory dropItem() (based on whether the pick-up was successful)
