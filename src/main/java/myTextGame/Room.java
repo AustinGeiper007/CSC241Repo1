@@ -172,6 +172,8 @@ public class Room {
         } else if(doorDirection == 'w'){
             wDoor = d;
             d.setRoom(this);
+        } else {
+            throw new IllegalArgumentException();
         }
     }
 
