@@ -198,7 +198,7 @@ public class Item implements Inspectable {
 
     @Override
     public String inspectString() {
-        StringBuilder str = new StringBuilder();
+        StringBuilder str;
         if(!subItems.isEmpty()){
             str = new StringBuilder("You found something!");
             str.append("\n      Sub-Items: ");
