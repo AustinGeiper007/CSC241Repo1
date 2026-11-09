@@ -56,7 +56,7 @@ public class Item implements Inspectable {
     }
 
     /**
-     * Adds a given subItem to the Item, assignes the subItems superItem, and updates the subItems room
+     * Adds a given subItem to the Item, assigns the subItems superItem, and updates the subItems room
      * @param i Item to be added to the subItems ArrayList
      */
     public void addSubItem(Item i){
