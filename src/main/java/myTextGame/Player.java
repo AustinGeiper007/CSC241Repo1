@@ -7,7 +7,7 @@ public class Player extends GameCharacter {
     private boolean playing = true;
     private boolean debugging = false;
     private Room start;
-    private int healthMax = 5;
+    private final int healthMax = 5;
     private int health = healthMax;
 
     public Player(String name, String description){
