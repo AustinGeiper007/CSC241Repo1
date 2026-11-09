@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ItemTester {
+
     @Test
     void setRoom(){
         Item i = new Item("Thing", "A Thing", 0.0, true, false);

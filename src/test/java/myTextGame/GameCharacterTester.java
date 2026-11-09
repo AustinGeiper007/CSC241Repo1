@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class GameCharacterTester {
+
     @Test
     void setRoom(){
         GameCharacter gc = new Guard("Bob", "Guard guarding things", false);
