@@ -66,6 +66,15 @@ public class Room {
     }
 
     /**
+     * Removes a given Item from the Room and updates the item accordingly
+     * @param i Item to be removed from the room
+     */
+    public void removeItem(Item i){
+        items.remove(i);
+        i.setRoom(null);
+    }
+
+    /**
      * Checks if the Room has an Item from the String name
      * @param n String value for the name of the Item
      * @return Boolean of whether the Item exists in the items ArrayList by name
@@ -143,15 +152,6 @@ public class Room {
         } else {
             return null;
         }
-    }
-
-    /**
-     * Removes a given Item from the Room and updates the item accordingly
-     * @param i Item to be removed from the room
-     */
-    public void removeItem(Item i){
-        items.remove(i);
-        i.setRoom(null);
     }
 
     /**
