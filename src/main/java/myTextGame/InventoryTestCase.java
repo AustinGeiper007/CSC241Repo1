@@ -1,6 +1,6 @@
 package myTextGame;
 
-public class InventoryTester {
+public class InventoryTestCase {
 
     static void main(String[] args){
         Guard mrTesterson = new Guard("Mr. Testerson", "testy mctestface", false);
