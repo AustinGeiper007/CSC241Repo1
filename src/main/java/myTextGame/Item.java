@@ -114,6 +114,29 @@ public class Item implements Inspectable {
     }
 
     /**
+     * Getter for an items superItem
+     * @return Item object of the superItem
+     */
+    public Item getSuperItem(){
+        return superItem;
+    }
+
+    /**
+     * Checks if somewhere in the subItems ArrayList, exists an Item with the given name
+     * @param n String value of the name to be searched for
+     * @return A boolean indicating whether the name provided matches a subItem in the Item
+     */
+    public boolean hasSubItem(String n){
+        for(Item i:subItems){
+            if(i.getName().equalsIgnoreCase(n)){
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * Getter for carryable value
      * @return Boolean representing if the item can be carried
      */
