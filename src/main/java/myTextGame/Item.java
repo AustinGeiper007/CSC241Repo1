@@ -67,7 +67,7 @@ public class Item implements Inspectable {
 
     /**
      * Removes a given subItem from the subItems ArrayList and prompts the subItem to update accordingly
-     * @param i Item to be remove
+     * @param i Item to be removed
      */
     public void removeSubItem(Item i){
         subItems.remove(i);
