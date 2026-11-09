@@ -152,11 +152,11 @@ public class Player extends GameCharacter {
                     } else {
                         Inspectable i;
                         if(room.hasItem(argument)){
-                            i = room.getItemFromName(argument); //
+                            i = room.getItemFromName(argument);
                         } else if (room.hasCharacter(argument)){
                             i = room.getCharacterFromName(argument);
                         } else if(room.hasDoor(argument)) {
-                            i = room.getDoorFromName(argument); //
+                            i = room.getDoorFromName(argument);
                         } else {
                             i = null;
                         }
