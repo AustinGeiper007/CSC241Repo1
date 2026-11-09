@@ -157,19 +157,19 @@ public class Room {
     /**
      * Sets a given Door object to one of the 4 available slots in the room
      * @param d Door to be assigned to the room
-     * @param doorDirection Directional slot the Door is to be placed in
+     * @param direction Directional slot the Door is to be placed in
      */
-    public void setDoor(Door d, char doorDirection){
-        if(doorDirection == 'n'){
+    public void setDoor(Door d, char direction){
+        if(direction == 'n'){
             nDoor = d;
             d.setRoom(this);
-        } else if(doorDirection == 'e'){
+        } else if(direction == 'e'){
             eDoor = d;
             d.setRoom(this);
-        } else if(doorDirection == 's'){
+        } else if(direction == 's'){
             sDoor = d;
             d.setRoom(this);
-        } else if(doorDirection == 'w'){
+        } else if(direction == 'w'){
             wDoor = d;
             d.setRoom(this);
         } else {
