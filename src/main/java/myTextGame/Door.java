@@ -31,6 +31,8 @@ public class Door implements Inspectable {
             room1 = r;
         } else if(room2==null){
             room2 = r;
+        } else {
+            throw new IllegalStateException();
         }
     }
 
