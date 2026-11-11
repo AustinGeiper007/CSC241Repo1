@@ -6,7 +6,7 @@ import java.util.Objects;
 public class Inventory {
     private final ArrayList<Item> items = new ArrayList<>();
     private double currentWeight = 0.0;
-    private double maxWeight;
+    private final double maxWeight;
     private final GameCharacter owner;
 
     /**

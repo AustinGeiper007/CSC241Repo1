@@ -113,12 +113,8 @@ public class Player extends GameCharacter {
                     debugging = true;
                     System.out.println("Debug enabled...");
                 }
-                case "help", "1" -> {
-                    System.out.println(helpStr);
-                }
-                case "look", "2" -> {
-                    System.out.println(room);
-                }
+                case "help", "1" -> System.out.println(helpStr);
+                case "look", "2" -> System.out.println(room);
                 case "north", "n", "3" -> {
                     if(moveRoom('n')){
                         System.out.println("You went North to " + room.getName());
@@ -251,16 +247,12 @@ public class Player extends GameCharacter {
                         }
                     }
                 }
-                case "inventory", "i", "12" -> {
-                    System.out.println(inventory);
-                }
+                case "inventory", "i", "12" -> System.out.println(inventory);
                 case "exit", "13" -> {
                     System.out.println("Don't turn out the lights...\n[CONNECTION TERMINATED]");
                     playing = false;
                 }
-                default -> {
-                    System.out.println(faultyCmdStr);
-                }
+                default -> System.out.println(faultyCmdStr);
             }
 
             if(room.getName().equalsIgnoreCase("exit")){

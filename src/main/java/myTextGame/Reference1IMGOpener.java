@@ -8,7 +8,7 @@ import java.io.IOException;
 
 public class Reference1IMGOpener {
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         // Path to your image file
         String imagePath = "test_pattern.png";
 

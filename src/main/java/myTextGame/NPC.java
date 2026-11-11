@@ -2,7 +2,7 @@ package myTextGame;
 
 public abstract class NPC extends GameCharacter {
 
-    private boolean busy;
+    private final boolean busy;
 
     /**
      * Abstract Subclass of GameCharacter for Non-Player Characters
