@@ -37,15 +37,16 @@ public class Player extends GameCharacter {
         start = room;
 
         //<editor-fold desc="Long strings">
-        String helpStr = "1. help - outputs menu containing full command list that you can use\n" +
-                            "2. look - get a description of the room you are in and its contents\n" +
-                            "3-6. north/east/south/west - Go through the door in that direction to the next room\n" +
-                            "7. inspect:[itemname/doorname/charactername] - input one of the following to see the details about that item, door or character\n" +
-                            "8/9. lock:[doorname]/unlock:[doorname] - locks and unlocks given doors respectively\n" +
-                            "10. pickup:[itemname] - pick up the item\n" +
-                            "11. drop:[itemname] - drop the item in the room you are in\n" +
-                            "12. inventory - prints out your inventory information\n" +
-                            "13. exit - quit the game";
+        String helpStr = """
+                1. help - outputs menu containing full command list that you can use
+                2. look - get a description of the room you are in and its contents
+                3-6. north/east/south/west - Go through the door in that direction to the next room
+                7. inspect:[itemname/doorname/charactername] - input one of the following to see the details about that item, door or character
+                8/9. lock:[doorname]/unlock:[doorname] - locks and unlocks given doors respectively
+                10. pickup:[itemname] - pick up the item
+                11. drop:[itemname] - drop the item in the room you are in
+                12. inventory - prints out your inventory information
+                13. exit - quit the game""";
         String faultyCmdStr = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)";
         String missingArgStr = "The command you are tyring to use requires an argument, which seems to be missing.\nPlease try again...";
         //</editor-fold>
