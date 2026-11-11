@@ -148,7 +148,7 @@ public class Player extends GameCharacter {
                     }
                 }
                 case "inspect", "7" -> {
-                    if(argument.equals(" ") || argument.equals("")){
+                    if(argument.equals(" ") || argument.isEmpty()){
                         System.out.println(missingArgStr);
                     } else {
                         Inspectable i;
@@ -171,7 +171,7 @@ public class Player extends GameCharacter {
                     }
                 }
                 case "lock", "8" -> {
-                    if(argument.equals(" ") || argument.equals("")){
+                    if(argument.equals(" ") || argument.isEmpty()){
                         System.out.println(missingArgStr);
                     } else {
                         Door d;
@@ -195,7 +195,7 @@ public class Player extends GameCharacter {
                     }
                 }
                 case "unlock", "9" -> {
-                    if(argument.equals(" ") || argument.equals("")){
+                    if(argument.equals(" ") || argument.isEmpty()){
                         System.out.println(missingArgStr);
                     } else {
                         Door d;
@@ -219,7 +219,7 @@ public class Player extends GameCharacter {
                     }
                 }
                 case "pickup", "10" -> {
-                    if(argument.equals(" ") || argument.equals("")){
+                    if(argument.equals(" ") || argument.isEmpty()){
                         System.out.println(missingArgStr);
                     } else {
                         if(room.hasItem(argument)){
