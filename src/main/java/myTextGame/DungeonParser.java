@@ -235,7 +235,7 @@ public class DungeonParser extends DefaultHandler {
 //        }
     }
 
-    public ArrayList<Room> returnRoomArray(){
+    public ArrayList<Room> fullRoomArray(){
         return new ArrayList<>(rooms);
     }
 
