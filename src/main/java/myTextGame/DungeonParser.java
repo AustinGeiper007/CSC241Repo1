@@ -153,7 +153,7 @@ public class DungeonParser extends DefaultHandler {
                     doors.add(activeDoor);
                     activeRoom.setDoor(activeDoor, doorDirectionChar);
                 }
-            }
+            } default -> throw new IllegalArgumentException();
         }
     }
 
@@ -224,6 +224,7 @@ public class DungeonParser extends DefaultHandler {
                 doorExists = false;
                 activeDoor = null;
             }
+            default -> throw new IllegalArgumentException();
         }
     }
 
