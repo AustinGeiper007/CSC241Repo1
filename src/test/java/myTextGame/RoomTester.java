@@ -44,10 +44,13 @@ public class RoomTester {
     void addItem(){
         Room r = new Room("Bob's Room", "The room that belongs to Bob");
         Item i = new Item("Thing", "It's a thing", 0.0, true, false);
+        Item si = new Item("Sub-Thing", "A things subthing", 0.0, true, false);
+        i.addSubItem(si);
 
         r.addItem(i);
 
         assertTrue(r.hasItem(i.getName()));
+        assertTrue(r.hasItem(si.getName()));
         assertEquals(r, i.getRoom());
     }
 
