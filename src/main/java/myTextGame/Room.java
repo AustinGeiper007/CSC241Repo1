@@ -132,7 +132,7 @@ public class Room {
      * @return A boolean indicating whether there is a door with a matching name in the room
      */
     public boolean hasDoor(String n){
-        return n.equals(nDoor.getName()) || n.equals(eDoor.getName()) || n.equals(sDoor.getName()) || n.equals(wDoor.getName());
+        return (nDoor != null && n.equals(nDoor.getName())) || (eDoor != null && n.equals(eDoor.getName())) || (sDoor != null && n.equals(sDoor.getName())) || (wDoor != null && n.equals(wDoor.getName()));
     }
 
     /**
