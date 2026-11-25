@@ -82,9 +82,15 @@ public class ItemTester {
     void hasSubItem(){
         Item i = new Item("Thing", "A Thing", 0.0, true, false);
         Item si = new Item("Sub-Thing", "Things subthing", 0.0, true, false);
+        Item ssi = new Item("Sub-Sub-Thing", "A deeper subthing", 0.0, true, false);
         i.addSubItem(si);
+        si.addSubItem(ssi);
 
         assertTrue(i.hasSubItem(si.getName()));
+        assertTrue(i.hasSubItem(ssi.getName()));
+        assertTrue(i.hasSubItem("sub-sub-thing"));
+        assertFalse(i.hasSubItem(i.getName()));
+        assertTrue(si.hasSubItem(ssi.getName()));
     }
 
     @Test

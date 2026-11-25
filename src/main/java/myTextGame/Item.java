@@ -127,13 +127,33 @@ public class Item implements Inspectable {
      * @return A boolean indicating whether the name provided matches a subItem in the Item
      */
     public boolean hasSubItem(String n){
-        for(Item i:subItems){
-            if(i.getName().equalsIgnoreCase(n)){
+        for (Item item : subItems) {
+            if (item.findItem(n) != null) {
                 return true;
             }
         }
 
         return false;
+    }
+
+    /**
+     * Finds this Item or one of its descendants by name.
+     * @param n name to search for
+     * @return matching Item, or null if no match exists in this subtree
+     */
+    public Item findItem(String n) {
+        if (name.equalsIgnoreCase(n)) {
+            return this;
+        }
+
+        for (Item item : subItems) {
+            Item found = item.findItem(n);
+            if (found != null) {
+                return found;
+            }
+        }
+
+        return null;
     }
 
     /**

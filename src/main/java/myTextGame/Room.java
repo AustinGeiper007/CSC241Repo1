@@ -80,13 +80,8 @@ public class Room {
      * @return Boolean of whether the Item exists in the items ArrayList by name
      */
     public boolean hasItem(String n){
-        for(Item i : items){
-            for(Item si: i.subItems){
-                if(si.getName().equalsIgnoreCase(n)){
-                    return true;
-                }
-            }
-            if(i.getName().equals(n)){
+        for (Item item : items) {
+            if (item.findItem(n) != null) {
                 return true;
             }
         }
@@ -99,17 +94,13 @@ public class Room {
      * @return Item found in items ArrayList
      */
     public Item getItemFromName(String n){
-        for(Item i : items){
-            for(Item si: i.subItems){
-                if(si.getName().equalsIgnoreCase(n)){
-                    return si;
-                }
-            }
-            if(i.getName().equalsIgnoreCase(n)){
-                return i;
+        for (Item item : items) {
+            Item found = item.findItem(n);
+            if (found != null) {
+                return found;
             }
         }
-        throw new IllegalArgumentException();
+        throw new IllegalArgumentException("No item named: " + n);
     }
 
     /**

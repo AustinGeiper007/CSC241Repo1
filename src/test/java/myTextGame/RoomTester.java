@@ -45,12 +45,15 @@ public class RoomTester {
         Room r = new Room("Bob's Room", "The room that belongs to Bob");
         Item i = new Item("Thing", "It's a thing", 0.0, true, false);
         Item si = new Item("Sub-Thing", "A things subthing", 0.0, true, false);
+        Item ssi = new Item("Sub-Sub-Thing", "A deeper subthing", 0.0, true, false);
         i.addSubItem(si);
+        si.addSubItem(ssi);
 
         r.addItem(i);
 
         assertTrue(r.hasItem(i.getName()));
         assertTrue(r.hasItem(si.getName()));
+        assertTrue(r.hasItem(ssi.getName()));
         assertEquals(r, i.getRoom());
     }
 
@@ -83,12 +86,16 @@ public class RoomTester {
         Room r = new Room("Bob's Room", "The room that belongs to Bob");
         Item i = new Item("Thing", "It's a thing", 0.0, true, false);
         Item si = new Item("Sub-Thing", "It's stored in Thing", 0.0, true, false);
+        Item ssi = new Item("Sub-Sub-Thing", "It's stored inside Sub-Thing", 0.0, true, false);
         Item ni = new Item("Outside Item", "An Item not in Bob's room", 0.0, true, false);
         i.addSubItem(si);
+        si.addSubItem(ssi);
         r.addItem(i);
 
         assertEquals(i, r.getItemFromName(i.getName()));
         assertEquals(si, r.getItemFromName(si.getName()));
+        assertEquals(ssi, r.getItemFromName(ssi.getName()));
+        assertEquals(ssi, r.getItemFromName("sub-sub-thing"));
         assertThrows(IllegalArgumentException.class, () -> r.getItemFromName("Lorem Ipsum"));
         assertThrows(IllegalArgumentException.class, () -> r.getItemFromName(ni.getName()));
     }
