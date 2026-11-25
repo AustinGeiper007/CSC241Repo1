@@ -2,7 +2,8 @@ package myTextGame;
 
 import org.xml.sax.Attributes;
 import org.xml.sax.helpers.DefaultHandler;
-
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -39,15 +40,7 @@ public class DungeonParser extends DefaultHandler {
     private boolean busy;
     // GC </editor-fold>
     // <editor-fold desc="Item">
-    private String itemName;
-    private String itemDesc;
-    private double weight;
-    private boolean carryable;
-    private boolean hidden;
-    // Items will be assumed to be superItems, unless superItem != null, then they will be stored in subItem
-    // ONLY WORKS FOR SUB ITEMS OF DEPTH 1!!!
-    private Item superItem;
-    private Item subItem;
+    private final Deque<Item> itemStack = new ArrayDeque<>();
     // <editor-fold desc="Key">
     private String keyDoorString;
     // Key </editor-fold>
@@ -109,32 +102,22 @@ public class DungeonParser extends DefaultHandler {
                 activeGC = new Guard(characterName, characterDesc, busy);
             }
             case "item" -> {
-                // WARNING: ONLY WORKS FOR DEPTH-1 SUB-ITEMS
-                itemName = attributes.getValue("name");
-                itemDesc = attributes.getValue("description");
-                weight = Double.parseDouble(attributes.getValue("weight"));
-                carryable = attributes.getValue("carryable").equals("true");
-                hidden = attributes.getValue("hidden").equals("true");
-                if (superItem == null) {
-                    superItem = new Item(itemName, itemDesc, weight, carryable, hidden);
-                } else {
-                    subItem = new Item(itemName, itemDesc, weight, carryable, hidden);
-                    superItem.addSubItem(subItem);
-                }
+                itemStack.push(new Item(
+                        attributes.getValue("name"),
+                        attributes.getValue("description"),
+                        Double.parseDouble(attributes.getValue("weight")),
+                        Boolean.parseBoolean(attributes.getValue("carryable")),
+                        Boolean.parseBoolean(attributes.getValue("hidden"))
+                ));
             }
             case "key" -> {
-                itemName = attributes.getValue("name");
-                itemDesc = attributes.getValue("description");
-                weight = Double.parseDouble(attributes.getValue("weight"));
-                carryable = attributes.getValue("carryable").equals("true");
-                hidden = attributes.getValue("hidden").equals("true");
-                keyDoorString = attributes.getValue("door");
-                if(superItem == null){
-                    superItem = new Key(itemName, itemDesc, keyDoorString, weight, hidden);
-                } else {
-                    subItem = new Key(itemName, itemDesc, keyDoorString, weight, hidden);
-                    superItem.addSubItem(subItem);
-                }
+                itemStack.push(new Key(
+                        attributes.getValue("name"),
+                        attributes.getValue("description"),
+                        attributes.getValue("door"),
+                        Double.parseDouble(attributes.getValue("weight")),
+                        Boolean.parseBoolean(attributes.getValue("hidden"))
+                ));
             } case "door" ->{
                 doorName = attributes.getValue("name");
                 doorDirectionChar = attributes.getValue("direction").charAt(0);
@@ -191,30 +174,13 @@ public class DungeonParser extends DefaultHandler {
                 busy = false;
                 activeGC = null;
             }
-            case "item" -> {
-                itemName = "";
-                itemDesc = "";
-                weight = 0.0;
-                carryable = false;
-                hidden = false;
-                if (subItem != null) {
-                    subItem = null;
+            case "item", "key" -> {
+                Item completedItem = itemStack.pop();
+
+                if (itemStack.isEmpty()) {
+                    activeRoom.addItem(completedItem);
                 } else {
-                    activeRoom.addItem(superItem);
-                    superItem = null;
-                }
-            }
-            case "key" -> {
-                itemName = "";
-                itemDesc = "";
-                carryable = false;
-                hidden = false;
-                keyDoorString = "";
-                if (subItem != null){
-                    subItem = null;
-                } else {
-                    activeRoom.addItem(superItem);
-                    superItem = null;
+                    itemStack.peek().addSubItem(completedItem);
                 }
             }
             case "door" -> {
