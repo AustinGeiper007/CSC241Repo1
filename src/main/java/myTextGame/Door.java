@@ -115,7 +115,10 @@ public class Door implements Inspectable {
         if(inspected){
             toString += "; Links: " + room1.getName() + " and " + room2.getName();
         }
-        toString += "]: " + description;
+        toString += "]";
+        if(description != null){
+            toString += ": " + description;
+        }
         return toString;
     }
 }
