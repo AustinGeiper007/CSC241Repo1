@@ -85,6 +85,8 @@ public class Player extends GameCharacter {
                 cmd = cmdInput.toLowerCase();
             }
 
+            argument = argument.trim();
+
             // For testing purposes
             if (debugging) {
                 System.out.println("Diagnostic Data: -------------------");
