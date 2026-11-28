@@ -85,6 +85,7 @@ public class Player extends GameCharacter {
                 cmd = cmdInput.toLowerCase();
             }
 
+            cmd = cmd.trim();
             argument = argument.trim();
 
             // For testing purposes
