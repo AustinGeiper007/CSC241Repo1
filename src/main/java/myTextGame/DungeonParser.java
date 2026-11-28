@@ -78,6 +78,7 @@ public class DungeonParser extends DefaultHandler {
 //            System.out.println("Attribute name: " + attributes.getLocalName(i) + ", value: " + attributes.getValue(i));
 //        }
         switch (qName) {
+            case "xml" -> {}
             case "room" -> {
                 roomName = attributes.getValue("name");
                 roomDesc = attributes.getValue("description");
@@ -155,6 +156,7 @@ public class DungeonParser extends DefaultHandler {
     public void endElement(String uri, String localName, String qName) {
 //        System.out.println("End of element: " + qName);
         switch (qName) {
+            case "xml" -> {}
             case "room" -> {
                 rooms.add(activeRoom);
                 roomName = "";
