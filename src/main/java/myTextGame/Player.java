@@ -264,12 +264,12 @@ public class Player extends GameCharacter {
     public String healthString(){
         int i = 0;
         StringBuilder hStr = new StringBuilder("[");
-        while(i<healthMax){
-            while(i<health){
+        while(i < healthMax){
+            if(i < health){
                 hStr.append("*");
-                i++;
+            } else {
+                hStr.append("-");
             }
-            hStr.append("-");
             i++;
         }
         hStr.append("]");
