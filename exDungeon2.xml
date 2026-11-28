@@ -1,5 +1,4 @@
 <xml version="1.0" encoding="UTF-8">
-    <castle>
         <!--  Dungeon Lower Level  -->
         <room name="Thief's Cell" description="the place that thieves are thrown to await trial or cannibalism">
             <door name="Thief's Cell Door" direction="north" other_room="Dungeon Antechamber" locked="true"/>
@@ -522,5 +521,4 @@
             <item name="Steamer Trunk" description="a large steamer trunk covered in travel stickers from places that no longer exist." weight="100" carryable="false" hidden="false"/>
             <item name="Cold Armchair" description="a chilly armchair beside a fireplace that has not been lit in years." weight="50" carryable="false" hidden="false"/>
         </room>
-    </castle>
 </xml>
