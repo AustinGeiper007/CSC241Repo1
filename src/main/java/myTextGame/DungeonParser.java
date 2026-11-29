@@ -156,7 +156,7 @@ public class DungeonParser extends DefaultHandler {
     public void endElement(String uri, String localName, String qName) {
 //        System.out.println("End of element: " + qName);
         switch (qName) {
-            case "xml" -> {}
+            case "xml", "castle" -> {}
             case "room" -> {
                 rooms.add(activeRoom);
                 roomName = "";
