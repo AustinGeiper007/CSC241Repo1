@@ -22,7 +22,7 @@ public class Player extends GameCharacter {
                 12. inventory - prints out your inventory information
                 13. exit - quit the game
                 """;
-    String faultyCmdStr = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)";
+    String faultyCmdStr = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)\n";
     String missingArgStr = "The command you are tyring to use requires an argument, which seems to be missing.\nPlease try again...\n";
     //</editor-fold>
 
