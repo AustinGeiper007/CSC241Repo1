@@ -15,13 +15,18 @@ public abstract class NPC extends GameCharacter {
         this.busy = busy;
     }
 
+    private String busyString(){
+        if(busy){
+            return "[BUSY]";
+        }
+        return "[NOT BUSY]";
+    }
+
     @Override
     public String toString(){
-        if(busy){
-            return super.toString() + "[BUSY]";
-        } else {
-            return super.toString() + " [NOT BUSY]";
-        }
+        StringBuilder str = new StringBuilder(super.toString());
+        str.insert(name.length(), busyString());
+        return str.toString();
     }
 
 }
