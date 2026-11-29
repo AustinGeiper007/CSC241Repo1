@@ -100,7 +100,7 @@ public abstract class GameCharacter implements Inspectable {
 
     @Override
     public String inspectString() {
-        return "";
+        return toString();
     }
 
     @Override
@@ -113,11 +113,16 @@ public abstract class GameCharacter implements Inspectable {
         inspected = true;
         susTracker++;
         double chance = susTracker * 0.2;
+        System.out.println(inspectString());
         return Math.random() <= chance;
     }
 
     @Override
     public String toString() {
-        return name + ": " + description;
+        String str = name + ": " + description;
+        if(inspected){
+            str += inventory.toString();
+        }
+        return str;
     }
 }
