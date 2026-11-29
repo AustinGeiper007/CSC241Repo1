@@ -283,7 +283,7 @@ public class Player extends GameCharacter {
             System.out.println("No such door exists...");
         } else if(inventory.hasKeyForDoor(d)) {
             d.unlock();
-            System.out.println("The door is now locked...");
+            System.out.println("The door is now unlocked...");
         } else {
             System.out.println("You do not have the key for this door...");
         }
