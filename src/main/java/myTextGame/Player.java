@@ -75,50 +75,50 @@ public class Player extends GameCharacter {
          */
 
         switch (cmd){
-            case "debug", "0" -> cmd0();
-            case "help", "1" -> cmd1();
-            case "look", "2" -> cmd2();
-            case "north", "n", "3" -> cmd3();
-            case "east", "e", "4" -> cmd4();
-            case "south", "s", "5" -> cmd5();
-            case "west", "w", "6" -> cmd6();
+            case "debug", "0" -> enableDebugMode();
+            case "help", "1" -> printHelpStr();
+            case "look", "2" -> printRoomStr();
+            case "north", "n", "3" -> moveNorthP();
+            case "east", "e", "4" -> moveEastP();
+            case "south", "s", "5" -> moveSouthP();
+            case "west", "w", "6" -> moveWestP();
             case "inspect", "7" -> {
                 if(argument.equals(" ") || argument.isEmpty()){
                     System.out.println(missingArgStr);
                 } else {
-                    cmd7(argument);
+                    inspectCommand(argument);
                 }
             }
             case "lock", "8" -> {
                 if(argument.equals(" ") || argument.isEmpty()){
                     System.out.println(missingArgStr);
                 } else {
-                    cmd8(argument);
+                    lockCommand(argument);
                 }
             }
             case "unlock", "9" -> {
                 if(argument.equals(" ") || argument.isEmpty()){
                     System.out.println(missingArgStr);
                 } else {
-                    cmd9(argument);
+                    unlockCommand(argument);
                 }
             }
             case "pickup", "10" -> {
                 if(argument.equals(" ") || argument.isEmpty()){
                     System.out.println(missingArgStr);
                 } else {
-                    cmd10(argument);
+                    pickupCommand(argument);
                 }
             }
             case "drop", "11" -> {
                 if(argument.equals(" ") || argument.isEmpty()){
                     System.out.println(missingArgStr);
                 } else {
-                    cmd11(argument);
+                    dropCommand(argument);
                 }
             }
-            case "inventory", "i", "12" -> cmd12();
-            case "exit", "13" -> cmd13();
+            case "inventory", "i", "12" -> printInventoryString();
+            case "exit", "13" -> exit();
             default -> System.out.println(faultyCmdStr);
         }
 
@@ -173,23 +173,23 @@ public class Player extends GameCharacter {
     }
 
     // Debugging
-    private void cmd0(){
+    private void enableDebugMode(){
         debugging = true;
         System.out.println("Debug enabled...");
     }
 
     // Help
-    private void cmd1(){
+    private void printHelpStr(){
         System.out.println(helpStr);
     }
 
     // Look
-    private void cmd2(){
+    private void printRoomStr(){
         System.out.println(room);
     }
 
     // North
-    private void cmd3(){
+    private void moveNorthP(){
         if(moveRoom('n')){
             System.out.println("You went North to " + room.getName());
         } else {
@@ -198,7 +198,7 @@ public class Player extends GameCharacter {
     }
 
     // East
-    private void cmd4(){
+    private void moveEastP(){
         if(moveRoom('e')){
             System.out.println("You went East to " + room.getName());
         } else {
@@ -207,7 +207,7 @@ public class Player extends GameCharacter {
     }
 
     // South
-    private void cmd5(){
+    private void moveSouthP(){
         if(moveRoom('s')){
             System.out.println("You went South to " + room.getName());
         } else {
@@ -216,7 +216,7 @@ public class Player extends GameCharacter {
     }
 
     // West
-    private void cmd6(){
+    private void moveWestP(){
         if(moveRoom('w')){
             System.out.println("You went West to " + room.getName());
         } else {
@@ -225,7 +225,7 @@ public class Player extends GameCharacter {
     }
 
     // Inspect
-    private void cmd7(String arg){
+    private void inspectCommand(String arg){
         Inspectable i;
         if(room.hasItem(arg)){
             i = room.getItemFromName(arg);
@@ -246,7 +246,7 @@ public class Player extends GameCharacter {
     }
 
     // Lock
-    private void cmd8(String arg){
+    private void lockCommand(String arg){
         Door d;
         // Assign d value
         switch (arg) {
@@ -268,7 +268,7 @@ public class Player extends GameCharacter {
     }
 
     // Unlock
-    private void cmd9(String arg){
+    private void unlockCommand(String arg){
         Door d;
         // Assign d value
         switch (arg) {
@@ -290,7 +290,7 @@ public class Player extends GameCharacter {
     }
 
     // Pick-up
-    private void cmd10(String arg){
+    private void pickupCommand(String arg){
         if(room.hasItem(arg)){
             Item i = room.getItemFromName(arg);
             if(pickUpItem(i)){
@@ -305,7 +305,7 @@ public class Player extends GameCharacter {
     }
 
     // Drop
-    private void cmd11(String arg){
+    private void dropCommand(String arg){
         if(inventory.hasItem(arg)){
             Item i = inventory.getItemFromName(arg);
             if(drop(i)){
@@ -319,12 +319,12 @@ public class Player extends GameCharacter {
     }
 
     // Inventory
-    private void cmd12(){
+    private void printInventoryString(){
         System.out.println(inventory);
     }
 
     // Exit
-    private void cmd13(){
+    private void exit(){
         System.out.println("Don't turn out the lights...\n[CONNECTION TERMINATED]");
         playing = false;
     }
