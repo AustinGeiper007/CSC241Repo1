@@ -25,7 +25,7 @@ public abstract class NPC extends GameCharacter {
     @Override
     public String toString(){
         StringBuilder str = new StringBuilder(super.toString());
-        str.insert(name.length(), busyString());
+        str.insert(name.length(), " " + busyString());
         return str.toString();
     }
 
