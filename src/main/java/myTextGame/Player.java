@@ -23,7 +23,7 @@ public class Player extends GameCharacter {
                 13. exit - quit the game
                 """;
     String faultyCmdStr = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)";
-    String missingArgStr = "The command you are tyring to use requires an argument, which seems to be missing.\nPlease try again...";
+    String missingArgStr = "The command you are tyring to use requires an argument, which seems to be missing.\nPlease try again...\n";
     //</editor-fold>
 
     public Player(String name, String description){
