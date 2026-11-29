@@ -20,7 +20,8 @@ public class Player extends GameCharacter {
                 10. pickup:[itemname] - pick up the item
                 11. drop:[itemname] - drop the item in the room you are in
                 12. inventory - prints out your inventory information
-                13. exit - quit the game""";
+                13. exit - quit the game
+                """;
     String faultyCmdStr = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)";
     String missingArgStr = "The command you are tyring to use requires an argument, which seems to be missing.\nPlease try again...";
     //</editor-fold>
