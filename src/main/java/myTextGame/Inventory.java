@@ -25,7 +25,7 @@ public class Inventory {
      */
     public boolean hasItem(String n){
         for(Item i : items){
-            if(i.getName().equals(n)){
+            if(i.getName().equalsIgnoreCase(n)){
                 return true;
             }
         }
@@ -64,7 +64,7 @@ public class Inventory {
      */
     public Item getItemFromName(String n){
         for(Item i : items){
-            if(i.getName().equals(n)){
+            if(i.getName().equalsIgnoreCase(n)){
                 return i;
             }
         }
