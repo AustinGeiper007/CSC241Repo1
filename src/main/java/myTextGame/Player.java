@@ -193,7 +193,7 @@ public class Player extends GameCharacter {
         if(moveRoom('n')){
             System.out.println("You went North to " + room.getName());
         } else {
-            System.out.println("There is no room that way...");
+            System.out.println("You can't go that way...");
         }
     }
 
@@ -202,7 +202,7 @@ public class Player extends GameCharacter {
         if(moveRoom('e')){
             System.out.println("You went East to " + room.getName());
         } else {
-            System.out.println("There is no room that way...");
+            System.out.println("You can't go that way...");
         }
     }
 
@@ -211,7 +211,7 @@ public class Player extends GameCharacter {
         if(moveRoom('s')){
             System.out.println("You went South to " + room.getName());
         } else {
-            System.out.println("There is no room that way...");
+            System.out.println("You can't go that way...");
         }
     }
 
@@ -220,7 +220,7 @@ public class Player extends GameCharacter {
         if(moveRoom('w')){
             System.out.println("You went West to " + room.getName());
         } else {
-            System.out.println("There is no room that way...");
+            System.out.println("You can't go that way...");
         }
     }
 
