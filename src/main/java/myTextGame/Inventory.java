@@ -111,6 +111,7 @@ public class Inventory {
         for(Item i : items){
             output.append("\n").append(i.toString());
         }
+        output.append("\n");
         return output.toString();
     }
 }
