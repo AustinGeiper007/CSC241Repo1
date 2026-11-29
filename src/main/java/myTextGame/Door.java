@@ -113,9 +113,9 @@ public class Door implements Inspectable {
     public String toString(){
         String str = name;
         if(locked){
-            str += "[LOCKED]";
+            str += "[LOCKED";
         } else {
-            str += "[UNLOCKED]";
+            str += "[UNLOCKED";
         }
         if(inspected){
             str += "; Links: " + room1.getName() + " and " + room2.getName();
