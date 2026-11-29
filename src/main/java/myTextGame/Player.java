@@ -227,18 +227,18 @@ public class Player extends GameCharacter {
 
     // Inspect
     private void inspectCommand(String arg){
-        Inspectable i;
+        Inspectable inspectee;
         if(room.hasItem(arg)){
-            i = room.getItemFromName(arg);
+            inspectee = room.getItemFromName(arg);
         } else if (room.hasCharacter(arg)){
-            i = room.getCharacterFromName(arg);
+            inspectee = room.getCharacterFromName(arg);
         } else if(room.hasDoor(arg)) {
-            i = room.getDoorFromName(arg);
+            inspectee = room.getDoorFromName(arg);
         } else {
-            i = null;
+            inspectee = null;
         }
-        if(i != null){
-            if(i.inspect()){
+        if(inspectee != null){
+            if(inspectee.inspect()){
                 caught();
             }
         } else {
