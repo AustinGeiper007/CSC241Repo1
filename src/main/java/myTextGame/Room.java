@@ -132,13 +132,13 @@ public class Room {
      * @return Door with a matching name, or null if none exists in this room
      */
     public Door getDoorFromName(String n){
-        if(n.equalsIgnoreCase(nDoor.getName())){
+        if(nDoor != null && n.equalsIgnoreCase(nDoor.getName())){
             return nDoor;
-        } else if(n.equalsIgnoreCase(eDoor.getName())){
+        } else if(eDoor != null && n.equalsIgnoreCase(eDoor.getName())){
             return eDoor;
-        } else if(n.equalsIgnoreCase(sDoor.getName())){
+        } else if(sDoor != null && n.equalsIgnoreCase(sDoor.getName())){
             return sDoor;
-        }else if(n.equalsIgnoreCase(wDoor.getName())){
+        }else if(wDoor != null && n.equalsIgnoreCase(wDoor.getName())){
             return wDoor;
         } else {
             return null;
