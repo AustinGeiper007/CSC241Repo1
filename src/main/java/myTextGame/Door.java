@@ -111,14 +111,19 @@ public class Door implements Inspectable {
 
     @Override
     public String toString(){
-        String toString = name + "[Locked: " + locked;
+        String str = name;
+        if(locked){
+            str += "[LOCKED]";
+        } else {
+            str += "[UNLOCKED]";
+        }
         if(inspected){
-            toString += "; Links: " + room1.getName() + " and " + room2.getName();
+            str += "; Links: " + room1.getName() + " and " + room2.getName();
         }
-        toString += "]";
+        str += "]";
         if(description != null){
-            toString += ": " + description;
+            str += ": " + description;
         }
-        return toString;
+        return str;
     }
 }
