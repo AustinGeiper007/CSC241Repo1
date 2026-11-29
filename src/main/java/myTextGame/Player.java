@@ -32,12 +32,12 @@ public class Player extends GameCharacter {
 
     private void win(){
         playing = false;
-        System.out.println("You win! You escaped the dungeon");
+        System.out.println("\nYou win! You escaped the dungeon");
     }
 
     private void lose(){
         playing = false;
-        System.out.println("You have lost");
+        System.out.println("\nYou have lost");
     }
 
     private void caught(){
@@ -137,8 +137,8 @@ public class Player extends GameCharacter {
         String cmd;
         String argument;
 
-        System.out.println("You wake up somewhere unfamiliar to you, how about we try and get home?");
-        System.out.println("ENTER COMMAND (use 'help' for command menu): ");
+        System.out.println("You wake up somewhere unfamiliar to you, how about we try and get home?\n");
+        System.out.println("ENTER COMMAND (use 'help' for command menu): \n");
 
         while(playing){
             if(room.getName().equalsIgnoreCase("exit")){
@@ -176,7 +176,7 @@ public class Player extends GameCharacter {
     // Debugging
     private void enableDebugMode(){
         debugging = true;
-        System.out.println("Debug enabled...");
+        System.out.println("Debug enabled...\n");
     }
 
     // Help
@@ -192,36 +192,36 @@ public class Player extends GameCharacter {
     // North
     private void moveNorthP(){
         if(moveRoom('n')){
-            System.out.println("You went North to " + room.getName());
+            System.out.println("You went North to " + room.getName() + "\n");
         } else {
-            System.out.println("You can't go that way...");
+            System.out.println("You can't go that way...\n");
         }
     }
 
     // East
     private void moveEastP(){
         if(moveRoom('e')){
-            System.out.println("You went East to " + room.getName());
+            System.out.println("You went East to " + room.getName() + "\n");
         } else {
-            System.out.println("You can't go that way...");
+            System.out.println("You can't go that way...\n");
         }
     }
 
     // South
     private void moveSouthP(){
         if(moveRoom('s')){
-            System.out.println("You went South to " + room.getName());
+            System.out.println("You went South to " + room.getName() + "\n");
         } else {
-            System.out.println("You can't go that way...");
+            System.out.println("You can't go that way...\n");
         }
     }
 
     // West
     private void moveWestP(){
         if(moveRoom('w')){
-            System.out.println("You went West to " + room.getName());
+            System.out.println("You went West to " + room.getName() + "\n");
         } else {
-            System.out.println("You can't go that way...");
+            System.out.println("You can't go that way...\n");
         }
     }
 
@@ -242,7 +242,7 @@ public class Player extends GameCharacter {
                 caught();
             }
         } else {
-            System.out.println("Are you hallucinating? No such thing exists");
+            System.out.println("Are you hallucinating? No such thing exists\n");
         }
     }
 
@@ -259,12 +259,12 @@ public class Player extends GameCharacter {
         }
         // Check we have a Door there, then if we have a key
         if(d == null){
-            System.out.println("No such door exists...");
+            System.out.println("No such door exists...\n");
         } else if(inventory.hasKeyForDoor(d)) {
             d.lock();
-            System.out.println("The door is now locked...");
+            System.out.println("The door is now locked...\n");
         } else {
-            System.out.println("You do not have the key for this door...");
+            System.out.println("You do not have the key for this door...\n");
         }
     }
 
@@ -281,12 +281,12 @@ public class Player extends GameCharacter {
         }
         // Check we have a Door there, then if we have a key
         if(d == null){
-            System.out.println("No such door exists...");
+            System.out.println("No such door exists...\n");
         } else if(inventory.hasKeyForDoor(d)) {
             d.unlock();
-            System.out.println("The door is now unlocked...");
+            System.out.println("The door is now unlocked...\n");
         } else {
-            System.out.println("You do not have the key for this door...");
+            System.out.println("You do not have the key for this door...\n");
         }
     }
 
@@ -298,10 +298,10 @@ public class Player extends GameCharacter {
                 System.out.println("You picked up: " + i.toString());
                 System.out.println(inventory);
             } else {
-                System.out.println("This Item could not be picked up...");
+                System.out.println("This Item could not be picked up...\n");
             }
         } else {
-            System.out.println("Item does not exist in this Room...");
+            System.out.println("Item does not exist in this Room...\n");
         }
     }
 
@@ -310,12 +310,12 @@ public class Player extends GameCharacter {
         if(inventory.hasItem(arg)){
             Item i = inventory.getItemFromName(arg);
             if(drop(i)){
-                System.out.println("You dropped: " + i.toString());
+                System.out.println("You dropped: " + i.toString() + "\n");
             } else {
-                System.out.println("Item could not be dropped");
+                System.out.println("Item could not be dropped\n");
             }
         } else {
-            System.out.println("You cannot drop this, as you do not have it...");
+            System.out.println("You cannot drop this, as you do not have it...\n");
         }
     }
 

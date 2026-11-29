@@ -227,6 +227,7 @@ public class Item implements Inspectable {
                     str.append("\n      ").append(i);
                 }
             }
+            str.append("\n");
         } else {
             str = new StringBuilder("Theres nothing special about this object");
         }
