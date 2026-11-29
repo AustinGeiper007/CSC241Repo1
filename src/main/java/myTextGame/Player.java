@@ -242,7 +242,7 @@ public class Player extends GameCharacter {
                 caught();
             }
         } else {
-            System.out.println("Are you hallucinating? No such item exists");
+            System.out.println("Are you hallucinating? No such thing exists");
         }
     }
 
