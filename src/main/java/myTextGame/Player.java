@@ -47,6 +47,7 @@ public class Player extends GameCharacter {
         if(health <= 0){
             lose();
         }
+        System.out.println("You got caught looking around and being where you shouldn't, so you have returned to the cell");
     }
 
     public void playCommand(String cmd, String argument){
