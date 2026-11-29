@@ -49,7 +49,7 @@ public class Room {
      */
     public boolean hasCharacter(String n){
         for(GameCharacter gc : gameCharacters){
-            if(gc.getName().equals(n)){
+            if(gc.getName().equalsIgnoreCase(n)){
                 return true;
             }
         }
@@ -123,7 +123,7 @@ public class Room {
      * @return A boolean indicating whether there is a door with a matching name in the room
      */
     public boolean hasDoor(String n){
-        return (nDoor != null && n.equals(nDoor.getName())) || (eDoor != null && n.equals(eDoor.getName())) || (sDoor != null && n.equals(sDoor.getName())) || (wDoor != null && n.equals(wDoor.getName()));
+        return (nDoor != null && n.equalsIgnoreCase(nDoor.getName())) || (eDoor != null && n.equalsIgnoreCase(eDoor.getName())) || (sDoor != null && n.equalsIgnoreCase(sDoor.getName())) || (wDoor != null && n.equalsIgnoreCase(wDoor.getName()));
     }
 
     /**
