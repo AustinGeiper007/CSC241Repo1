@@ -3,6 +3,13 @@
     <room name="Dungeon Cell" description="a dank and dirty cell, with bars on the only door">
         <door direction="north" other_room="Dungeon Antechamber" name="Cell Door" description="the only door to the cell" locked="false"/>
         <player name="Aubrey" description="the one who is trying to escape!"/>
+        <key name="Pseudo-Master Key" description="A key to every door in this dungeon (hopefully)" weight="0" carryable="true" hidden="false">
+            <keyhole door="Dungeon Stair Door"/>
+            <keyhole door="Housekeeper's Door"/>
+            <keyhole door="Gallery Door"/>
+            <keyhole door="Exit Door"/>
+            <keyhole door="Lady's Apartment Door"/>
+        </key>
     </room>
     <room name="Dungeon Antechamber" description="a room with a lone dungeon cell.">
         <guard name="Sleeping Guard" description="a guard sleeps on a wooden chair in the antechamber." sleeping="true"/>
