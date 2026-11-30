@@ -347,8 +347,13 @@ public class Player extends GameCharacter {
     }
 
     @Override
+    public String inspectString(){
+        return "You check yourself out in a nearby mirror. 'Still got it,' you say under your breath";
+    }
+
+    @Override
     public boolean inspect(){
-        System.out.println("You check yourself out in a nearby mirror. 'Still got it,' you say under your breath");
+        System.out.println(inspectString());
         return false;
     }
 

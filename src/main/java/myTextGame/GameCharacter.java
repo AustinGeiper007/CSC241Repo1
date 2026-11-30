@@ -99,9 +99,7 @@ public abstract class GameCharacter implements Inspectable {
     }
 
     @Override
-    public String inspectString() {
-        return toString();
-    }
+    public abstract String inspectString();
 
     @Override
     public boolean wasInspected(){
