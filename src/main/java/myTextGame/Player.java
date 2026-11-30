@@ -346,6 +346,16 @@ public class Player extends GameCharacter {
         return hStr.toString();
     }
 
+    /**
+     * Changes the player objects name to the given string value
+     * @param n Name to be assigned
+     * @return Name that was assigned to the player
+     */
+    public String rename(String n){
+        name = n;
+        return n;
+    }
+
     @Override
     public String inspectString(){
         return "You check yourself out in a nearby mirror. 'Still got it,' you say under your breath";
