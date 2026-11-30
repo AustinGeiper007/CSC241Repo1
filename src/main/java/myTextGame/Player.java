@@ -85,35 +85,35 @@ public class Player extends GameCharacter {
             case "south", "s", "5" -> moveSouthCommand();
             case "west", "w", "6" -> moveWestCommand();
             case "inspect", "7" -> {
-                if(argument.equals(" ") || argument.isEmpty()){
+                if(argument.isBlank()){
                     System.out.println(missingArgStr);
                 } else {
                     inspectCommand(argument);
                 }
             }
             case "lock", "8" -> {
-                if(argument.equals(" ") || argument.isEmpty()){
+                if(argument.isBlank()){
                     System.out.println(missingArgStr);
                 } else {
                     lockCommand(argument);
                 }
             }
             case "unlock", "9" -> {
-                if(argument.equals(" ") || argument.isEmpty()){
+                if(argument.isBlank()){
                     System.out.println(missingArgStr);
                 } else {
                     unlockCommand(argument);
                 }
             }
             case "pickup", "10" -> {
-                if(argument.equals(" ") || argument.isEmpty()){
+                if(argument.isBlank()){
                     System.out.println(missingArgStr);
                 } else {
                     pickupCommand(argument);
                 }
             }
             case "drop", "11" -> {
-                if(argument.equals(" ") || argument.isEmpty()){
+                if(argument.isBlank()){
                     System.out.println(missingArgStr);
                 } else {
                     dropCommand(argument);
