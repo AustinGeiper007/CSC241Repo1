@@ -1,0 +1,13 @@
+<xml version="1.0" encoding="UTF-8">
+    <room name="Start Room" description="123">
+        <door direction="north" other_room="2nd Room" name="1st Door" description="abc" locked="false"/>
+        <player name="oob" description="The one who's trying to escape"/>
+    </room>
+    <room name="2nd Room" description="123">
+        <door direction="south" other_room="Start Room" name="1st Door" description="abc" locked="false"/>
+        <door direction="south" other_room="3rd Room" name="2nd Door" description="abc" locked="false"/>
+    </room>
+    <room name="3rd Room" description="123">
+        <door direction="north" other_room="2nd Room" name="2nd Door" description="abc" locked="false"/>
+    </room>
+</xml>
