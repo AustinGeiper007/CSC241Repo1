@@ -1,7 +1,9 @@
 package myTextGame;
 
+import java.util.ArrayList;
+
 public class Key extends Item{
-    private final String doorString;
+    private final ArrayList<String> doorStrings = new ArrayList<>();
 
     /**
      * Subclass of Item. Used to unlock doors
@@ -13,19 +15,25 @@ public class Key extends Item{
      */
     public Key(String name, String description, String doorString, double weight, boolean hidden){
         super(name, description, weight, true, hidden);
-        this.doorString = doorString;
+        doorStrings.add(doorString);
     }
 
-    /**
-     * Getter for the doorString for the key; Matches the name of the Door it unlocks
-     * @return String value of doorString
-     */
-    public String getDoorString(){
-        return doorString;
+    public boolean unlocksDoor(Door d){
+        for(String ds : doorStrings){
+            if(ds.equalsIgnoreCase(d.getName())){
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
     public String toString(){
-        return super.toString() + "\n      Unlocks: " + doorString;
+        StringBuilder str = new StringBuilder(super.toString() + "\n      Unlocks: ");
+        for(String ds : doorStrings){
+            str.append(ds).append(", ");
+        }
+        str = new StringBuilder(str.substring(0, str.length() - 2));
+        return str.toString();
     }
 }

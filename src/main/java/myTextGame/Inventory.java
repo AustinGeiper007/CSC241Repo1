@@ -40,7 +40,7 @@ public class Inventory {
     public boolean hasKeyForDoor(Door d){
         for(Item i : items){
             if(i.getClass() == Key.class){
-                if(((Key) i).getDoorString().equalsIgnoreCase(d.getName())){
+                if(((Key) i).unlocksDoor(d)){
                     return true;
                 }
             }
