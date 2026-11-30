@@ -1,7 +1,7 @@
 package myTextGame;
 
 public abstract class GameCharacter implements Inspectable {
-    protected final String name;
+    protected String name;
     protected final String description;
     protected Room room;
     protected Inventory inventory = new Inventory(this);
