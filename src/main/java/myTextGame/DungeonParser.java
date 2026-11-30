@@ -109,14 +109,29 @@ public class DungeonParser extends DefaultHandler {
                 ));
             }
             case "key" -> {
-                itemStack.push(new Key(
-                        attributes.getValue("name"),
-                        attributes.getValue("description"),
-                        attributes.getValue("door"),
-                        Double.parseDouble(attributes.getValue("weight")),
-                        Boolean.parseBoolean(attributes.getValue("hidden"))
-                ));
-            } case "door" ->{
+                String ds = attributes.getValue("door");
+                if(ds == null || ds.isBlank()){
+                    itemStack.push(new Key(
+                            attributes.getValue("name"),
+                            attributes.getValue("description"),
+                            Double.parseDouble(attributes.getValue("weight")),
+                            Boolean.parseBoolean(attributes.getValue("hidden"))
+                    ));
+                } else {
+                    itemStack.push(new Key(
+                            attributes.getValue("name"),
+                            attributes.getValue("description"),
+                            attributes.getValue("door"),
+                            Double.parseDouble(attributes.getValue("weight")),
+                            Boolean.parseBoolean(attributes.getValue("hidden"))
+                    ));
+                }
+            }
+            case "keyhole" -> {
+                Key k = (Key) itemStack.peek();
+                k.addDoorString(attributes.getValue("door"));
+            }
+            case "door" -> {
                 doorName = attributes.getValue("name");
                 doorDirectionChar = attributes.getValue("direction").charAt(0);
                 for(Door d: doors){
@@ -153,7 +168,7 @@ public class DungeonParser extends DefaultHandler {
     public void endElement(String uri, String localName, String qName) {
 //        System.out.println("End of element: " + qName);
         switch (qName) {
-            case "xml", "castle" -> {}
+            case "xml", "castle", "keyhole" -> {}
             case "room" -> {
                 rooms.add(activeRoom);
                 roomName = "";

@@ -13,9 +13,20 @@ public class Key extends Item{
      * @param weight Double representing the weight of the Key in the player inventory
      * @param hidden Boolean indicating whether the key needs to be inspected to be found
      */
+    // Old version for Keys with only 1 door
     public Key(String name, String description, String doorString, double weight, boolean hidden){
         super(name, description, weight, true, hidden);
         doorStrings.add(doorString);
+    }
+
+    // New version for keys with multiple doors (use keyhole tag to assign doors)
+    public Key(String name, String description, double weight, boolean hidden){
+        super(name, description, weight, true, hidden);
+    }
+
+    public ArrayList<String> addDoorString(String ds){
+        doorStrings.add(ds);
+        return doorStrings;
     }
 
     public boolean unlocksDoor(Door d){
