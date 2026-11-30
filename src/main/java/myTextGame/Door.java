@@ -92,11 +92,19 @@ public class Door implements Inspectable {
         return locked;
     }
 
+    /**
+     * Getter for the inspected instance variable
+     * @return A boolean value representing whether or not the Door has been inspected by the user
+     */
     @Override
     public boolean wasInspected(){
         return inspected;
     }
 
+    /**
+     * Sets inspection status to true and prints out data about the door
+     * @return false, used by other classes to represent getting caught, player cannot be caught inspecting a door, so it will always return false
+     */
     @Override
     public boolean inspect(){
         inspected = true;
@@ -104,11 +112,19 @@ public class Door implements Inspectable {
         return false;
     }
 
+    /**
+     * Makes and returns a String expressing information to be accessed after inspection
+     * @return String value of inspected info
+     */
     @Override
     public String inspectString() {
         return "This door links " + room1.getName() + " and " + room2.getName();
     }
 
+    /**
+     * Makes and returns a String of all player accessible info of the Door
+     * @return String of info for player
+     */
     @Override
     public String toString(){
         String str = name;
