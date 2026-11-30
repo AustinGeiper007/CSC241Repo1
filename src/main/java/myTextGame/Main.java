@@ -10,7 +10,7 @@ public class Main {
 
         System.out.println("Enter a file name: ");
         String fileName = sc.nextLine();
-        System.out.println("File name: " + fileName);
+        System.out.println("File name: " + fileName + "\n");
 
         SAXParserFactory spf = SAXParserFactory.newInstance();
         try {
@@ -19,7 +19,12 @@ public class Main {
             e.printStackTrace();
         }
 
+        System.out.println("Enter name: ");
+        String pName = sc.nextLine();
+        System.out.println("Player name: " + pName + "\n");
+
         Player p = parser.getPlayer();
+        p.rename(pName);
 
         p.play(sc);
     }
