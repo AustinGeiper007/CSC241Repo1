@@ -80,10 +80,10 @@ public class Player extends GameCharacter {
             case "debug", "0" -> enableDebugMode();
             case "help", "1" -> printHelpStr();
             case "look", "2" -> printRoomStr();
-            case "north", "n", "3" -> moveNorthP();
-            case "east", "e", "4" -> moveEastP();
-            case "south", "s", "5" -> moveSouthP();
-            case "west", "w", "6" -> moveWestP();
+            case "north", "n", "3" -> moveNorthCommand();
+            case "east", "e", "4" -> moveEastCommand();
+            case "south", "s", "5" -> moveSouthCommand();
+            case "west", "w", "6" -> moveWestCommand();
             case "inspect", "7" -> {
                 if(argument.equals(" ") || argument.isEmpty()){
                     System.out.println(missingArgStr);
@@ -191,7 +191,7 @@ public class Player extends GameCharacter {
     }
 
     // North
-    private void moveNorthP(){
+    private void moveNorthCommand(){
         if(moveRoom('n')){
             System.out.println("You went North to " + room.getName() + "\n");
         } else {
@@ -200,7 +200,7 @@ public class Player extends GameCharacter {
     }
 
     // East
-    private void moveEastP(){
+    private void moveEastCommand(){
         if(moveRoom('e')){
             System.out.println("You went East to " + room.getName() + "\n");
         } else {
@@ -209,7 +209,7 @@ public class Player extends GameCharacter {
     }
 
     // South
-    private void moveSouthP(){
+    private void moveSouthCommand(){
         if(moveRoom('s')){
             System.out.println("You went South to " + room.getName() + "\n");
         } else {
@@ -218,7 +218,7 @@ public class Player extends GameCharacter {
     }
 
     // West
-    private void moveWestP(){
+    private void moveWestCommand(){
         if(moveRoom('w')){
             System.out.println("You went West to " + room.getName() + "\n");
         } else {
