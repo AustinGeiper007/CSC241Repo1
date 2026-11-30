@@ -15,7 +15,7 @@ public class Player extends GameCharacter {
                 1. help - outputs menu containing full command list that you can use
                 2. look - get a description of the room you are in and its contents
                 3-6. north/east/south/west - Go through the door in that direction to the next room
-                7. inspect:[itemname/doorname/charactername] - input one of the following to see the details about that item, door or character
+                7. inspect:[itemname/doorname/charactername/"room"] - input one of the following to see the details about that item, door or character
                 8/9. lock:[doorname]/unlock:[doorname] - locks and unlocks given doors respectively
                 10. pickup:[itemname] - pick up the item
                 11. drop:[itemname] - drop the item in the room you are in
@@ -235,6 +235,8 @@ public class Player extends GameCharacter {
             inspectee = room.getCharacterFromName(arg);
         } else if(room.hasDoor(arg)) {
             inspectee = room.getDoorFromName(arg);
+        } else if(arg.equalsIgnoreCase("room") || arg.equalsIgnoreCase(room.getName())) {
+            inspectee = room;
         } else {
             inspectee = null;
         }

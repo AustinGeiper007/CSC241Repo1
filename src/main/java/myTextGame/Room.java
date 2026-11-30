@@ -2,12 +2,13 @@ package myTextGame;
 
 import java.util.ArrayList;
 
-public class Room {
+public class Room implements Inspectable{
     private final ArrayList<GameCharacter> gameCharacters = new ArrayList<>();
     private final ArrayList<Item> items = new ArrayList<>();
 
     private final String name;
     private final String description;
+    private boolean inspected = false;
 
     private Door nDoor;
     private Door eDoor;
@@ -217,5 +218,34 @@ public class Room {
             returner.append("   West: ").append(wDoor).append("\n");
         }
         return returner.toString();
+    }
+
+    @Override
+    public String inspectString() {
+        return "";
+    }
+
+    @Override
+    public boolean inspect() {
+        inspected = true;
+        boolean foundAThing = false;
+        for(Item i : items){
+            if(i.isHidden()){
+                foundAThing = true;
+            }
+            i.hidden = false;
+        }
+        if(foundAThing){
+            System.out.println("You found something new!");
+            System.out.println(this);
+        } else {
+            System.out.println("You did not find anything new in this room\n");
+        }
+        return false;
+    }
+
+    @Override
+    public boolean wasInspected() {
+        return inspected;
     }
 }
