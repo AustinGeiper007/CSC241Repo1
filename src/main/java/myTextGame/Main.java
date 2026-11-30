@@ -19,12 +19,12 @@ public class Main {
             e.printStackTrace();
         }
 
+        Player p = parser.getPlayer();
+
         System.out.println("Enter name: ");
         String pName = sc.nextLine();
-        System.out.println("Player name: " + pName + "\n");
-
-        Player p = parser.getPlayer();
         p.rename(pName);
+        System.out.println("Player name: " + p.getName() + "\n");
 
         p.play(sc);
     }
