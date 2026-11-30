@@ -41,9 +41,6 @@ public class DungeonParser extends DefaultHandler {
     // GC </editor-fold>
     // <editor-fold desc="Item">
     private final Deque<Item> itemStack = new ArrayDeque<>();
-    // <editor-fold desc="Key">
-    private String keyDoorString;
-    // Key </editor-fold>
     // Item </editor-fold>
     // <editor-fold desc="Room">
     private Room activeRoom;
