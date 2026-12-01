@@ -26,7 +26,7 @@ public class Main {
         p.rename(pName);
         System.out.println("Player name: " + p.getName() + "\n");
 
-        p.play(sc);
+        p.play(sc, parser);
     }
 
 }

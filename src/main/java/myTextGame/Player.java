@@ -10,6 +10,11 @@ public class Player extends GameCharacter {
     private final int healthMax = 5;
     private int health = healthMax;
 
+    // Primarily for admin access and cheats, not used in typical gameplay
+    private DungeonParser parser;
+    private boolean cheating = false;
+    private boolean hasMKey = false;
+
     //<editor-fold desc="Long strings">
     String helpStr = """
                 1. help - outputs menu containing full command list that you can use
@@ -77,6 +82,14 @@ public class Player extends GameCharacter {
          */
 
         switch (cmd){
+            case "mkey", "-2" -> {
+                if (cheating) {
+                    getMKeyCheat();
+                } else {
+                    System.out.println(faultyCmdStr);
+                }
+            }
+            case "cheatson", "-1" -> cheating = true;
             case "debug", "0" -> enableDebugMode();
             case "help", "1" -> printHelpStr();
             case "look", "2" -> printRoomStr();
@@ -130,8 +143,9 @@ public class Player extends GameCharacter {
     }
 
     // Eventually I plan to move the bulk of the below method into the Main class, because that's where it belongs
-    public void play(Scanner s){
+    public void play(Scanner s, DungeonParser parser){
         start = room;
+        this.parser = parser;
 
         //Initiate vars
         String cmdInput;
@@ -310,7 +324,9 @@ public class Player extends GameCharacter {
 
     // Drop
     private void dropCommand(String arg){
-        if(inventory.hasItem(arg)){
+        if(hasMKey && arg.equalsIgnoreCase("master key 00")){
+            System.out.println("I wouldn't drop that if I were you...\n");
+        } else if(inventory.hasItem(arg)){
             Item i = inventory.getItemFromName(arg);
             if(drop(i)){
                 System.out.println("You dropped: " + i.toString() + "\n");
@@ -331,6 +347,19 @@ public class Player extends GameCharacter {
     private void exit(){
         System.out.println("Don't turn out the lights...\n[CONNECTION TERMINATED]");
         playing = false;
+    }
+
+    /*
+     * All further functions up to the healthString() function are cheats in game
+     * They will not be featured in typical gameplay
+     */
+
+    public void getMKeyCheat(){
+        if(hasMKey){
+            System.out.println("You only get one of those my friend\n");
+        } else {
+            pickUpItem(parser.generateMasterKey());
+        }
     }
 
     public String healthString(){
