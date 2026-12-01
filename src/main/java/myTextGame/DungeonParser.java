@@ -16,10 +16,10 @@ public class DungeonParser extends DefaultHandler {
      * + Rooms                            |\__/;|   (`\
      * + Players                        _.|o o  |_   ) )
      * + Maid                         -(((---(((--------
-     * + Guard                          ________________
-     * + Doors                         |      ESC:      |
-     * + Items                         |     Harold     |
-     * + Subitems                      |________________|
+     * + Guard                        __________________
+     * + Doors                        |      ESC:      |
+     * + Items                        |     Harold     |
+     * + Subitems                     |________________|
      * + Keys
      * + Keyholes (custom tag)
      */
