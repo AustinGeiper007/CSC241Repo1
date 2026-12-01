@@ -17,7 +17,7 @@ public class DungeonParser extends DefaultHandler {
      * + Players                        _.|o o  |_   ) )
      * + Maid                         -(((---(((--------
      * + Guard                          ________________
-     * + Doors                         |                |
+     * + Doors                         |      ESC:      |
      * + Items                         |     Harold     |
      * + Subitems                      |________________|
      * + Keys
