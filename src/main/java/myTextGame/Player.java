@@ -89,7 +89,10 @@ public class Player extends GameCharacter {
                     System.out.println(faultyCmdStr);
                 }
             }
-            case "cheatson", "-1" -> cheating = true;
+            case "cheatson", "-1" -> {
+                cheating = true;
+                System.out.println("[CHEATS ON]");
+            }
             case "debug", "0" -> enableDebugMode();
             case "help", "1" -> printHelpStr();
             case "look", "2" -> printRoomStr();
@@ -359,6 +362,7 @@ public class Player extends GameCharacter {
             System.out.println("You only get one of those my friend\n");
         } else {
             pickUpItem(parser.generateMasterKey(room));
+            System.out.println("M-Key in inventory");
             hasMKey = true;
         }
     }
