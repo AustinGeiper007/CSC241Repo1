@@ -221,7 +221,7 @@ public class DungeonParser extends DefaultHandler {
     }
 
     public Key generateMasterKey(){
-        Key k = new Key("MASTER KEY", "CHEATED IN MASTER KEY", 0.0, false);
+        Key k = new Key("MASTER KEY 00", "CHEATED IN MASTER KEY", 0.0, false);
         for(Door d : doors){
             k.addDoorString(d.getName());
         }
