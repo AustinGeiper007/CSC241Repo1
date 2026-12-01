@@ -220,11 +220,12 @@ public class DungeonParser extends DefaultHandler {
         return new ArrayList<>(rooms);
     }
 
-    public Key generateMasterKey(){
+    public Key generateMasterKey(Room r){
         Key k = new Key("MASTER KEY 00", "CHEATED IN MASTER KEY", 0.0, false);
         for(Door d : doors){
             k.addDoorString(d.getName());
         }
+        r.addItem(k);
         return k;
     }
 

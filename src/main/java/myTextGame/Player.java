@@ -358,7 +358,8 @@ public class Player extends GameCharacter {
         if(hasMKey){
             System.out.println("You only get one of those my friend\n");
         } else {
-            pickUpItem(parser.generateMasterKey());
+            pickUpItem(parser.generateMasterKey(room));
+            hasMKey = true;
         }
     }
 
