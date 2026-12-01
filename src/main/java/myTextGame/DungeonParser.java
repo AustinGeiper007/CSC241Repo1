@@ -21,6 +21,7 @@ public class DungeonParser extends DefaultHandler {
      * + Items                         |     Harold     |
      * + Subitems                      |________________|
      * + Keys
+     * + Keyholes (custom tag)
      */
 
     // <editor-fold desc="Temp Var Store">
