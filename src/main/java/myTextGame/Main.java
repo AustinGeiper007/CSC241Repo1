@@ -9,7 +9,7 @@ public class Main {
         DungeonParser parser = new DungeonParser();
 
         System.out.println("Enter a file name: ");
-        String fileName = sc.nextLine();
+        String fileName = "src/main/java/myTextGame/dungeons/" + sc.nextLine();
         System.out.println("File name: " + fileName + "\n");
 
         SAXParserFactory spf = SAXParserFactory.newInstance();
