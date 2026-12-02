@@ -421,7 +421,7 @@ public class Player extends GameCharacter {
         if(success){
             System.out.println("You are now in " + room.getName() + "\n");
         } else {
-            System.out.println("Command failed, please try again\n");
+            System.out.println("Room not recognized, please try again...\n");
         }
     }
 
