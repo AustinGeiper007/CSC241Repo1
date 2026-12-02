@@ -1,5 +1,6 @@
 package myTextGame;
 
+import java.util.Locale;
 import java.util.Scanner;
 
 public class Player extends GameCharacter {
@@ -82,6 +83,17 @@ public class Player extends GameCharacter {
          */
 
         switch (cmd){
+            case "goto", "-3" -> {
+                if (cheating) {
+                    if(argument.isBlank()){
+                        System.out.println(missingArgStr);
+                    } else {
+                        goToCheat(argument);
+                    }
+                } else {
+                    System.out.println(faultyCmdStr);
+                }
+            }
             case "mkey", "-2" -> {
                 if (cheating) {
                     getMKeyCheat();
@@ -364,6 +376,42 @@ public class Player extends GameCharacter {
             pickUpItem(parser.generateMasterKey(room));
             System.out.println("M-Key in inventory");
             hasMKey = true;
+        }
+    }
+
+    public void goToCheat(String arg){
+        arg = arg.toLowerCase();
+        boolean success = false;
+        switch (arg){
+            case "north", "n" -> {
+                moveNorthCommand();
+                success = true;
+            }
+            case "east", "e" -> {
+                moveEastCommand();
+                success = true;
+            }
+            case "south", "s" -> {
+                moveSouthCommand();
+                success = true;
+            }
+            case "west", "w" -> {
+                moveWestCommand();
+                success = true;
+            }
+            default -> {
+                for(Room r : parser.fullRoomArray()){
+                    if(r.getName().equalsIgnoreCase(arg)){
+                        goToRoom(r);
+                        success = true;
+                    }
+                }
+            }
+        }
+        if(success){
+            System.out.println("You are now in " + room.getName() + "\n");
+        } else {
+            System.out.println("Command failed, please try again\n");
         }
     }
 

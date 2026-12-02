@@ -62,6 +62,16 @@ public abstract class GameCharacter implements Inspectable {
         }
     }
 
+    public boolean goToRoom(Room r){
+        if (r != null) {
+            room.removeCharacter(this);
+            r.addCharacter(this);
+            return true;
+        } else {
+            return false;
+        }
+    }
+
     /**
      * Function for a GameCharacter to pick up a specific item and have it added to their inventory. More details in Inventory class
      * @param i Item object to be picked up
