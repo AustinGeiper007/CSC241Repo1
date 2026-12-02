@@ -10,7 +10,7 @@ public class Reference1IMGOpener {
 
     static void main(String[] args) {
         // Path to your image file
-        String imagePath = "test_pattern.png";
+        String imagePath = "src/main/java/myTextGame/img/test_pattern.png";
 
         try {
             // 1. Read the image file into a BufferedImage
