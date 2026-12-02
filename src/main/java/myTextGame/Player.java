@@ -27,7 +27,13 @@ public class Player extends GameCharacter {
                 11. drop:[itemname] - drop the item in the room you are in
                 12. inventory - prints out your inventory information
                 13. exit - quit the game
+                -1. ???
                 """;
+    String cheatHelpStr = """
+            -1. cheatson - Enables use of cheat codes
+            -2. mkey - Gives you a master key to unlock any door in the dungeon
+            -3. goto:[roomname] - Teleports you to another room in the dungeon
+            """;
     String faultyCmdStr = "Command not recognized: please try again. (Use \"help\" or \"1\" to view command list)\n";
     String missingArgStr = "The command you are tyring to use requires an argument, which seems to be missing.\nPlease try again...\n";
     //</editor-fold>
@@ -211,7 +217,11 @@ public class Player extends GameCharacter {
 
     // Help
     private void printHelpStr(){
-        System.out.println(helpStr);
+        if (!cheating) {
+            System.out.println(helpStr);
+        } else {
+            System.out.println(cheatHelpStr + helpStr);
+        }
     }
 
     // Look
