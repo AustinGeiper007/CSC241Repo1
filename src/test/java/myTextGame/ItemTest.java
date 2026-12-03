@@ -3,7 +3,7 @@ package myTextGame;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ItemTester {
+public class ItemTest {
 
     @Test
     void setRoom(){
