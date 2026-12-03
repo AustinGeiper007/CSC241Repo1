@@ -1,10 +1,11 @@
 package myTextGame;
 
 import javax.xml.parsers.SAXParserFactory;
+import java.io.InputStream;
 import java.util.Scanner;
 
 public class Main {
-    static void main(){
+    public static void main(String[] args) throws Exception {
         Scanner sc = new Scanner(System.in);
         DungeonParser parser = new DungeonParser();
 
@@ -13,20 +14,22 @@ public class Main {
         System.out.println("2. Dungeon 2 (Long)");
         System.out.println("3. AsyncDoorsDemo (The doors can disappear behind you)");
         System.out.println("Enter a file name or number from above: ");
-        String fileName = "src/main/java/myTextGame/dungeons/";
-        switch (sc.nextLine()){
-            case ("1") -> fileName += "exDungeon1.xml";
-            case ("2") -> fileName += "exDungeon2.xml";
-            case ("3") -> fileName += "asyncDoorsDemo.xml";
-            default -> fileName += sc.nextLine();
-        }
+        String selection = sc.nextLine().trim();
+        String fileName = switch (selection) {
+            case "1" -> "exDungeon1.xml";
+            case "2" -> "exDungeon2.xml";
+            case "3" -> "asyncDoorsDemo.xml";
+            default -> selection;
+        };
         System.out.println("File name: " + fileName + "\n");
 
         SAXParserFactory spf = SAXParserFactory.newInstance();
-        try {
-            spf.newSAXParser().parse(fileName, parser);
-        } catch (Exception e) {
-            e.printStackTrace();
+        try (InputStream dungeon = Main.class.getResourceAsStream(
+                "/myTextGame/dungeons/" + fileName)) {
+            if (dungeon == null) {
+                throw new IllegalArgumentException("Dungeon resource not found: " + fileName);
+            }
+            spf.newSAXParser().parse(dungeon, parser);
         }
 
         Player p = parser.getPlayer();
